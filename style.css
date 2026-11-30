@@ -8428,3 +8428,62 @@ body.owner-hud-visible .cs2-hunt-hud {
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.04);
 }
+
+
+/* ===================== 3D MOVING CS2 MAP BACKGROUNDS ON SERVERS & 5v5 MATCHES ===================== */
+
+@keyframes srv3dMapDrift {
+  0%   { transform: scale(1.12) translate3d(-1.8%, -1.2%, 0) rotate(-0.4deg); }
+  50%  { transform: scale(1.2)  translate3d(1.8%,  1.4%,  0) rotate(0.4deg); }
+  100% { transform: scale(1.12) translate3d(-1.8%, -1.2%, 0) rotate(-0.4deg); }
+}
+
+.server-card-mapbg,
+.match-card-mapbg {
+  position: relative;
+  overflow: hidden !important;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.18s ease-out, border-color 0.2s ease, box-shadow 0.22s ease;
+}
+
+.server-card-mapbg::before,
+.match-card-mapbg::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  background-image: var(--map-img);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.42;
+  filter: contrast(1.08) saturate(1.18);
+  animation: srv3dMapDrift 14s ease-in-out infinite;
+  animation-delay: var(--drift-delay, 0s);
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}
+
+.server-card-mapbg:hover::before,
+.match-card-mapbg:hover::before {
+  opacity: 0.62;
+  filter: contrast(1.14) saturate(1.28);
+}
+
+.server-card-mapbg::after,
+.match-card-mapbg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(6, 10, 22, 0.48) 0%, rgba(6, 10, 22, 0.72) 55%, rgba(6, 10, 22, 0.92) 100%),
+    radial-gradient(circle at var(--mx, 50%) var(--my, 35%), var(--map-tint, rgba(240, 168, 0, 0.22)) 0%, transparent 62%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.server-card-mapbg > *,
+.match-card-mapbg > * {
+  position: relative;
+  z-index: 2;
+}

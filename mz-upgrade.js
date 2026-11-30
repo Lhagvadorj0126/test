@@ -766,21 +766,54 @@ window.renderUBWeatherScene = function(ctx, w, h, px = 0, py = 0) {
 };
 
 
-// ===================== 3. SERVERS (2 PUBLIC 24-SLOT, 2 DM, 1 KZ) + MAP BACKGROUNDS =====================
+// ===================== 3. SERVERS (2 PUBLIC 24-SLOT, 2 DM, 1 KZ) + EXACT 3D MOVING MAP BACKGROUNDS =====================
 const MAP_BG_CONFIG = {
-  de_dust2:    { img: 'assets/images/map_dust2.jpg',  tint: 'rgba(245, 158, 11, 0.18)' },
-  de_mirage:   { img: 'assets/images/map_mirage.jpg', tint: 'rgba(234, 88, 12, 0.18)' },
-  de_inferno:  { img: 'assets/images/map_mirage.jpg', tint: 'rgba(220, 38, 38, 0.24)' },
-  de_ancient:  { img: 'assets/images/hero_bg.jpg',    tint: 'rgba(22, 163, 74, 0.25)' },
-  de_nuke:     { img: 'assets/images/hero_bg.jpg',    tint: 'rgba(59, 130, 246, 0.26)' },
-  de_anubis:   { img: 'assets/images/map_dust2.jpg',  tint: 'rgba(234, 179, 8, 0.24)' },
-  de_overpass: { img: 'assets/images/hero_bg.jpg',    tint: 'rgba(16, 185, 129, 0.24)' },
-  de_vertigo:  { img: 'assets/images/map_surf.jpg',   tint: 'rgba(14, 165, 233, 0.26)' },
-  kz_neon_bhop:{ img: 'assets/images/map_surf.jpg',   tint: 'rgba(168, 85, 247, 0.26)' }
+  de_dust2:    { img: 'https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/de_dust2.jpg',    fallback: 'assets/images/map_dust2.jpg',  tint: 'rgba(245, 158, 11, 0.22)' },
+  de_mirage:   { img: 'https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/de_mirage.jpg',   fallback: 'assets/images/map_mirage.jpg', tint: 'rgba(234, 88, 12, 0.22)' },
+  de_inferno:  { img: 'https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/de_inferno.jpg',  fallback: 'assets/images/map_mirage.jpg', tint: 'rgba(220, 38, 38, 0.25)' },
+  de_ancient:  { img: 'https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/de_ancient.jpg',  fallback: 'assets/images/hero_bg.jpg',    tint: 'rgba(22, 163, 74, 0.25)' },
+  de_nuke:     { img: 'https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/de_nuke.jpg',     fallback: 'assets/images/hero_bg.jpg',    tint: 'rgba(59, 130, 246, 0.26)' },
+  de_anubis:   { img: 'https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/de_anubis.jpg',   fallback: 'assets/images/map_dust2.jpg',  tint: 'rgba(234, 179, 8, 0.24)' },
+  de_overpass: { img: 'https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/de_overpass.jpg', fallback: 'assets/images/map_surf.jpg',   tint: 'rgba(16, 185, 129, 0.24)' },
+  de_vertigo:  { img: 'https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/de_vertigo.jpg',  fallback: 'assets/images/map_surf.jpg',   tint: 'rgba(14, 165, 233, 0.26)' },
+  de_train:    { img: 'https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/de_train.jpg',    fallback: 'assets/images/hero_bg.jpg',    tint: 'rgba(148, 163, 184, 0.25)' },
+  kz_neon_bhop:{ img: 'assets/images/map_surf.jpg', fallback: 'assets/images/map_surf.jpg', tint: 'rgba(168, 85, 247, 0.26)' }
 };
 
 function getMapBgInfo(mapName) {
-  return MAP_BG_CONFIG[mapName] || { img: 'assets/images/hero_bg.jpg', tint: 'rgba(59,130,246,0.2)' };
+  const raw = String(mapName || '').toLowerCase();
+  if (raw.includes('dust2') || raw.includes('dust 2')) return MAP_BG_CONFIG.de_dust2;
+  if (raw.includes('mirage')) return MAP_BG_CONFIG.de_mirage;
+  if (raw.includes('inferno')) return MAP_BG_CONFIG.de_inferno;
+  if (raw.includes('ancient')) return MAP_BG_CONFIG.de_ancient;
+  if (raw.includes('nuke')) return MAP_BG_CONFIG.de_nuke;
+  if (raw.includes('anubis')) return MAP_BG_CONFIG.de_anubis;
+  if (raw.includes('overpass')) return MAP_BG_CONFIG.de_overpass;
+  if (raw.includes('vertigo')) return MAP_BG_CONFIG.de_vertigo;
+  if (raw.includes('train')) return MAP_BG_CONFIG.de_train;
+  if (raw.includes('kz') || raw.includes('bhop') || raw.includes('surf')) return MAP_BG_CONFIG.kz_neon_bhop;
+  return MAP_BG_CONFIG[raw.trim()] || MAP_BG_CONFIG.de_mirage;
+}
+
+function bind3DServerCardTilt(selector) {
+  if (window.innerWidth <= 860) return;
+  document.querySelectorAll(selector).forEach(card => {
+    if (card.dataset.tiltBound) return;
+    card.dataset.tiltBound = '1';
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      const y = (e.clientY - rect.top) / rect.height;
+      const rotY = (x - 0.5) * 14;
+      const rotX = (0.5 - y) * 10;
+      card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg) translateY(-4px)`;
+      card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+      card.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
 }
 
 const COMMUNITY_SERVERS = [
@@ -823,7 +856,7 @@ function renderCommunityServers() {
     const pct = Math.round((srv.players / srv.maxPlayers) * 100);
     const bg = getMapBgInfo(srv.map);
     return `
-      <div class="server-card server-card-mapbg" data-mode="${srv.mode}" style="--map-img: url('${bg.img}'); --map-tint: ${bg.tint}">
+      <div class="server-card server-card-mapbg" data-mode="${srv.mode}" style="--map-img: url('${bg.img}'), url('${bg.fallback}'); --map-tint: ${bg.tint}">
         <div class="card-map-overlay"></div>
         <div class="card-header">
           <span class="srv-map-pill">🗺️ ${srv.map}</span>
@@ -853,6 +886,7 @@ function renderCommunityServers() {
   }).join('');
 
   updateHeroOnlineBreakdown();
+  bind3DServerCardTilt('#communityServersGrid .server-card-mapbg');
 }
 
 function updateHeroOnlineBreakdown() {
@@ -880,15 +914,17 @@ window.renderMatches = function() {
     _origRenderMatches();
   }
   const cards = document.querySelectorAll('#matchesGrid .match-card');
-  cards.forEach(card => {
+  cards.forEach((card, idx) => {
     const mapEl = card.querySelector('.match-map');
     if (!mapEl) return;
     const mapName = mapEl.textContent.trim();
     const bg = getMapBgInfo(mapName);
     card.classList.add('match-card-mapbg');
-    card.style.setProperty('--map-img', `url('${bg.img}')`);
+    card.style.setProperty('--map-img', `url('${bg.img}'), url('${bg.fallback}')`);
     card.style.setProperty('--map-tint', bg.tint);
+    card.style.setProperty('--drift-delay', `${-((idx % 7) * 2.1).toFixed(1)}s`);
   });
+  bind3DServerCardTilt('#matchesGrid .match-card-mapbg');
 };
 
 
