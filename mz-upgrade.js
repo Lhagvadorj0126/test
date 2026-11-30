@@ -4366,35 +4366,62 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// ===================== 20. CHRISTMAS / NEW YEAR 3D WONDERLAND ENGINE (TREES, SANTA + REINDEER, CRYSTAL SNOWFLAKES, LIGHTS) =====================
+// ===================== 20. CHRISTMAS / NEW YEAR 3D WONDERLAND ENGINE (GPU-FAST SPRITE CACHE, 60FPS) =====================
 const ubXmasFlakes = [];
 const ubXmasStars = [];
 const ubXmasTrail = [];
 const ubXmasSanta = { x: -240, tick: 0 };
+let ubXmasFlakeSprite = null;
+
+function getSnowflakeSprite() {
+  if (ubXmasFlakeSprite) return ubXmasFlakeSprite;
+  const c = document.createElement('canvas');
+  c.width = 36;
+  c.height = 36;
+  const sctx = c.getContext('2d');
+  sctx.translate(18, 18);
+  sctx.strokeStyle = '#e0f2fe';
+  sctx.lineWidth = 1.8;
+  sctx.lineCap = 'round';
+  const r = 14;
+  for (let i = 0; i < 6; i++) {
+    sctx.rotate(Math.PI / 3);
+    sctx.beginPath();
+    sctx.moveTo(0, 0);
+    sctx.lineTo(0, -r);
+    sctx.moveTo(0, -r * 0.55);
+    sctx.lineTo(r * 0.28, -r * 0.78);
+    sctx.moveTo(0, -r * 0.55);
+    sctx.lineTo(-r * 0.28, -r * 0.78);
+    sctx.stroke();
+  }
+  ubXmasFlakeSprite = c;
+  return c;
+}
 
 function ensureChristmasAssets(w, h) {
   if (ubXmasFlakes.length === 0) {
-    const count = window.innerWidth <= 860 ? 32 : 62;
+    const count = window.innerWidth <= 860 ? 20 : 36;
     for (let i = 0; i < count; i++) {
       ubXmasFlakes.push({
         x: Math.random() * w,
         y: Math.random() * h,
-        size: 5 + Math.random() * 10,
-        vy: 0.55 + Math.random() * 1.15,
-        vx: (Math.random() - 0.5) * 0.6,
+        size: 7 + Math.random() * 10,
+        vy: 0.55 + Math.random() * 1.05,
+        vx: (Math.random() - 0.5) * 0.55,
         angle: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 0.025,
-        alpha: 0.45 + Math.random() * 0.5,
-        crystal: i % 3 !== 0 // 2/3 detailed 6-point crystals, 1/3 soft glowing snowballs
+        spin: (Math.random() - 0.5) * 0.02,
+        alpha: 0.45 + Math.random() * 0.48,
+        crystal: i % 2 === 0
       });
     }
   }
   if (ubXmasStars.length === 0) {
-    for (let i = 0; i < 48; i++) {
+    for (let i = 0; i < 32; i++) {
       ubXmasStars.push({
         x: Math.random() * w,
-        y: 20 + Math.random() * (h * 0.48),
-        r: 0.8 + Math.random() * 1.8,
+        y: 20 + Math.random() * (h * 0.46),
+        r: 0.9 + Math.random() * 1.6,
         phase: Math.random() * Math.PI * 2
       });
     }
@@ -4402,25 +4429,13 @@ function ensureChristmasAssets(w, h) {
 }
 
 function drawCrystalSnowflake(ctx, x, y, r, angle, alpha) {
+  const sprite = getSnowflakeSprite();
+  const d = r * 2.2;
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(angle);
   ctx.globalAlpha = alpha;
-  ctx.strokeStyle = '#e0f2fe';
-  ctx.lineWidth = Math.max(1, r * 0.14);
-  ctx.lineCap = 'round';
-  for (let i = 0; i < 6; i++) {
-    ctx.rotate(Math.PI / 3);
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(0, -r);
-    // Tiny crystal branches
-    ctx.moveTo(0, -r * 0.55);
-    ctx.lineTo(r * 0.28, -r * 0.78);
-    ctx.moveTo(0, -r * 0.55);
-    ctx.lineTo(-r * 0.28, -r * 0.78);
-    ctx.stroke();
-  }
+  ctx.drawImage(sprite, -d / 2, -d / 2, d, d);
   ctx.restore();
 }
 
