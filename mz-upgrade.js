@@ -1403,10 +1403,11 @@ function renderTop15Leaderboard() {
     const hs = Math.max(38, 72 - i * 2);
     const elo = 62000 - i * 1150;
 
-    // Top 1-10 -> 👑 Их Хаан | Top 11+ -> ⚔️ Хаан
+    // Top 1-10 -> 👑 Их Хаан (Tier 15 SVG) | Top 11+ -> ⚔️ Хаан (Tier 14 SVG)
+    const rankSvg = typeof getMongolRankSvg === 'function' ? getMongolRankSvg(rankNum <= 10 ? 15 : 14, 24) : '';
     const rankBadgeHtml = rankNum <= 10
-      ? `<span class="mr-badge is-ih-haan">👑 <span class="mr-badge-txt">Их Хаан</span></span>`
-      : `<span class="mr-badge" style="--mr-color:#f59e0b">⚔️ Хаан</span>`;
+      ? `<span class="mr-badge is-ih-haan">${rankSvg}<span class="mr-badge-txt">Их Хаан</span></span>`
+      : `<span class="mr-badge" style="--mr-color:#f59e0b">${rankSvg}<span>Хаан</span></span>`;
 
     let col3, col4, col5, col6;
     if (activeTop15Tab === 'kz') {
@@ -4095,31 +4096,150 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// ===================== 19. 15 NEON MONGOLIAN EMPIRE CS2 RANKS (ЦЭРЭГ -> ИХ ХААН) =====================
+// ===================== 19. 15 NEON MONGOLIAN EMPIRE CS2 RANKS + CUSTOM VECTOR SVG EMBLEMS =====================
 const MONGOL_15_RANKS = [
-  { tier: 1,  name: 'Цэрэг',          icon: '🪖', color: '#94a3b8', req: '0+ оноо' },
-  { tier: 2,  name: 'Аравт',          icon: '🛡️', color: '#b45309', req: '1,500+ оноо' },
-  { tier: 3,  name: 'Зуут',           icon: '⚔️', color: '#ca8a04', req: '3,000+ оноо' },
-  { tier: 4,  name: 'Мянгат',         icon: '🏹', color: '#cbd5e1', req: '5,000+ оноо' },
-  { tier: 5,  name: 'Түмэт',          icon: '🐺', color: '#22c55e', req: '7,500+ оноо' },
-  { tier: 6,  name: 'Баатар',         icon: '🔥', color: '#10b981', req: '10,500+ оноо' },
-  { tier: 7,  name: 'Жанжин',         icon: '🦅', color: '#06b6d4', req: '14,000+ оноо' },
-  { tier: 8,  name: 'Их Жанжин',      icon: '⚡', color: '#3b82f6', req: '18,000+ оноо' },
-  { tier: 9,  name: 'Өрлөг Жанжин',   icon: '🔱', color: '#6366f1', req: '22,500+ оноо' },
-  { tier: 10, name: 'Ноён',           icon: '💠', color: '#8b5cf6', req: '27,500+ оноо' },
-  { tier: 11, name: 'Их Ноён',        icon: '💎', color: '#a855f7', req: '33,000+ оноо' },
-  { tier: 12, name: 'Тайж',           icon: '🌟', color: '#d946ef', req: '39,000+ оноо' },
-  { tier: 13, name: 'Ван',            icon: '🐉', color: '#f43f5e', req: '46,000+ оноо' },
-  { tier: 14, name: 'Хаан',           icon: '⚔️', color: '#f59e0b', req: '55,000+ / #11+' },
-  { tier: 15, name: 'Их Хаан',        icon: '👑', color: '#ffd700', req: 'Зөвхөн TOP 1–10', isIhHaan: true }
+  { tier: 1,  name: 'Цэрэг',        color: '#94a3b8', c2: '#475569', req: '0+ оноо' },
+  { tier: 2,  name: 'Аравт',        color: '#cd7f32', c2: '#7c2d12', req: '1,500+ оноо' },
+  { tier: 3,  name: 'Зуут',         color: '#eab308', c2: '#854d0e', req: '3,000+ оноо' },
+  { tier: 4,  name: 'Мянгат',       color: '#e2e8f0', c2: '#64748b', req: '5,000+ оноо' },
+  { tier: 5,  name: 'Түмэт',        color: '#22c55e', c2: '#14532d', req: '7,500+ оноо' },
+  { tier: 6,  name: 'Баатар',       color: '#10b981', c2: '#064e3b', req: '10,500+ оноо' },
+  { tier: 7,  name: 'Жанжин',       color: '#06b6d4', c2: '#164e63', req: '14,000+ оноо' },
+  { tier: 8,  name: 'Их Жанжин',    color: '#3b82f6', c2: '#1e3a8a', req: '18,000+ оноо' },
+  { tier: 9,  name: 'Өрлөг Жанжин', color: '#818cf8', c2: '#312e81', req: '22,500+ оноо' },
+  { tier: 10, name: 'Ноён',         color: '#a78bfa', c2: '#4c1d95', req: '27,500+ оноо' },
+  { tier: 11, name: 'Их Ноён',      color: '#c084fc', c2: '#581c87', req: '33,000+ оноо' },
+  { tier: 12, name: 'Тайж',         color: '#e879f9', c2: '#701a75', req: '39,000+ оноо' },
+  { tier: 13, name: 'Ван',          color: '#fb7185', c2: '#881337', req: '46,000+ оноо' },
+  { tier: 14, name: 'Хаан',         color: '#fbbf24', c2: '#92400e', req: '55,000+ / #11+' },
+  { tier: 15, name: 'Их Хаан',      color: '#ffd700', c2: '#d946ef', req: 'Зөвхөн TOP 1–10', isIhHaan: true }
 ];
+
+function getMongolRankSvg(tier, size = 40) {
+  const r = MONGOL_15_RANKS.find(x => x.tier === tier) || MONGOL_15_RANKS[0];
+  const gid = `mrg_${tier}_${size}`;
+  const c1 = r.color;
+  const c2 = r.c2;
+
+  // Base shield shape evolves by tier stage
+  const wings = tier >= 7 ? `
+    <path d="M12 22 L3 14 L7 25 L2 28 L12 31 Z" fill="url(#${gid})" opacity="${tier >= 13 ? '0.95' : '0.78'}"/>
+    <path d="M52 22 L61 14 L57 25 L62 28 L52 31 Z" fill="url(#${gid})" opacity="${tier >= 13 ? '0.95' : '0.78'}"/>
+  ` : '';
+
+  const outerWings = tier >= 13 ? `
+    <path d="M14 16 L4 6 L9 18 Z" fill="${c1}" opacity="0.9"/>
+    <path d="M50 16 L60 6 L55 18 Z" fill="${c1}" opacity="0.9"/>
+  ` : '';
+
+  const shieldPath = tier >= 10
+    ? `<polygon points="32,7 51,16 47,42 32,57 17,42 13,16" fill="#090d1a" stroke="url(#${gid})" stroke-width="2.6"/>`
+    : `<path d="M32 9 L49 16 L46 39 C45 47 38 53 32 56 C26 53 19 47 18 39 L15 16 Z" fill="#090d1a" stroke="url(#${gid})" stroke-width="2.5"/>`;
+
+  let emblem = '';
+  if (tier === 1) {
+    emblem = `<polyline points="23,30 32,38 41,30" fill="none" stroke="${c1}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  } else if (tier === 2) {
+    emblem = `
+      <polyline points="23,25 32,33 41,25" fill="none" stroke="${c1}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="23,34 32,42 41,34" fill="none" stroke="${c1}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+  } else if (tier === 3) {
+    emblem = `
+      <polyline points="23,22 32,29 41,22" fill="none" stroke="${c1}" stroke-width="2.5" stroke-linecap="round"/>
+      <polyline points="23,30 32,37 41,30" fill="none" stroke="${c1}" stroke-width="2.5" stroke-linecap="round"/>
+      <polyline points="23,38 32,45 41,38" fill="none" stroke="${c1}" stroke-width="2.5" stroke-linecap="round"/>`;
+  } else if (tier === 4) {
+    // Crossed Arrows (Мянгат)
+    emblem = `
+      <line x1="22" y1="42" x2="42" y2="22" stroke="${c1}" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="42" y1="42" x2="22" y2="22" stroke="${c1}" stroke-width="2.6" stroke-linecap="round"/>
+      <polygon points="42,22 36,22 42,28" fill="${c1}"/>
+      <polygon points="22,22 28,22 22,28" fill="${c1}"/>`;
+  } else if (tier === 5) {
+    // Fierce Crest + 2 Stars (Түмэт)
+    emblem = `
+      <polygon points="32,19 41,33 32,45 23,33" fill="url(#${gid})" opacity="0.85"/>
+      <circle cx="25" cy="21" r="2" fill="${c1}"/><circle cx="39" cy="21" r="2" fill="${c1}"/>`;
+  } else if (tier === 6) {
+    // Crossed Twin Swords (Баатар)
+    emblem = `
+      <line x1="21" y1="43" x2="43" y2="21" stroke="${c1}" stroke-width="3" stroke-linecap="round"/>
+      <line x1="43" y1="43" x2="21" y2="21" stroke="${c1}" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="32" cy="32" r="4.5" fill="#090d1a" stroke="${c1}" stroke-width="2"/>`;
+  } else if (tier === 7) {
+    // Falcon Wing + Sword (Жанжин)
+    emblem = `
+      <line x1="32" y1="18" x2="32" y2="46" stroke="${c1}" stroke-width="3" stroke-linecap="round"/>
+      <line x1="25" y1="39" x2="39" y2="39" stroke="${c1}" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="32,16 28,23 36,23" fill="${c1}"/>`;
+  } else if (tier === 8) {
+    // Lightning Blade + 3 Stars (Их Жанжин)
+    emblem = `
+      <polygon points="34,17 24,33 32,33 30,47 40,31 32,31" fill="url(#${gid})"/>`;
+  } else if (tier === 9) {
+    // Mongolian Trident / Сэрээ (Өрлөг Жанжин)
+    emblem = `
+      <path d="M32 18 L32 46 M24 21 C24 30 32 30 32 30 C32 30 40 30 40 21" fill="none" stroke="${c1}" stroke-width="2.8" stroke-linecap="round"/>
+      <polygon points="32,15 29,21 35,21" fill="${c1}"/>`;
+  } else if (tier === 10) {
+    // Faceted Diamond (Ноён)
+    emblem = `
+      <polygon points="32,18 43,32 32,46 21,32" fill="url(#${gid})" stroke="#fff" stroke-width="1"/>
+      <polygon points="32,23 38,32 32,41 26,32" fill="#090d1a" opacity="0.45"/>`;
+  } else if (tier === 11) {
+    // Radiant Gem + Cross (Их Ноён)
+    emblem = `
+      <polygon points="32,16 44,32 32,48 20,32" fill="url(#${gid})"/>
+      <polygon points="32,22 36,32 32,42 28,32" fill="#fff" opacity="0.85"/>`;
+  } else if (tier === 12) {
+    // Sun & Crescent Moon — Соёмбо/Нар-Сар (Тайж)
+    emblem = `
+      <circle cx="32" cy="27" r="6" fill="${c1}"/>
+      <path d="M22 36 A11 11 0 0 0 42 36 A9 9 0 0 1 22 36 Z" fill="#fff"/>`;
+  } else if (tier === 13) {
+    // Crimson Dragon Crest (Ван)
+    emblem = `
+      <path d="M22 25 L32 17 L42 25 L37 44 L32 37 L27 44 Z" fill="url(#${gid})" stroke="#fff" stroke-width="1"/>
+      <circle cx="32" cy="28" r="3" fill="#fff"/>`;
+  } else if (tier === 14) {
+    // Golden Crown (Хаан)
+    emblem = `
+      <path d="M20 38 L22 24 L28 31 L32 20 L36 31 L42 24 L44 38 Z" fill="url(#${gid})" stroke="#fffbeb" stroke-width="1.2"/>
+      <rect x="20" y="40" width="24" height="3.5" rx="1.5" fill="${c1}"/>`;
+  } else {
+    // Supreme Imperial Crown + Aura + Diamond (👑 ИХ ХААН — TOP 1-10)
+    emblem = `
+      <circle cx="32" cy="32" r="24" fill="none" stroke="url(#${gid})" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.85"/>
+      <path d="M18 39 L20 22 L27 30 L32 17 L37 30 L44 22 L46 39 Z" fill="url(#${gid})" stroke="#fff" stroke-width="1.4"/>
+      <polygon points="32,27 35.5,32 32,37 28.5,32" fill="#fff"/>
+      <rect x="19" y="41" width="26" height="4" rx="2" fill="url(#${gid})"/>
+      <circle cx="32" cy="13" r="2.2" fill="#ffd700"/>
+      <circle cx="20" cy="18" r="1.8" fill="#f0abfc"/>
+      <circle cx="44" cy="18" r="1.8" fill="#f0abfc"/>`;
+  }
+
+  return `
+    <svg class="mr-svg-logo ${r.isIhHaan ? 'is-ih-haan-svg' : ''}" width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="${gid}" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="${c1}"/>
+          <stop offset="100%" stop-color="${c2}"/>
+        </linearGradient>
+      </defs>
+      ${outerWings}
+      ${wings}
+      ${shieldPath}
+      ${emblem}
+    </svg>
+  `;
+}
 
 function renderMongol15RanksShowcase() {
   const grid = document.getElementById('mongolRanksGrid');
   if (!grid) return;
   grid.innerHTML = MONGOL_15_RANKS.map(r => `
     <div class="mr-tier-card ${r.isIhHaan ? 'is-ih-haan' : ''}" style="--mr-color:${r.color}">
-      <span class="mr-tier-ico">${r.icon}</span>
+      <div class="mr-tier-ico">${getMongolRankSvg(r.tier, 42)}</div>
       <div>
         <div class="mr-tier-name">${r.tier}. ${r.name}</div>
         <div class="mr-tier-elo">${r.req}</div>
@@ -4130,4 +4250,5 @@ function renderMongol15RanksShowcase() {
 
 window.addEventListener('DOMContentLoaded', () => {
   renderMongol15RanksShowcase();
+  if (typeof renderTop15Leaderboard === 'function') renderTop15Leaderboard();
 });

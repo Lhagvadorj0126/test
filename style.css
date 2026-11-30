@@ -8621,3 +8621,19 @@ body.owner-hud-visible .cs2-hunt-hud {
   border-top: 1px dashed rgba(253, 224, 71, 0.55) !important;
   border-bottom: 1px dashed rgba(217, 70, 239, 0.45) !important;
 }
+
+
+.mr-svg-logo {
+  display: block;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--mr-color, #ffd700) 55%, transparent));
+  transition: transform 0.2s ease;
+}
+
+.mr-tier-card:hover .mr-svg-logo {
+  transform: scale(1.12);
+}
+
+.mr-svg-logo.is-ih-haan-svg {
+  filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.75)) drop-shadow(0 0 12px rgba(217, 70, 239, 0.65));
+}
