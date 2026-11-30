@@ -1585,10 +1585,12 @@ function saveCommunityPosts() {
   try { localStorage.setItem('mz_community_posts', JSON.stringify(communityPosts)); } catch (e) {}
 }
 
-function toggleNewPostForm() {
+function toggleNewPostForm(e) {
+  if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
   const el = document.getElementById('commComposer');
   if (!el) return;
-  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+  const isOpen = el.classList.toggle('open');
+  el.style.display = isOpen ? 'block' : 'none';
 }
 
 function filterCommunityPosts(cat, btn) {

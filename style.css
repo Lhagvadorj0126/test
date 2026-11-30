@@ -8715,3 +8715,44 @@ body.owner-hud-visible .cs2-hunt-hud {
   font-size: 0.86rem;
   text-decoration: none;
 }
+
+
+/* ===================== MODAL BOX DESKTOP FIX (CREATE CLAN, OWNER, RENTAL) & COMMUNITY COMPOSER ===================== */
+.mz-modal-backdrop {
+  z-index: 9500 !important;
+}
+
+.mz-modal-box {
+  width: 100%;
+  max-width: 520px;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: linear-gradient(160deg, #0f1324 0%, #090b16 100%);
+  border: 1.5px solid rgba(240, 168, 0, 0.5);
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9), 0 0 30px rgba(240, 168, 0, 0.14);
+  color: #f8fafc;
+}
+
+.mz-modal-box .mz-modal-header {
+  padding: 0 0 14px;
+  margin-bottom: 14px;
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mz-modal-box .mz-modal-header h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  color: #fde047;
+}
+
+.comm-composer {
+  display: none;
+}
+
+.comm-composer.open {
+  display: block !important;
+}

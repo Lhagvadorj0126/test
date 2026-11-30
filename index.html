@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261130l" />
+  <link rel="stylesheet" href="style.css?v=20261130m" />
 </head>
 <body>
 
@@ -1126,33 +1126,33 @@
         <button class="comm-filter-btn" onclick="filterCommunityPosts('config', this)">⚙️ Config & Crosshair</button>
         <button class="comm-filter-btn" onclick="filterCommunityPosts('discussion', this)">💬 Санал бодол</button>
       </div>
-      <button class="btn-new-post" onclick="toggleNewPostForm()">✍️ Шинэ пост оруулах</button>
+      <button type="button" class="btn-new-post" onclick="toggleNewPostForm(event)">✍️ Шинэ пост оруулах</button>
     </div>
 
-    <!-- New Post Composer (Collapsible) -->
-    <div class="comm-composer" id="commComposer" style="display:none">
-      <div class="cc-title">✍️ Шинэ нийтлэл бичих</div>
+    <!-- New Post Composer (Open by default & never closes accidentally) -->
+    <div class="comm-composer open" id="commComposer" onclick="event.stopPropagation()">
+      <div class="cc-title">✍️ Шинэ нийтлэл · Зураг & Видео оруулах</div>
       <div class="cc-row">
         <input type="text" id="commPostTitle" class="steam-input" placeholder="Гарчиг бичих (жнь: Mirage A-site шинэ CS2 Smoke lineup!)" maxlength="100" />
         <select id="commPostCat" class="steam-input" style="max-width:220px">
+          <option value="highlight">🎬 Highlights / Видео</option>
           <option value="discussion">💬 Санал бодол</option>
           <option value="guide">📚 Зөвлөмж & Smoke</option>
-          <option value="highlight">🎬 Highlights</option>
           <option value="config">⚙️ Config & Crosshair</option>
         </select>
       </div>
       <textarea id="commPostBody" class="steam-input comm-textarea" rows="3" placeholder="CS2-ийн талаар өөрийн санаа бодол, туршлага, crosshair код эсвэл мэдээллээ бичээрэй..."></textarea>
       <div class="cc-media-row">
         <input type="url" id="commPostVideoUrl" class="steam-input" placeholder="🎬 YouTube / Shorts / MP4 видео эсвэл зургийн линк (заавал биш)" />
-        <label class="cc-file-label">
+        <label class="cc-file-label" onclick="event.stopPropagation()">
           🖼️ Зураг / MP4 сонгох
           <input type="file" id="commPostMediaFile" accept="image/*,video/mp4,video/webm" onchange="onCommMediaFileSelected(this)" hidden />
         </label>
       </div>
-      <div id="commMediaFileName" style="font-size:0.74rem;color:#4ade80;margin-top:4px;display:none"></div>
+      <div id="commMediaFileName" style="font-size:0.78rem;color:#4ade80;margin-top:6px;display:none"></div>
       <div class="cc-actions">
-        <button class="btn-secondary" style="padding:8px 16px;font-size:0.82rem" onclick="toggleNewPostForm()">Болих</button>
-        <button class="btn-primary" style="padding:8px 20px;font-size:0.85rem" onclick="publishCommunityPost()">🚀 Нийтлэх</button>
+        <button type="button" class="btn-secondary" style="padding:8px 16px;font-size:0.82rem" onclick="toggleNewPostForm(event)">Хураах</button>
+        <button type="button" class="btn-primary" style="padding:8px 20px;font-size:0.85rem" onclick="publishCommunityPost()">🚀 Нийтлэх</button>
       </div>
     </div>
 
@@ -1982,7 +1982,7 @@
   </div>
 </div>
 
-<script src="app.js?v=20261130l"></script>
-<script src="mz-upgrade.js?v=20261130l"></script>
+<script src="app.js?v=20261130m"></script>
+<script src="mz-upgrade.js?v=20261130m"></script>
 </body>
 </html>
