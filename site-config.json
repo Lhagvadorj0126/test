@@ -2,10 +2,10 @@
   "pinHash": "",
   "weather": "auto",
   "bannerText": "",
-  "arenaLocked": true,
+  "arenaLocked": false,
   "arenaMode": "vip_or_key",
   "arenaKey": "MZPOV2026",
   "whitelist": [],
   "approvedAds": [],
-  "updatedAt": "2026-11-30T08:32:36.130Z"
+  "updatedAt": "2026-11-30T08:32:53.384Z"
 }
