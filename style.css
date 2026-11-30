@@ -8762,3 +8762,15 @@ body.owner-hud-visible .cs2-hunt-hud {
 .comm-composer.open {
   display: block !important;
 }
+
+
+/* ===================== CRITICAL STACKING FIX: KEEP ALL PAGE SECTIONS ABOVE FIXED 3D BG STAGE ===================== */
+.page-section,
+.community-section,
+.clanwar-section,
+.banlist-section,
+.leaderboard-section,
+.footer {
+  position: relative !important;
+  z-index: 2 !important;
+}
