@@ -1585,12 +1585,26 @@ function saveCommunityPosts() {
   try { localStorage.setItem('mz_community_posts', JSON.stringify(communityPosts)); } catch (e) {}
 }
 
-function toggleNewPostForm(e) {
+function openNewPostForm(e) {
   if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
   const el = document.getElementById('commComposer');
   if (!el) return;
-  const isOpen = el.classList.toggle('open');
-  el.style.display = isOpen ? 'block' : 'none';
+  el.classList.add('open');
+  el.style.display = 'block';
+  el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  document.getElementById('commPostTitle')?.focus();
+}
+
+function closeNewPostForm(e) {
+  if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+  const el = document.getElementById('commComposer');
+  if (!el) return;
+  el.classList.remove('open');
+  el.style.display = 'none';
+}
+
+function toggleNewPostForm(e) {
+  openNewPostForm(e);
 }
 
 function filterCommunityPosts(cat, btn) {
@@ -1867,9 +1881,13 @@ window.addEventListener('DOMContentLoaded', () => {
   loadCommunityPosts();
   renderCommunityFeed();
 
-  // Init Multi-Page Router from URL hash
+  // Init Multi-Page Router from URL hash + listen to hashchange
   const initialHash = (window.location.hash || '#home').replace('#', '');
   navigatePage(initialHash);
+  window.addEventListener('hashchange', () => {
+    const h = (window.location.hash || '#home').replace('#', '');
+    if (h && h !== currentPageId) navigatePage(h);
+  });
 });
 
 

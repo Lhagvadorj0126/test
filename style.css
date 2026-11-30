@@ -8722,6 +8722,12 @@ body.owner-hud-visible .cs2-hunt-hud {
   z-index: 9500 !important;
 }
 
+.mz-modal-backdrop.open {
+  display: flex !important;
+  opacity: 1 !important;
+  animation: none !important;
+}
+
 .mz-modal-box {
   width: 100%;
   max-width: 520px;
