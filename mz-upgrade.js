@@ -2957,16 +2957,16 @@ function registerForWeeklyCup() {
   if (!cwUserClan) {
     openCreateClanModal();
     if (typeof showToast === 'function') {
-      showToast('info', '⚔️', 'Эхлээд кланаа үүсгэнэ үү!', 'Клан үүсгэсний дараа Долоо хоногийн Цомд бүртгүүлэх боломжтой.', 3000);
+      showToast('info', '⚔️', 'Эхлээд кланаа үүсгэнэ үү!', 'Клан үүсгэсний дараа 1 Сарын Цомд бүртгүүлэх боломжтой.', 3000);
     }
     return;
   }
   cwCupRegistered = true;
   const btn = document.getElementById('cwRegisterCupBtn');
-  if (btn) btn.textContent = '✅ Цомд Бүртгэгдсэн';
+  if (btn) btn.textContent = '✅ 1 Сарын Цомд Бүртгэгдсэн';
   renderClanWarBracket();
   if (typeof showToast === 'function') {
-    showToast('gold', '🏆', `[${cwUserClan.tag}] ${cwUserClan.name} Цомд бүртгэгдлээ!`, 'Бямба гараг 20:00 цагаас Шөвгийн 8 эхэлнэ.', 3500);
+    showToast('gold', '🏆', `[${cwUserClan.tag}] ${cwUserClan.name} 1 Сарын Цомд бүртгэгдлээ!`, 'Сар бүрийн сүүлийн Бямба гарагт 20:00 цагаас Шөвгийн 8 эхэлнэ.', 3500);
   }
 }
 
