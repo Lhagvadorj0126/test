@@ -8194,3 +8194,159 @@ body.owner-hud-visible .cs2-hunt-hud {
     font-size: 1.18rem;
   }
 }
+
+
+/* ===================== 5v5 COMPETITIVE SERVER RENTAL (MATCHES #1-#5 + RCON) ===================== */
+
+.sr-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.85));
+  border: 1px solid rgba(240, 168, 0, 0.38);
+  margin-bottom: 18px;
+}
+
+.sr-badge {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #fde047;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+
+.sr-banner h3 {
+  margin: 0 0 5px;
+  font-size: 1.15rem;
+  color: #fff;
+}
+
+.sr-banner p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #cbd5e1;
+}
+
+.sr-price-pill {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(240, 168, 0, 0.14);
+  border: 1px solid rgba(240, 168, 0, 0.55);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.sr-price-pill strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  color: #fde047;
+}
+
+.sr-price-pill span {
+  font-size: 0.74rem;
+  color: #cbd5e1;
+}
+
+.sr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 14px;
+}
+
+.sr-card {
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.16s ease, border-color 0.2s ease;
+}
+
+.sr-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(240, 168, 0, 0.55);
+}
+
+.sr-card.rented {
+  border-color: rgba(34, 197, 94, 0.6);
+  background: linear-gradient(155deg, rgba(20, 83, 45, 0.25), rgba(15, 23, 42, 0.92));
+}
+
+.sr-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sr-card-title {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.sr-status-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: rgba(34, 197, 94, 0.16);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+}
+
+.sr-card-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: #cbd5e1;
+}
+
+.sr-spec-chip {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sr-modal-info {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  color: #bfdbfe;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.sr-rcon-box {
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.85);
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  font-family: monospace;
+  font-size: 0.82rem;
+  color: #4ade80;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sr-rcon-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  word-break: break-all;
+}

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261130a" />
+  <link rel="stylesheet" href="style.css?v=20261130c" />
 </head>
 <body>
 
@@ -882,6 +882,7 @@
     <div class="shop-controls">
       <div class="shop-tabs">
         <button class="shop-tab active" onclick="switchShopTab('ranks')" data-shoptab="ranks">👑 Серверийн Эрхүүд (Ranks)</button>
+        <button class="shop-tab" onclick="switchShopTab('rental')" data-shoptab="rental">🖥️ Сервер Түрээс (5v5)</button>
         <button class="shop-tab" onclick="switchShopTab('perks')" data-shoptab="perks">✨ Тусгай Нэмэлтүүд (Perks)</button>
         <button class="shop-tab" onclick="switchShopTab('coins')" data-shoptab="coins">🪙 MZ Coin Багцууд</button>
       </div>
@@ -900,6 +901,22 @@
       <div class="ranks-grid" id="ranksGrid">
         <!-- Rendered by JS -->
       </div>
+    </div>
+
+    <!-- 5v5 COMPETITIVE SERVER RENTAL PANEL (MATCHES #1 - #5 ONLY) -->
+    <div class="shop-panel" id="shopPanel-rental">
+      <div class="sr-banner">
+        <div>
+          <div class="sr-badge">🖥️ 5v5 COMPETITIVE СЕРВЕР ТҮРЭЭС · 128-TICK</div>
+          <h3>Өөрийн RCON Кодтой Хувийн 5v5 Сервер Түрээслэх</h3>
+          <p>Зөвхөн <strong>5v5 Competitive Match #1, #2, #3, #4, #5</strong> серверүүдийг түрээслэнэ · <strong>1 өдрийн түрээс: 30,000 MZ</strong> · Өөрийн RCON нууц үг, сервер нууц үг, мап солих & pause бүх эрхтэй!</p>
+        </div>
+        <div class="sr-price-pill">
+          <strong>30,000 MZ</strong>
+          <span>/ 1 өдөр (24 цаг)</span>
+        </div>
+      </div>
+      <div class="sr-grid" id="serverRentalGrid"></div>
     </div>
 
     <!-- PERKS GRID -->
@@ -1827,7 +1844,55 @@
   </div>
 </div>
 
-<script src="app.js?v=20261130b"></script>
-<script src="mz-upgrade.js?v=20261130b"></script>
+<!-- ===== 5v5 SERVER RENTAL & RCON MODAL ===== -->
+<div class="mz-modal-backdrop" id="serverRentalModal" onclick="if(event.target===this)closeServerRentalModal()">
+  <div class="mz-modal-box" style="max-width:500px">
+    <div class="mz-modal-header">
+      <h3 id="srModalTitle">🖥️ 5v5 Competitive #01 Түрээслэх</h3>
+      <button type="button" class="mz-modal-close" onclick="closeServerRentalModal()">✕</button>
+    </div>
+
+    <!-- Form View (Before Renting) -->
+    <form id="srBookingForm" onsubmit="confirmServerRental(event)" style="display:flex;flex-direction:column;gap:8px">
+      <div class="sr-modal-info" id="srModalInfo">128-tick · 10 Slot · Өөрийн RCON код & Server нууц үг</div>
+
+      <label class="cw-form-label">📅 Түрээслэх хугацаа (1 өдөр = 30,000 MZ)</label>
+      <select id="srDaysSelect" class="steam-input" onchange="updateServerRentalTotal()">
+        <option value="1">1 өдөр (24 цаг) — 30,000 MZ</option>
+        <option value="2">2 өдөр (48 цаг) — 60,000 MZ</option>
+        <option value="3">3 өдөр (72 цаг) — 90,000 MZ</option>
+        <option value="7">7 өдөр (1 долоо хоног) — 190,000 MZ (-10%)</option>
+      </select>
+
+      <label class="cw-form-label">🔑 RCON Нууц үг (rcon_password)</label>
+      <input type="text" id="srRconInput" class="steam-input" maxlength="24" required />
+
+      <label class="cw-form-label">🔒 Серверт орох нууц үг (sv_password)</label>
+      <input type="text" id="srPassInput" class="steam-input" placeholder="Жнь: clan5v5 (хоосон орхивол нууц үггүй)" maxlength="20" />
+
+      <label class="cw-form-label">🗺️ Эхлэх Мап</label>
+      <select id="srMapSelect" class="steam-input">
+        <option value="de_mirage">de_mirage (Mirage)</option>
+        <option value="de_dust2">de_dust2 (Dust2)</option>
+        <option value="de_inferno">de_inferno (Inferno)</option>
+        <option value="de_nuke">de_nuke (Nuke)</option>
+        <option value="de_ancient">de_ancient (Ancient)</option>
+        <option value="de_anubis">de_anubis (Anubis)</option>
+        <option value="de_overpass">de_overpass (Overpass)</option>
+      </select>
+
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button type="button" class="cw-btn-outline" style="flex:1" onclick="closeServerRentalModal()">Болих</button>
+        <button type="submit" class="cw-btn-gold" id="srConfirmBtn" style="flex:2">⚡ Түрээслэх (30,000 MZ)</button>
+      </div>
+    </form>
+
+    <!-- Active RCON Credentials View (After Renting) -->
+    <div id="srActiveDetails" style="display:none"></div>
+  </div>
+</div>
+
+<script src="app.js?v=20261130c"></script>
+<script src="mz-upgrade.js?v=20261130c"></script>
 </body>
 </html>

@@ -3732,3 +3732,193 @@ window.addEventListener('DOMContentLoaded', () => {
   fetchGlobalSiteConfig();
   updateOwnerSyncStatusUI();
 });
+
+
+// ===================== 17. 5v5 COMPETITIVE SERVER RENTAL (MATCHES #1-#5, 30K/DAY, RCON CODE) =====================
+const MZ_RENTAL_STORAGE_KEY = 'mz_5v5_server_rentals_v1';
+const RENTABLE_5V5_MATCHES = [
+  { id: 1, name: '5v5 Competitive #01', ip: 'connect.mongolz.gg:27051', features: ['🎥 3D POV GOTV', '128-tick', '🔑 RCON Бүрэн эрх'] },
+  { id: 2, name: '5v5 Competitive #02', ip: 'connect.mongolz.gg:27052', features: ['🎥 3D POV GOTV', '128-tick', '🔑 RCON Бүрэн эрх'] },
+  { id: 3, name: '5v5 Competitive #03', ip: 'connect.mongolz.gg:27053', features: ['🎥 3D POV GOTV', '128-tick', '🔑 RCON Бүрэн эрх'] },
+  { id: 4, name: '5v5 Competitive #04', ip: 'connect.mongolz.gg:27054', features: ['🗺️ 2D Radar', '128-tick', '🔑 RCON Бүрэн эрх'] },
+  { id: 5, name: '5v5 Competitive #05', ip: 'connect.mongolz.gg:27055', features: ['🗺️ 2D Radar', '128-tick', '🔑 RCON Бүрэн эрх'] }
+];
+
+let srActiveModalMatchId = 1;
+
+function getRented5v5Servers() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(MZ_RENTAL_STORAGE_KEY) || '{}');
+    const now = Date.now();
+    // Filter out expired rentals
+    const active = {};
+    for (const [k, v] of Object.entries(raw)) {
+      if (v && v.expiresAt && v.expiresAt > now) active[k] = v;
+    }
+    return active;
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveRented5v5Servers(map) {
+  try { localStorage.setItem(MZ_RENTAL_STORAGE_KEY, JSON.stringify(map)); } catch (e) {}
+}
+
+function getRentalPriceForDays(days) {
+  if (days === 7) return 190000;
+  return days * 30000;
+}
+
+function renderServerRentalGrid() {
+  const grid = document.getElementById('serverRentalGrid');
+  if (!grid) return;
+  const rented = getRented5v5Servers();
+
+  grid.innerHTML = RENTABLE_5V5_MATCHES.map(m => {
+    const active = rented[String(m.id)];
+    const hrsLeft = active ? Math.max(1, Math.ceil((active.expiresAt - Date.now()) / 3600000)) : 0;
+    return `
+      <div class="sr-card ${active ? 'rented' : ''}">
+        <div class="sr-card-top">
+          <span class="sr-card-title">⚔️ ${m.name}</span>
+          <span class="sr-status-pill">${active ? `✅ Таны түрээс (${hrsLeft}ц)` : '🟢 Чөлөөтэй'}</span>
+        </div>
+        <div style="font-size:0.78rem;color:var(--text-muted)">IP: <code style="color:#93c5fd">${m.ip}</code></div>
+        <div class="sr-card-specs">
+          ${m.features.map(f => `<span class="sr-spec-chip">${f}</span>`).join('')}
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px">
+          <span style="font-size:0.86rem;font-weight:800;color:#fde047">30,000 MZ <small style="color:var(--text-muted);font-weight:500">/ өдөр</small></span>
+          ${active
+            ? `<button type="button" class="cw-btn-gold" style="padding:7px 12px;font-size:0.76rem" onclick="openServerRentalModal(${m.id})">🔑 RCON & IP Харах</button>`
+            : `<button type="button" class="cw-btn-gold" style="padding:7px 12px;font-size:0.76rem" onclick="openServerRentalModal(${m.id})">⚡ Түрээслэх</button>`
+          }
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function openServerRentalModal(matchId) {
+  srActiveModalMatchId = matchId;
+  const match = RENTABLE_5V5_MATCHES.find(m => m.id === matchId) || RENTABLE_5V5_MATCHES[0];
+  const rented = getRented5v5Servers()[String(matchId)];
+
+  const titleEl = document.getElementById('srModalTitle');
+  const formEl = document.getElementById('srBookingForm');
+  const detailsEl = document.getElementById('srActiveDetails');
+  if (titleEl) titleEl.textContent = `🖥️ ${match.name} — Түрээс & RCON`;
+
+  if (rented) {
+    if (formEl) formEl.style.display = 'none';
+    if (detailsEl) {
+      detailsEl.style.display = 'block';
+      const connectCmd = rented.svPass ? `connect ${match.ip}; password ${rented.svPass}` : `connect ${match.ip}`;
+      const hrsLeft = Math.max(1, Math.ceil((rented.expiresAt - Date.now()) / 3600000));
+      detailsEl.innerHTML = `
+        <div style="font-size:0.84rem;color:#4ade80;font-weight:800;margin-bottom:10px">✅ Идэвхтэй түрээс · Үлдсэн хугацаа: ${hrsLeft} цаг · Мап: ${rented.map}</div>
+        <div class="sr-rcon-box">
+          <div class="sr-rcon-row">
+            <span>🎮 ${connectCmd}</span>
+            <button type="button" class="cw-btn-outline" style="padding:4px 8px;font-size:0.72rem" onclick="copyRentalText('${connectCmd}')">📋 Хуулах</button>
+          </div>
+          <div class="sr-rcon-row">
+            <span>🔑 rcon_password ${rented.rconPass}</span>
+            <button type="button" class="cw-btn-outline" style="padding:4px 8px;font-size:0.72rem" onclick="copyRentalText('rcon_password ${rented.rconPass}')">📋 Хуулах</button>
+          </div>
+        </div>
+        <div style="font-size:0.76rem;color:#cbd5e1;line-height:1.55;margin-bottom:12px">
+          <strong>Хэрэгтэй RCON командууд (CS2 Console <code>~</code>):</strong><br/>
+          • <code>rcon changelevel de_mirage</code> — Мап солих<br/>
+          • <code>rcon mp_restartgame 1</code> — Тоглолт шинээр эхлүүлэх<br/>
+          • <code>rcon mp_pause_match</code> / <code>rcon mp_unpause_match</code> — Пауз<br/>
+          • <code>rcon kick "Name"</code> — Тоглогч гаргах
+        </div>
+        <button type="button" class="cw-btn-gold" style="width:100%" onclick="closeServerRentalModal()">Ойлголоо</button>
+      `;
+    }
+  } else {
+    if (formEl) formEl.style.display = 'flex';
+    if (detailsEl) detailsEl.style.display = 'none';
+    const rconInp = document.getElementById('srRconInput');
+    if (rconInp) rconInp.value = `MZRCON-${Math.floor(1000 + Math.random() * 9000)}`;
+    const passInp = document.getElementById('srPassInput');
+    if (passInp) passInp.value = `mz5v5`;
+    updateServerRentalTotal();
+  }
+
+  document.getElementById('serverRentalModal')?.classList.add('open');
+}
+
+function closeServerRentalModal() {
+  document.getElementById('serverRentalModal')?.classList.remove('open');
+}
+
+function updateServerRentalTotal() {
+  const days = parseInt(document.getElementById('srDaysSelect')?.value || '1', 10) || 1;
+  const price = getRentalPriceForDays(days);
+  const btn = document.getElementById('srConfirmBtn');
+  if (btn) btn.textContent = `⚡ Түрээслэх (${price.toLocaleString()} MZ)`;
+}
+
+function confirmServerRental(e) {
+  e.preventDefault();
+  const days = parseInt(document.getElementById('srDaysSelect')?.value || '1', 10) || 1;
+  const price = getRentalPriceForDays(days);
+  const rconPass = (document.getElementById('srRconInput')?.value || '').trim() || 'MZRCON2026';
+  const svPass = (document.getElementById('srPassInput')?.value || '').trim();
+  const map = document.getElementById('srMapSelect')?.value || 'de_mirage';
+
+  if (typeof mzBalance !== 'undefined' && mzBalance < price) {
+    if (typeof showToast === 'function') {
+      showToast('info', '🪙', 'MZ Coin хүрэлцэхгүй байна!', `${price.toLocaleString()} MZ Coin шаардлагатай. Дансаа цэнэглэнэ үү.`, 3500);
+    }
+    closeServerRentalModal();
+    if (typeof openTopupModal === 'function') openTopupModal();
+    return;
+  }
+
+  if (typeof mzBalance !== 'undefined') {
+    mzBalance -= price;
+    if (typeof updateMzWalletUI === 'function') updateMzWalletUI();
+  }
+
+  const rented = getRented5v5Servers();
+  rented[String(srActiveModalMatchId)] = {
+    matchId: srActiveModalMatchId,
+    days,
+    rconPass,
+    svPass,
+    map,
+    expiresAt: Date.now() + days * 24 * 60 * 60 * 1000
+  };
+  saveRented5v5Servers(rented);
+  renderServerRentalGrid();
+  openServerRentalModal(srActiveModalMatchId); // Switch modal immediately to RCON credentials view!
+
+  const match = RENTABLE_5V5_MATCHES.find(m => m.id === srActiveModalMatchId);
+  if (typeof showToast === 'function') {
+    showToast('gold', '🖥️', `${match?.name || '5v5 Сервер'} амжилттай түрээслэгдлээ!`, `RCON код: ${rconPass} · ${days} өдөр идэвхтэй.`, 4200);
+  }
+}
+
+function copyRentalText(txt) {
+  navigator.clipboard?.writeText(txt).catch(() => {});
+  if (typeof showToast === 'function') {
+    showToast('success', '📋', 'Амжилттай хуулагдлаа!', txt, 2400);
+  }
+}
+
+// Hide duration picker when viewing Server Rental tab in Shop
+const _origSwitchShopTab = window.switchShopTab;
+window.switchShopTab = function(tab) {
+  if (typeof _origSwitchShopTab === 'function') _origSwitchShopTab(tab);
+  const dp = document.getElementById('durationPicker');
+  if (dp && tab === 'rental') dp.style.display = 'none';
+  if (tab === 'rental') renderServerRentalGrid();
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderServerRentalGrid();
+});
