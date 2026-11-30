@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261130k" />
+  <link rel="stylesheet" href="style.css?v=20261130l" />
 </head>
 <body>
 
@@ -161,7 +161,7 @@
         <div class="obb-owner-sig">
           <span class="obb-crown">👑</span>
           <span class="obb-owner-lbl">OWNER:</span>
-          <span class="obb-owner-name">LorD LaGGeR.!**</span>
+          <span class="obb-owner-name" id="obbOwnerName">LorD LaGGeR.!**</span>
         </div>
       </div>
     </div>
@@ -1853,6 +1853,14 @@
       <!-- Section 0: Big Global Announcement / Clan War Banner -->
       <div class="owner-sec" style="border-color:rgba(240,168,0,0.45)">
         <div class="owner-sec-title">📢 1. Том Зарлал Гаргах ("Clan War" гэж бичвэл Томоор гарна!)</div>
+        <div style="margin-bottom:8px">
+          <label class="cw-form-label" style="margin-top:0;margin-bottom:4px;display:block">👑 Зарлал тавьж буй Owner сонгох:</label>
+          <select id="ownerBannerAuthorSelect" class="steam-input">
+            <option value="LorD LaGGeR.!**">👑 LorD LaGGeR.!**</option>
+            <option value="LorD Tmj**">👑 LorD Tmj**</option>
+            <option value="LorD LaGGeR.!** & LorD Tmj**">👑 LorD LaGGeR.!** & LorD Tmj**</option>
+          </select>
+        </div>
         <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap">
           <input type="text" id="ownerBannerInput" class="steam-input" style="flex:1;min-width:180px" placeholder="Жнь: Clan War эхэллээ! (эсвэл дурын зарлал)" />
           <button type="button" class="cw-btn-gold" onclick="ownerPublishBanner()">📢 Гаргах</button>
@@ -1974,7 +1982,7 @@
   </div>
 </div>
 
-<script src="app.js?v=20261130k"></script>
-<script src="mz-upgrade.js?v=20261130k"></script>
+<script src="app.js?v=20261130l"></script>
+<script src="mz-upgrade.js?v=20261130l"></script>
 </body>
 </html>

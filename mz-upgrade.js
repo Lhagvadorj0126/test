@@ -3472,12 +3472,14 @@ function renderGlobalOwnerBanner() {
   const title = document.getElementById('obbTitle');
   const sub = document.getElementById('obbSub');
   const cta = document.getElementById('obbCtaBtn');
+  const ownerNameEl = document.getElementById('obbOwnerName');
 
   if (badge) badge.textContent = isClanWar ? '⚔️ CLAN WAR LIVE EVENT' : '📢 OWNER ЗАРЛАЛ';
   if (title) title.textContent = isClanWar ? `⚔️ ${txt}` : `📢 ${txt}`;
   if (sub) sub.textContent = isClanWar
     ? '7 Мапын Эзэн болох тулаан болон MZ Coin бооцоот Clan War нээлттэй байна!'
     : 'THE MONGOLZ — GDG CS2 Серверийн албан ёсны мэдэгдэл';
+  if (ownerNameEl) ownerNameEl.textContent = cfg.bannerOwner || 'LorD LaGGeR.!**';
   if (cta) {
     cta.style.display = isClanWar ? '' : 'none';
   }
@@ -3485,6 +3487,7 @@ function renderGlobalOwnerBanner() {
 
 function ownerPublishBanner() {
   const inp = document.getElementById('ownerBannerInput');
+  const authorSel = document.getElementById('ownerBannerAuthorSelect');
   const text = (inp?.value || '').trim();
   if (!text) {
     if (typeof showToast === 'function') showToast('info', '⚠️', 'Зарлалын текстээ бичнэ үү!', 'Жнь: Clan War эхэллээ!', 2500);
@@ -3492,23 +3495,26 @@ function ownerPublishBanner() {
   }
   const cfg = getOwnerConfig();
   cfg.bannerText = text;
+  cfg.bannerOwner = authorSel ? authorSel.value : 'LorD LaGGeR.!**';
   saveOwnerConfig(cfg);
   renderGlobalOwnerBanner();
   if (typeof showToast === 'function') {
-    showToast('gold', '📢', 'Том зарлал амжилттай гарлаа!', text, 3200);
+    showToast('gold', '📢', `Том зарлал гарлаа (${cfg.bannerOwner})!`, text, 3200);
   }
 }
 
 function ownerQuickClanWarBanner() {
   const inp = document.getElementById('ownerBannerInput');
-  const text = 'CLAN WAR ЭХЭЛЛЭЭ — 5v5 МАПЫН ЭЗЭН БОЛОХ ТУЛААН!';
+  const authorSel = document.getElementById('ownerBannerAuthorSelect');
+  const text = 'Clan War эхэллээ — 5v5 Мапын Эзэн болох тулаан!';
   if (inp) inp.value = text;
   const cfg = getOwnerConfig();
   cfg.bannerText = text;
+  cfg.bannerOwner = authorSel ? authorSel.value : 'LorD LaGGeR.!**';
   saveOwnerConfig(cfg);
   renderGlobalOwnerBanner();
   if (typeof showToast === 'function') {
-    showToast('gold', '⚔️', 'Том CLAN WAR зарлал гарлаа!', 'Сайтын бүх хуудасны дээр томоор харагдаж байна.', 3200);
+    showToast('gold', '⚔️', `Том Clan War зарлал гарлаа (${cfg.bannerOwner})!`, 'Сайтын бүх хуудасны дээр харагдаж байна.', 3200);
   }
 }
 
@@ -3652,6 +3658,8 @@ window.syncOwnerPanelUI = function() {
   const cfg = getOwnerConfig();
   const bInp = document.getElementById('ownerBannerInput');
   if (bInp) bInp.value = cfg.bannerText || '';
+  const bAuth = document.getElementById('ownerBannerAuthorSelect');
+  if (bAuth && cfg.bannerOwner) bAuth.value = cfg.bannerOwner;
   renderOwnerPendingAds();
 };
 
@@ -3730,6 +3738,7 @@ async function fetchGlobalSiteConfig() {
       pinHash: remote.pinHash || localCfg.pinHash || '',
       weather: remote.weather || localCfg.weather,
       bannerText: typeof remote.bannerText === 'string' ? remote.bannerText : localCfg.bannerText,
+      bannerOwner: remote.bannerOwner || localCfg.bannerOwner || 'LorD LaGGeR.!**',
       arenaLocked: typeof remote.arenaLocked === 'boolean' ? remote.arenaLocked : localCfg.arenaLocked,
       arenaMode: remote.arenaMode || localCfg.arenaMode,
       arenaKey: remote.arenaKey || localCfg.arenaKey,
@@ -3772,6 +3781,7 @@ async function pushGlobalSiteConfigToGitHub(showSuccessToast = false) {
     pinHash: cfg.pinHash || '',
     weather: cfg.weather || 'summer',
     bannerText: cfg.bannerText || '',
+    bannerOwner: cfg.bannerOwner || 'LorD LaGGeR.!**',
     arenaLocked: !!cfg.arenaLocked,
     arenaMode: cfg.arenaMode || 'vip_or_key',
     arenaKey: cfg.arenaKey || 'MZPOV2026',
