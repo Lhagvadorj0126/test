@@ -8350,3 +8350,81 @@ body.owner-hud-visible .cs2-hunt-hud {
   gap: 8px;
   word-break: break-all;
 }
+
+
+/* ===================== SHOP EXTRAS (#3 EFFECTS/TAG, #4 RARE SKIN RENTAL, #6 MEGAPHONE) ===================== */
+
+.mz-extras-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.mz-extra-card {
+  padding: 18px;
+  border-radius: 14px;
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.92), rgba(10, 14, 28, 0.95));
+  border: 1px solid rgba(240, 168, 0, 0.32);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 11px;
+  transition: transform 0.16s ease, border-color 0.2s ease;
+}
+
+.mz-extra-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(240, 168, 0, 0.72);
+}
+
+.mec-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mec-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(240, 168, 0, 0.16);
+  border: 1px solid rgba(240, 168, 0, 0.5);
+  color: #fde047;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.mec-status {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.mz-extra-card h4 {
+  margin: 0;
+  font-size: 1.02rem;
+  color: #fff;
+}
+
+.mz-extra-card p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.mec-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mec-mini-note {
+  font-size: 0.74rem;
+  color: #94a3b8;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+}

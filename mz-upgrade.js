@@ -3922,3 +3922,128 @@ window.switchShopTab = function(tab) {
 window.addEventListener('DOMContentLoaded', () => {
   renderServerRentalGrid();
 });
+
+
+// ===================== 18. SHOP EXTRAS (#3 EFFECTS/TAG, #4 RARE SKIN RENTAL, #6 MEGAPHONE) =====================
+
+function buyEffectsAndTagPack() {
+  const price = 5000;
+  const killFx = document.getElementById('fxKillSelect')?.value || '⚡ Цахилгаан';
+  const tracer = document.getElementById('fxTracerSelect')?.value || '💛 Алтан Неон';
+  const rawTag = (document.getElementById('fxCustomTagInput')?.value || '').trim().toUpperCase().replace(/[^A-Z0-9А-ЯӨҮ_\- ]/gi, '').slice(0, 14);
+  const tag = rawTag ? `[${rawTag}]` : '[MZ PRO]';
+
+  if (typeof mzBalance !== 'undefined' && mzBalance < price) {
+    if (typeof showToast === 'function') showToast('info', '🪙', 'MZ Coin хүрэлцэхгүй байна!', '5,000 MZ Coin шаардлагатай.', 3200);
+    if (typeof openTopupModal === 'function') openTopupModal();
+    return;
+  }
+
+  if (typeof mzBalance !== 'undefined') {
+    mzBalance -= price;
+    if (typeof updateMzWalletUI === 'function') updateMzWalletUI();
+  }
+
+  const pack = { killFx, tracer, tag, expiresAt: Date.now() + 30 * 24 * 60 * 60 * 1000 };
+  try { localStorage.setItem('mz_fx_tag_pack_v1', JSON.stringify(pack)); } catch (e) {}
+
+  const st = document.getElementById('fxPackStatus');
+  if (st) { st.textContent = `✅ ${tag} (30 хоног)`; st.style.color = '#4ade80'; }
+
+  if (typeof appendChatMessage === 'function') {
+    const author = (window.steamUser && window.steamUser.name) ? window.steamUser.name : 'Тоглогч';
+    appendChatMessage(tag, '#d946ef', author, `✨ Шинэ Kill Effect (${killFx}) + ${tracer} сумны мөр идэвхжүүллээ!`);
+  }
+  if (typeof showToast === 'function') {
+    showToast('gold', '✨', `Багц идэвхжлээ: ${tag}`, `${killFx} · ${tracer} (30 хоног)`, 3800);
+  }
+}
+
+function rentRareGodTierSkin() {
+  const price = 3000;
+  const selVal = document.getElementById('rareSkinSelect')?.value || 'awp|Dragon Lore';
+  const [wid, skinName] = selVal.split('|');
+
+  if (typeof mzBalance !== 'undefined' && mzBalance < price) {
+    if (typeof showToast === 'function') showToast('info', '🪙', 'MZ Coin хүрэлцэхгүй байна!', '3,000 MZ Coin шаардлагатай.', 3200);
+    if (typeof openTopupModal === 'function') openTopupModal();
+    return;
+  }
+
+  if (typeof mzBalance !== 'undefined') {
+    mzBalance -= price;
+    if (typeof updateMzWalletUI === 'function') updateMzWalletUI();
+  }
+
+  // Equip the rented God-Tier skin directly in Skin Changer!
+  const wepObj = (typeof getAllWeaponsFlat === 'function' ? getAllWeaponsFlat() : []).find(w => w.id === wid);
+  const wepName = wepObj ? wepObj.name : wid.toUpperCase();
+  const realData = typeof getRealSkinData === 'function' ? getRealSkinData(wepName, { name: skinName }) : null;
+
+  if (typeof sc_equipped !== 'undefined') {
+    sc_equipped[wid] = {
+      weaponId: wid,
+      weaponName: wepName,
+      name: `${skinName} (3 хоног түрээс)`,
+      rarity: 'covert',
+      emoji: '👑',
+      image: (realData && realData.image) || '',
+      paintId: (realData && realData.paintId) || 344,
+      float: 0.0042,
+      wear: 'Factory New',
+      statTrak: true
+    };
+    if (typeof renderEquippedStrip === 'function') renderEquippedStrip();
+  }
+
+  const st = document.getElementById('rareRentStatus');
+  if (st) { st.textContent = `✅ ${skinName} (72ц)`; st.style.color = '#4ade80'; }
+
+  if (typeof showToast === 'function') {
+    showToast('gold', '🗡️', `${wepName} | ${skinName} 3 хоног түрээслэгдлээ!`, 'Skin Changer дээр шууд зүүгдлээ — 3D Inspect хийж үзээрэй!', 4000);
+  }
+}
+
+function sendGlobalMegaphone() {
+  const price = 1500;
+  const inp = document.getElementById('megaphoneMsgInput');
+  const msg = (inp?.value || '').trim();
+  if (!msg) {
+    if (typeof showToast === 'function') showToast('info', '⚠️', 'Мегафоноор цацах мессежээ бичнэ үү!', 'Жнь: 5v5 +1 хүн хэрэгтэй!', 2600);
+    return;
+  }
+
+  if (typeof mzBalance !== 'undefined' && mzBalance < price) {
+    if (typeof showToast === 'function') showToast('info', '🪙', 'MZ Coin хүрэлцэхгүй байна!', '1,500 MZ Coin шаардлагатай.', 3200);
+    if (typeof openTopupModal === 'function') openTopupModal();
+    return;
+  }
+
+  if (typeof mzBalance !== 'undefined') {
+    mzBalance -= price;
+    if (typeof updateMzWalletUI === 'function') updateMzWalletUI();
+  }
+
+  const author = (window.steamUser && window.steamUser.name) ? window.steamUser.name : 'Тоглогч';
+  if (typeof appendChatMessage === 'function') {
+    appendChatMessage('[📢 МЕГАФОН]', '#f0a800', author, msg);
+  }
+  if (typeof pushLiveDrop === 'function') {
+    pushLiveDrop(`📢 <strong>[МЕГАФОН] ${author}:</strong> ${msg}`);
+  }
+  if (inp) inp.value = '';
+
+  if (typeof showToast === 'function') {
+    showToast('gold', '📢', 'Мегафон зарлал бүх серверт цацагдлаа!', msg, 4000);
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  try {
+    const savedPack = JSON.parse(localStorage.getItem('mz_fx_tag_pack_v1') || 'null');
+    if (savedPack && savedPack.expiresAt > Date.now()) {
+      const st = document.getElementById('fxPackStatus');
+      if (st) { st.textContent = `✅ ${savedPack.tag} (Идэвхтэй)`; st.style.color = '#4ade80'; }
+    }
+  } catch (e) {}
+});

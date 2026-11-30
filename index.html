@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261130c" />
+  <link rel="stylesheet" href="style.css?v=20261130d" />
 </head>
 <body>
 
@@ -921,6 +921,74 @@
 
     <!-- PERKS GRID -->
     <div class="shop-panel" id="shopPanel-perks">
+      <!-- Featured Interactive MZ Coin Services (#3 Effects/Tag, #4 Rare Skin Rental, #6 Global Megaphone) -->
+      <div class="mz-extras-grid">
+
+        <!-- #3: Kill Effect, Neon Bullet Tracers & Custom [TAG] -->
+        <div class="mz-extra-card">
+          <div class="mec-top">
+            <span class="mec-badge">✨ #3 · 5,000 MZ / САР</span>
+            <span class="mec-status" id="fxPackStatus">⚪ Идэвхгүй</span>
+          </div>
+          <h4>✨ Kill Effect, Сумны Мөр & Custom [TAG]</h4>
+          <p>Хүн унагахад тусгай эффект цацрах, неон сумны мөр үлдээх болон чат дээр өөрийн `[TAG]` зүүх багц!</p>
+          <div class="mec-fields">
+            <select id="fxKillSelect" class="steam-input">
+              <option value="⚡ Цахилгаан (Lightning)">⚡ Kill Effect: Цахилгаан</option>
+              <option value="👑 Алтан Оч (Gold Sparks)">👑 Kill Effect: Алтан Оч</option>
+              <option value="🔥 Галт Дэлбэрэлт (Inferno)">🔥 Kill Effect: Галт Дэлбэрэлт</option>
+              <option value="❄️ Мөсөн Хагарал (Frost)">❄️ Kill Effect: Мөсөн Хагарал</option>
+            </select>
+            <select id="fxTracerSelect" class="steam-input">
+              <option value="💛 Алтан Неон">💛 Сумны мөр: Алтан Неон</option>
+              <option value="💜 Ягаан Overlord">💜 Сумны мөр: Ягаан Overlord</option>
+              <option value="💙 Цэнхэр Cyber">💙 Сумны мөр: Цэнхэр Cyber</option>
+              <option value="💚 Ногоон Toxic">💚 Сумны мөр: Ногоон Toxic</option>
+            </select>
+            <input type="text" id="fxCustomTagInput" class="steam-input" placeholder="Өөрийн [TAG] (жнь: SNIPER, KING)" maxlength="14" />
+          </div>
+          <button type="button" class="cw-btn-gold" style="width:100%" onclick="buyEffectsAndTagPack()">⚡ Багц Авах (5,000 MZ)</button>
+        </div>
+
+        <!-- #4: Rare God-Tier Skin & Knife 3-Day Rental -->
+        <div class="mz-extra-card">
+          <div class="mec-top">
+            <span class="mec-badge">🗡️ #4 · 3,000 MZ / 3 ХОНОГ</span>
+            <span class="mec-status" id="rareRentStatus">🟢 Бэлэн</span>
+          </div>
+          <h4>🗡️ Ховор Скин & Хутга Түрээслэх</h4>
+          <p>Хамгийн үнэтэй, ховор CS2 хутга/буу/бээлийг 3 хоног түрээслээд Skin Changer дээр шууд зүүж тоглоорой!</p>
+          <div class="mec-fields">
+            <select id="rareSkinSelect" class="steam-input">
+              <option value="awp|Dragon Lore">🎯 AWP | Dragon Lore (FN) — 3,000 MZ</option>
+              <option value="karambit|Gamma Doppler">🗡️ Karambit | Gamma Doppler Emerald — 3,000 MZ</option>
+              <option value="butterfly|Doppler">🦋 Butterfly Knife | Doppler Sapphire — 3,000 MZ</option>
+              <option value="sport|Pandora's Box">🧤 Sport Gloves | Pandora's Box — 3,000 MZ</option>
+              <option value="m4a4|Howl">🐺 M4A4 | Howl (Contraband) — 3,000 MZ</option>
+              <option value="ak47|Wild Lotus">🌸 AK-47 | Wild Lotus (FN) — 3,000 MZ</option>
+            </select>
+            <div class="mec-mini-note">⏱️ Түрээслэнгүүт Skin Changer дээр автоматаар <strong>Equipped</strong> болно!</div>
+          </div>
+          <button type="button" class="cw-btn-gold" style="width:100%" onclick="rentRareGodTierSkin()">🗡️ 3 Хоног Түрээслэх (3,000 MZ)</button>
+        </div>
+
+        <!-- #6: Global Server & Live Chat Megaphone -->
+        <div class="mz-extra-card">
+          <div class="mec-top">
+            <span class="mec-badge">📢 #6 · 1,500 MZ / 1 УДАА</span>
+            <span class="mec-status" style="color:#fde047">🔴 Live Шууд</span>
+          </div>
+          <h4>📢 Бүх Серверийн Мегафон Зарлал</h4>
+          <p>Public, DM, 5v5 бүх сервер болон сайтын Live Chat дээр алтан өнгөтэй том зарлал шууд цацна!</p>
+          <div class="mec-fields">
+            <input type="text" id="megaphoneMsgInput" class="steam-input" placeholder="Жнь: ⚔️ 5v5 +1 сайн AWPer хэрэгтэй байна!" maxlength="110" />
+            <div class="mec-mini-note">💬 Live Chat болон Live Drops самбар дээр тэр дороо тод алтан өнгөөр гарна.</div>
+          </div>
+          <button type="button" class="cw-btn-gold" style="width:100%" onclick="sendGlobalMegaphone()">📢 Мегафон Цацах (1,500 MZ)</button>
+        </div>
+
+      </div>
+
       <div class="perks-grid" id="perksGrid">
         <!-- Rendered by JS -->
       </div>
@@ -1892,7 +1960,7 @@
   </div>
 </div>
 
-<script src="app.js?v=20261130c"></script>
-<script src="mz-upgrade.js?v=20261130c"></script>
+<script src="app.js?v=20261130d"></script>
+<script src="mz-upgrade.js?v=20261130d"></script>
 </body>
 </html>
