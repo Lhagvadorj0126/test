@@ -1388,7 +1388,7 @@ function renderTop15Leaderboard() {
   if (!tbody || !cfg) return;
 
   if (headRow) {
-    headRow.innerHTML = cfg.cols.map(c => `<th>${c}</th>`).join('');
+    headRow.innerHTML = [...cfg.cols.slice(0, 2), '🇲🇳 Цол', ...cfg.cols.slice(2)].map(c => `<th>${c}</th>`).join('');
   }
 
   const kzMaps = ['kz_neon_bhop', 'kz_quantum', 'kz_colors_v2', 'bhop_mongol', 'kz_synergy'];
@@ -1401,7 +1401,12 @@ function renderTop15Leaderboard() {
     const avatarColor = (typeof AVATAR_COLORS !== 'undefined') ? AVATAR_COLORS[i % AVATAR_COLORS.length] : '#f0a800';
     const kd = (2.15 - i * 0.06).toFixed(2);
     const hs = Math.max(38, 72 - i * 2);
-    const elo = 2850 - i * 75;
+    const elo = 62000 - i * 1150;
+
+    // Top 1-10 -> 👑 Их Хаан | Top 11+ -> ⚔️ Хаан
+    const rankBadgeHtml = rankNum <= 10
+      ? `<span class="mr-badge is-ih-haan">👑 <span class="mr-badge-txt">Их Хаан</span></span>`
+      : `<span class="mr-badge" style="--mr-color:#f59e0b">⚔️ Хаан</span>`;
 
     let col3, col4, col5, col6;
     if (activeTop15Tab === 'kz') {
@@ -1419,20 +1424,24 @@ function renderTop15Leaderboard() {
       col3 = `<span style="color:#ef4444;font-weight:800">🗡️ ${cfg.base - i * cfg.step}</span>`;
       col4 = `${74 - i}%`;
       col5 = i < 5 ? '+20 HP' : '+10 HP';
-      col6 = elo;
+      col6 = elo.toLocaleString();
     } else if (activeTop15Tab === 'zeus') {
       col3 = `<span style="color:#38bdf8;font-weight:800">⚡ ${cfg.base - i * cfg.step}</span>`;
       col4 = `${88 - i * 2}%`;
       col5 = `${Math.max(2, 9 - Math.floor(i / 2))}x`;
-      col6 = elo;
+      col6 = elo.toLocaleString();
     } else {
       col3 = `<span style="color:#ffd000;font-weight:800">${(cfg.base - i * cfg.step).toLocaleString()}</span>`;
       col4 = `${hs}%`;
       col5 = kd;
-      col6 = elo;
+      col6 = elo.toLocaleString();
     }
 
-    return `
+    const cutoffDivider = rankNum === 11
+      ? `<tr class="lb-cutoff-row"><td colspan="7">▲ TOP 1–10: 👑 ИХ ХААН ЦОЛНЫ БҮС · ▼ #11 БОЛОН ТҮҮНЭЭС ДООШ: ⚔️ ХААН</td></tr>`
+      : '';
+
+    return cutoffDivider + `
       <tr onclick="if(typeof openPlayerProfile==='function')openPlayerProfile('${pName}')" style="cursor:pointer">
         <td class="lb-rank">${medal}</td>
         <td>
@@ -1441,6 +1450,7 @@ function renderTop15Leaderboard() {
             <span class="lb-name">${pName}</span>
           </div>
         </td>
+        <td>${rankBadgeHtml}</td>
         <td>${col3}</td>
         <td>${col4}</td>
         <td>${col5}</td>
@@ -4082,4 +4092,42 @@ window.addEventListener('DOMContentLoaded', () => {
       if (st) { st.textContent = `✅ ${savedPack.tag} (Идэвхтэй)`; st.style.color = '#4ade80'; }
     }
   } catch (e) {}
+});
+
+
+// ===================== 19. 15 NEON MONGOLIAN EMPIRE CS2 RANKS (ЦЭРЭГ -> ИХ ХААН) =====================
+const MONGOL_15_RANKS = [
+  { tier: 1,  name: 'Цэрэг',          icon: '🪖', color: '#94a3b8', req: '0+ оноо' },
+  { tier: 2,  name: 'Аравт',          icon: '🛡️', color: '#b45309', req: '1,500+ оноо' },
+  { tier: 3,  name: 'Зуут',           icon: '⚔️', color: '#ca8a04', req: '3,000+ оноо' },
+  { tier: 4,  name: 'Мянгат',         icon: '🏹', color: '#cbd5e1', req: '5,000+ оноо' },
+  { tier: 5,  name: 'Түмэт',          icon: '🐺', color: '#22c55e', req: '7,500+ оноо' },
+  { tier: 6,  name: 'Баатар',         icon: '🔥', color: '#10b981', req: '10,500+ оноо' },
+  { tier: 7,  name: 'Жанжин',         icon: '🦅', color: '#06b6d4', req: '14,000+ оноо' },
+  { tier: 8,  name: 'Их Жанжин',      icon: '⚡', color: '#3b82f6', req: '18,000+ оноо' },
+  { tier: 9,  name: 'Өрлөг Жанжин',   icon: '🔱', color: '#6366f1', req: '22,500+ оноо' },
+  { tier: 10, name: 'Ноён',           icon: '💠', color: '#8b5cf6', req: '27,500+ оноо' },
+  { tier: 11, name: 'Их Ноён',        icon: '💎', color: '#a855f7', req: '33,000+ оноо' },
+  { tier: 12, name: 'Тайж',           icon: '🌟', color: '#d946ef', req: '39,000+ оноо' },
+  { tier: 13, name: 'Ван',            icon: '🐉', color: '#f43f5e', req: '46,000+ оноо' },
+  { tier: 14, name: 'Хаан',           icon: '⚔️', color: '#f59e0b', req: '55,000+ / #11+' },
+  { tier: 15, name: 'Их Хаан',        icon: '👑', color: '#ffd700', req: 'Зөвхөн TOP 1–10', isIhHaan: true }
+];
+
+function renderMongol15RanksShowcase() {
+  const grid = document.getElementById('mongolRanksGrid');
+  if (!grid) return;
+  grid.innerHTML = MONGOL_15_RANKS.map(r => `
+    <div class="mr-tier-card ${r.isIhHaan ? 'is-ih-haan' : ''}" style="--mr-color:${r.color}">
+      <span class="mr-tier-ico">${r.icon}</span>
+      <div>
+        <div class="mr-tier-name">${r.tier}. ${r.name}</div>
+        <div class="mr-tier-elo">${r.req}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderMongol15RanksShowcase();
 });

@@ -8491,3 +8491,133 @@ body.owner-hud-visible .cs2-hunt-hud {
   position: relative;
   z-index: 2;
 }
+
+
+/* ===================== 15 NEON MONGOL EMPIRE CS2 RANKS & TOP 10 IH HAAN ===================== */
+
+.mr-ladder-box {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(10, 12, 24, 0.88);
+  border: 1px solid rgba(240, 168, 0, 0.28);
+  margin-bottom: 22px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.mr-ladder-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.mr-rule-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(217, 70, 239, 0.16);
+  border: 1px solid rgba(217, 70, 239, 0.55);
+  color: #f0abfc;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.mr-ladder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 8px;
+}
+
+.mr-tier-card {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid var(--mr-color, #94a3b8);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--mr-color, #94a3b8) 22%, transparent);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.16s ease, box-shadow 0.18s ease;
+}
+
+.mr-tier-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--mr-color, #94a3b8) 48%, transparent);
+}
+
+.mr-tier-card.is-ih-haan {
+  background: linear-gradient(135deg, rgba(240, 168, 0, 0.16), rgba(217, 70, 239, 0.18));
+  border-color: #ffd700;
+  box-shadow: 0 0 20px rgba(217, 70, 239, 0.35), 0 0 12px rgba(255, 215, 0, 0.35);
+}
+
+.mr-tier-ico {
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.mr-tier-name {
+  font-weight: 800;
+  font-size: 0.82rem;
+  color: var(--mr-color, #fff);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--mr-color, #fff) 45%, transparent);
+  line-height: 1.15;
+}
+
+.mr-tier-card.is-ih-haan .mr-tier-name {
+  background: linear-gradient(90deg, #ffd700, #f0abfc, #d946ef, #ffd700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+
+.mr-tier-elo {
+  font-size: 0.68rem;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+/* Inline Neon Rank Pill inside Top 15 Leaderboard Table */
+.mr-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--mr-color, #f59e0b);
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid var(--mr-color, #f59e0b);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--mr-color, #f59e0b) 35%, transparent);
+  white-space: nowrap;
+}
+
+.mr-badge.is-ih-haan {
+  background: linear-gradient(135deg, rgba(240, 168, 0, 0.2), rgba(217, 70, 239, 0.24));
+  border: 1px solid #ffd700;
+  box-shadow: 0 0 14px rgba(217, 70, 239, 0.45), 0 0 8px rgba(255, 215, 0, 0.45);
+}
+
+.mr-badge.is-ih-haan .mr-badge-txt {
+  background: linear-gradient(90deg, #ffd700, #f0abfc, #ffd700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.lb-cutoff-row td {
+  background: linear-gradient(90deg, rgba(217, 70, 239, 0.14), rgba(240, 168, 0, 0.14)) !important;
+  color: #fde047 !important;
+  font-size: 0.74rem !important;
+  font-weight: 800 !important;
+  text-align: center !important;
+  padding: 7px 10px !important;
+  letter-spacing: 0.04em;
+  border-top: 1px dashed rgba(253, 224, 71, 0.55) !important;
+  border-bottom: 1px dashed rgba(217, 70, 239, 0.45) !important;
+}
