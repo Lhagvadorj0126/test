@@ -50,6 +50,7 @@
       <button class="hw-btn" data-weather="rain" onclick="setManualWeather('rain', this)" title="Бороо · Солонго">🌧️ Бороо</button>
       <button class="hw-btn" data-weather="spring" onclick="setManualWeather('spring', this)" title="Хавар">🌸 Хавар</button>
       <button class="hw-btn" data-weather="autumn" onclick="setManualWeather('autumn', this)" title="Намар">🍂 Намар</button>
+      <button class="hw-btn" data-weather="christmas" onclick="setManualWeather('christmas', this)" title="Шинэ жил · Гацуур, Санта, Цасан ширхэг">🎄 Шинэ жил</button>
       <button class="hw-btn" data-weather="auto" onclick="setManualWeather('auto', this)" title="Улаанбаатарын бодит цаг агаар">🌍 Auto</button>
     </div>
     <div class="hud-stats-row">
@@ -1890,6 +1891,7 @@
           <button type="button" class="cw-btn-outline owner-w-btn" data-ow="spring" onclick="ownerSetWeather('spring')">🌸 Хавар</button>
           <button type="button" class="cw-btn-outline owner-w-btn" data-ow="autumn" onclick="ownerSetWeather('autumn')">🍂 Намар</button>
           <button type="button" class="cw-btn-outline owner-w-btn" data-ow="auto" onclick="ownerSetWeather('auto')">🌍 УБ Auto</button>
+          <button type="button" class="cw-btn-outline owner-w-btn" data-ow="christmas" onclick="ownerSetWeather('christmas')" style="grid-column:span 3;border-color:rgba(239,68,68,0.65);color:#fde047;background:linear-gradient(90deg,rgba(185,28,28,0.28),rgba(21,128,61,0.28))">🎄 Шинэ Жил / Christmas (Гацуур · Санта · Цасан ширхэг)</button>
         </div>
         <label class="owner-check-row">
           <input type="checkbox" id="ownerShowHudCheck" onchange="ownerToggleHudVisibility(this.checked)" />
@@ -1982,7 +1984,7 @@
   </div>
 </div>
 
-<script src="app.js?v=20261130n"></script>
-<script src="mz-upgrade.js?v=20261130n"></script>
+<script src="app.js?v=20261130q"></script>
+<script src="mz-upgrade.js?v=20261130q"></script>
 </body>
 </html>
