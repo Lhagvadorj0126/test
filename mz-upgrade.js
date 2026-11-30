@@ -766,18 +766,18 @@ window.renderUBWeatherScene = function(ctx, w, h, px = 0, py = 0) {
 };
 
 
-// ===================== 3. SERVERS (2 PUBLIC 24-SLOT, 2 DM, 1 KZ) + EXACT 3D MOVING MAP BACKGROUNDS =====================
+// ===================== 3. SERVERS (2 PUBLIC 24-SLOT, 2 DM, 1 KZ) + EXACT LOCAL CS2 HD MAP BACKGROUNDS =====================
 const MAP_BG_CONFIG = {
-  de_dust2:    { img: 'https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/de_dust2.jpg',    fallback: 'assets/images/map_dust2.jpg',  tint: 'rgba(245, 158, 11, 0.22)' },
-  de_mirage:   { img: 'https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/de_mirage.jpg',   fallback: 'assets/images/map_mirage.jpg', tint: 'rgba(234, 88, 12, 0.22)' },
-  de_inferno:  { img: 'https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/de_inferno.jpg',  fallback: 'assets/images/map_mirage.jpg', tint: 'rgba(220, 38, 38, 0.25)' },
-  de_ancient:  { img: 'https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/de_ancient.jpg',  fallback: 'assets/images/hero_bg.jpg',    tint: 'rgba(22, 163, 74, 0.25)' },
-  de_nuke:     { img: 'https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/de_nuke.jpg',     fallback: 'assets/images/hero_bg.jpg',    tint: 'rgba(59, 130, 246, 0.26)' },
-  de_anubis:   { img: 'https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/de_anubis.jpg',   fallback: 'assets/images/map_dust2.jpg',  tint: 'rgba(234, 179, 8, 0.24)' },
-  de_overpass: { img: 'https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/de_overpass.jpg', fallback: 'assets/images/map_surf.jpg',   tint: 'rgba(16, 185, 129, 0.24)' },
-  de_vertigo:  { img: 'https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/de_vertigo.jpg',  fallback: 'assets/images/map_surf.jpg',   tint: 'rgba(14, 165, 233, 0.26)' },
-  de_train:    { img: 'https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/de_train.jpg',    fallback: 'assets/images/hero_bg.jpg',    tint: 'rgba(148, 163, 184, 0.25)' },
-  kz_neon_bhop:{ img: 'assets/images/map_surf.jpg', fallback: 'assets/images/map_surf.jpg', tint: 'rgba(168, 85, 247, 0.26)' }
+  de_dust2:    { img: 'assets/images/maps/de_dust2.png',    fallback: 'assets/images/map_dust2.jpg',  tint: 'rgba(245, 158, 11, 0.16)' },
+  de_mirage:   { img: 'assets/images/maps/de_mirage.png',   fallback: 'assets/images/map_mirage.jpg', tint: 'rgba(234, 88, 12, 0.16)' },
+  de_inferno:  { img: 'assets/images/maps/de_inferno.png',  fallback: 'assets/images/map_mirage.jpg', tint: 'rgba(220, 38, 38, 0.18)' },
+  de_ancient:  { img: 'assets/images/maps/de_ancient.png',  fallback: 'assets/images/hero_bg.jpg',    tint: 'rgba(22, 163, 74, 0.18)' },
+  de_nuke:     { img: 'assets/images/maps/de_nuke.png',     fallback: 'assets/images/hero_bg.jpg',    tint: 'rgba(59, 130, 246, 0.18)' },
+  de_anubis:   { img: 'assets/images/maps/de_anubis.png',   fallback: 'assets/images/map_dust2.jpg',  tint: 'rgba(234, 179, 8, 0.18)' },
+  de_overpass: { img: 'assets/images/maps/de_overpass.png', fallback: 'assets/images/map_surf.jpg',   tint: 'rgba(16, 185, 129, 0.18)' },
+  de_vertigo:  { img: 'assets/images/maps/de_vertigo.png',  fallback: 'assets/images/map_surf.jpg',   tint: 'rgba(14, 165, 233, 0.18)' },
+  de_train:    { img: 'assets/images/maps/de_train.png',    fallback: 'assets/images/hero_bg.jpg',    tint: 'rgba(148, 163, 184, 0.18)' },
+  kz_neon_bhop:{ img: 'assets/images/map_surf.jpg',         fallback: 'assets/images/map_surf.jpg',   tint: 'rgba(168, 85, 247, 0.2)' }
 };
 
 function getMapBgInfo(mapName) {
@@ -2430,13 +2430,13 @@ window.addEventListener('DOMContentLoaded', () => {
 // ===================== 12. CLAN WAR ARENA ENGINE (KING OF THE MAP, BOUNTY, VETO, BRACKET, LFT) =====================
 
 const CW_CS2_MAPS = [
-  { key: 'de_mirage',   name: 'Mirage',   emoji: '🏜️', kingTag: 'KHAN', daysHeld: 6, record: '9W - 1L', tax: 2000, img: 'https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/de_mirage.jpg',   fallback: 'assets/images/map_mirage.jpg', tint: 'rgba(245, 158, 11, 0.28)' },
-  { key: 'de_dust2',    name: 'Dust2',    emoji: '☀️', kingTag: 'MGL',  daysHeld: 4, record: '7W - 2L', tax: 2000, img: 'https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/de_dust2.jpg',    fallback: 'assets/images/map_dust2.jpg',  tint: 'rgba(234, 179, 8, 0.28)' },
-  { key: 'de_inferno',  name: 'Inferno',  emoji: '🔥', kingTag: 'GDG',  daysHeld: 3, record: '6W - 1L', tax: 2000, img: 'https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/de_inferno.jpg',  fallback: 'assets/images/map_mirage.jpg', tint: 'rgba(239, 68, 68, 0.30)' },
-  { key: 'de_nuke',     name: 'Nuke',     emoji: '☢️', kingTag: 'UBX',  daysHeld: 2, record: '5W - 2L', tax: 2000, img: 'https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/de_nuke.jpg',     fallback: 'assets/images/hero_bg.jpg',    tint: 'rgba(59, 130, 246, 0.30)' },
-  { key: 'de_ancient',  name: 'Ancient',  emoji: '🌿', kingTag: 'WOLF', daysHeld: 5, record: '6W - 0L', tax: 2000, img: 'https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/de_ancient.jpg',  fallback: 'assets/images/hero_bg.jpg',    tint: 'rgba(34, 197, 94, 0.30)' },
-  { key: 'de_anubis',   name: 'Anubis',   emoji: '🏺', kingTag: 'KHAN', daysHeld: 3, record: '4W - 1L', tax: 2000, img: 'https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/de_anubis.jpg',   fallback: 'assets/images/map_dust2.jpg',  tint: 'rgba(245, 158, 11, 0.30)' },
-  { key: 'de_overpass', name: 'Overpass', emoji: '🌉', kingTag: 'NOIR', daysHeld: 1, record: '3W - 1L', tax: 2000, img: 'https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/de_overpass.jpg', fallback: 'assets/images/map_surf.jpg',   tint: 'rgba(16, 185, 129, 0.30)' }
+  { key: 'de_mirage',   name: 'Mirage',   emoji: '🏜️', kingTag: 'KHAN', daysHeld: 6, record: '9W - 1L', tax: 2000, img: 'assets/images/maps/de_mirage.png',   fallback: 'assets/images/map_mirage.jpg', tint: 'rgba(245, 158, 11, 0.22)' },
+  { key: 'de_dust2',    name: 'Dust2',    emoji: '☀️', kingTag: 'MGL',  daysHeld: 4, record: '7W - 2L', tax: 2000, img: 'assets/images/maps/de_dust2.png',    fallback: 'assets/images/map_dust2.jpg',  tint: 'rgba(234, 179, 8, 0.22)' },
+  { key: 'de_inferno',  name: 'Inferno',  emoji: '🔥', kingTag: 'GDG',  daysHeld: 3, record: '6W - 1L', tax: 2000, img: 'assets/images/maps/de_inferno.png',  fallback: 'assets/images/map_mirage.jpg', tint: 'rgba(239, 68, 68, 0.24)' },
+  { key: 'de_nuke',     name: 'Nuke',     emoji: '☢️', kingTag: 'UBX',  daysHeld: 2, record: '5W - 2L', tax: 2000, img: 'assets/images/maps/de_nuke.png',     fallback: 'assets/images/hero_bg.jpg',    tint: 'rgba(59, 130, 246, 0.24)' },
+  { key: 'de_ancient',  name: 'Ancient',  emoji: '🌿', kingTag: 'WOLF', daysHeld: 5, record: '6W - 0L', tax: 2000, img: 'assets/images/maps/de_ancient.png',  fallback: 'assets/images/hero_bg.jpg',    tint: 'rgba(34, 197, 94, 0.24)' },
+  { key: 'de_anubis',   name: 'Anubis',   emoji: '🏺', kingTag: 'KHAN', daysHeld: 3, record: '4W - 1L', tax: 2000, img: 'assets/images/maps/de_anubis.png',   fallback: 'assets/images/map_dust2.jpg',  tint: 'rgba(245, 158, 11, 0.24)' },
+  { key: 'de_overpass', name: 'Overpass', emoji: '🌉', kingTag: 'NOIR', daysHeld: 1, record: '3W - 1L', tax: 2000, img: 'assets/images/maps/de_overpass.png', fallback: 'assets/images/map_surf.jpg',   tint: 'rgba(16, 185, 129, 0.24)' }
 ];
 
 function bind3DMapTilt(container) {

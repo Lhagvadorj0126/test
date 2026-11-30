@@ -8430,44 +8430,43 @@ body.owner-hud-visible .cs2-hunt-hud {
 }
 
 
-/* ===================== 3D MOVING CS2 MAP BACKGROUNDS ON SERVERS & 5v5 MATCHES ===================== */
+/* ===================== CLEAN SINGLE-LAYER CRISP CS2 HD MAP BACKGROUNDS (NO DOUBLING) ===================== */
 
-@keyframes srv3dMapDrift {
-  0%   { transform: scale(1.12) translate3d(-1.8%, -1.2%, 0) rotate(-0.4deg); }
-  50%  { transform: scale(1.2)  translate3d(1.8%,  1.4%,  0) rotate(0.4deg); }
-  100% { transform: scale(1.12) translate3d(-1.8%, -1.2%, 0) rotate(-0.4deg); }
+.server-card-mapbg .card-map-overlay {
+  display: none !important;
 }
 
 .server-card-mapbg,
 .match-card-mapbg {
   position: relative;
   overflow: hidden !important;
-  transform-style: preserve-3d;
+  background-image: none !important;
+  background-color: #0b1120 !important;
   will-change: transform;
-  transition: transform 0.18s ease-out, border-color 0.2s ease, box-shadow 0.22s ease;
+  transition: transform 0.2s ease-out, border-color 0.2s ease, box-shadow 0.22s ease;
 }
 
 .server-card-mapbg::before,
 .match-card-mapbg::before {
   content: '';
   position: absolute;
-  inset: -14px;
+  inset: 0;
   background-image: var(--map-img);
   background-size: cover;
   background-position: center;
-  opacity: 0.42;
-  filter: contrast(1.08) saturate(1.18);
-  animation: srv3dMapDrift 14s ease-in-out infinite;
-  animation-delay: var(--drift-delay, 0s);
+  opacity: 0.45;
+  filter: none;
+  animation: none !important;
+  transform: scale(1.01);
   z-index: 0;
   pointer-events: none;
-  transition: opacity 0.25s ease, filter 0.25s ease;
+  transition: transform 0.35s ease, opacity 0.25s ease;
 }
 
 .server-card-mapbg:hover::before,
 .match-card-mapbg:hover::before {
-  opacity: 0.62;
-  filter: contrast(1.14) saturate(1.28);
+  opacity: 0.65;
+  transform: scale(1.07);
 }
 
 .server-card-mapbg::after,
@@ -8475,9 +8474,7 @@ body.owner-hud-visible .cs2-hunt-hud {
   content: '';
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, rgba(6, 10, 22, 0.48) 0%, rgba(6, 10, 22, 0.72) 55%, rgba(6, 10, 22, 0.92) 100%),
-    radial-gradient(circle at var(--mx, 50%) var(--my, 35%), var(--map-tint, rgba(240, 168, 0, 0.22)) 0%, transparent 62%);
+  background: linear-gradient(180deg, rgba(6, 10, 22, 0.42) 0%, rgba(6, 10, 22, 0.68) 55%, rgba(6, 10, 22, 0.92) 100%);
   z-index: 1;
   pointer-events: none;
 }
