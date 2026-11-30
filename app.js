@@ -1488,19 +1488,8 @@ function buyPerk(perkId) {
 }
 
 function claimDailyBonus() {
-  if (dailyBonusClaimed) return;
-  dailyBonusClaimed = true;
-  mzBalance += 500;
-  updateMzWalletUI();
-
-  const btn = document.getElementById('dailyBonusBtn');
-  if (btn) {
-    btn.disabled = true;
-    btn.textContent = '✓ Өнөөдрийн бонус авсан (+500 MZ)';
-  }
-
-  showToast('gold', '🎁', '+500 MZ Coin нэмэгдлээ!',
-    'Өдрийн урамшуулал таны дансанд орлоо.', 3500);
+  // Daily free MZ Coin bonus disabled
+  return;
 }
 
 // ---- TOPUP MODAL ----
