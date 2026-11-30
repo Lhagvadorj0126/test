@@ -1598,10 +1598,62 @@ function filterCommunityPosts(cat, btn) {
   renderCommunityFeed();
 }
 
+function onCommMediaFileSelected(input) {
+  const lbl = document.getElementById('commMediaFileName');
+  if (!lbl) return;
+  if (input && input.files && input.files[0]) {
+    lbl.style.display = 'block';
+    lbl.textContent = `✅ Сонгосон файл: ${input.files[0].name}`;
+  } else {
+    lbl.style.display = 'none';
+    lbl.textContent = '';
+  }
+}
+
+function renderCommunityMediaHtml(p) {
+  if (p.mediaImage) {
+    return `<div class="comm-media-wrap"><img src="${p.mediaImage}" alt="${p.title}" class="comm-post-img" loading="lazy" /></div>`;
+  }
+  const url = (p.videoUrl || '').trim();
+  if (!url) return '';
+
+  // YouTube / Shorts / youtu.be embed
+  const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  if (ytMatch) {
+    return `
+      <div class="comm-media-wrap">
+        <div class="comm-video-ratio">
+          <iframe class="comm-video-iframe" src="https://www.youtube.com/embed/${ytMatch[1]}" title="YouTube video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>`;
+  }
+
+  // Direct MP4/WebM or blob video
+  if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url) || url.startsWith('blob:')) {
+    return `
+      <div class="comm-media-wrap">
+        <video class="comm-video-player" src="${url}" controls playsinline preload="metadata"></video>
+      </div>`;
+  }
+
+  // Direct Image URL
+  if (/\.(png|jpe?g|webp|gif)(\?.*)?$/i.test(url)) {
+    return `<div class="comm-media-wrap"><img src="${url}" alt="${p.title}" class="comm-post-img" loading="lazy" /></div>`;
+  }
+
+  // External clip link (TikTok, Medal, Twitch, etc.)
+  return `
+    <div class="comm-media-wrap">
+      <a href="${url}" target="_blank" rel="noopener" class="comm-ext-video-link">🎬 Видео / Клип нээж үзэх ↗</a>
+    </div>`;
+}
+
 function publishCommunityPost() {
   const titleEl = document.getElementById('commPostTitle');
   const bodyEl = document.getElementById('commPostBody');
   const catEl = document.getElementById('commPostCat');
+  const videoEl = document.getElementById('commPostVideoUrl');
+  const fileEl = document.getElementById('commPostMediaFile');
   const title = titleEl ? titleEl.value.trim() : '';
   const body = bodyEl ? bodyEl.value.trim() : '';
   if (!title || !body) {
@@ -1619,27 +1671,48 @@ function publishCommunityPost() {
     ? currentSteamUser.name
     : (linkedDiscordUser ? linkedDiscordUser.username.split('#')[0] : 'MongolZ_Player');
 
-  communityPosts.unshift({
-    id: Date.now(),
-    author,
-    tag: hasVipOrAbove() ? `[${(activeRankId || 'VIP').toUpperCase()}]` : '[ТОГЛОГЧ]',
-    tagColor: hasVipOrAbove() ? '#f0a800' : '#94a3b8',
-    cat,
-    catLabel: catLabels[cat] || '💬 Санал бодол',
-    time: 'Дөнгөж сая',
-    title,
-    body,
-    likes: 1,
-    liked: true,
-    comments: []
-  });
+  const finalizePost = (videoUrl, mediaImage) => {
+    communityPosts.unshift({
+      id: Date.now(),
+      author,
+      tag: hasVipOrAbove() ? `[${(activeRankId || 'VIP').toUpperCase()}]` : '[ТОГЛОГЧ]',
+      tagColor: hasVipOrAbove() ? '#f0a800' : '#94a3b8',
+      cat,
+      catLabel: catLabels[cat] || '💬 Санал бодол',
+      time: 'Дөнгөж сая',
+      title,
+      body,
+      videoUrl: videoUrl || '',
+      mediaImage: mediaImage || '',
+      likes: 1,
+      liked: true,
+      comments: []
+    });
 
-  saveCommunityPosts();
-  if (titleEl) titleEl.value = '';
-  if (bodyEl) bodyEl.value = '';
-  toggleNewPostForm();
-  renderCommunityFeed();
-  showToast('success', '🚀', 'Пост нийтлэгдлээ!', 'Таны нийтлэл Community хэсэгт амжилттай орлоо.', 3000);
+    saveCommunityPosts();
+    if (titleEl) titleEl.value = '';
+    if (bodyEl) bodyEl.value = '';
+    if (videoEl) videoEl.value = '';
+    if (fileEl) fileEl.value = '';
+    onCommMediaFileSelected(null);
+    toggleNewPostForm();
+    renderCommunityFeed();
+    showToast('success', '🚀', 'Пост нийтлэгдлээ!', 'Таны нийтлэл Community хэсэгт амжилттай орлоо.', 3000);
+  };
+
+  const urlVal = videoEl ? videoEl.value.trim() : '';
+  const file = fileEl && fileEl.files && fileEl.files[0] ? fileEl.files[0] : null;
+  if (file) {
+    if (file.type.startsWith('video/')) {
+      finalizePost(URL.createObjectURL(file), '');
+    } else {
+      const reader = new FileReader();
+      reader.onload = (ev) => finalizePost(urlVal, ev.target.result);
+      reader.readAsDataURL(file);
+    }
+  } else {
+    finalizePost(urlVal, '');
+  }
 }
 
 function togglePostLike(postId) {
@@ -1690,6 +1763,7 @@ function renderCommunityFeed() {
       </div>
       <h3 class="comm-card-title">${p.title}</h3>
       <p class="comm-card-body">${p.body}</p>
+      ${renderCommunityMediaHtml(p)}
       <div class="comm-card-actions">
         <button type="button" class="comm-like-btn ${p.liked ? 'liked' : ''}" onclick="togglePostLike(${p.id})">
           ${p.liked ? '❤️' : '🤍'} Like (${p.likes})

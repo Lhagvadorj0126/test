@@ -8637,3 +8637,81 @@ body.owner-hud-visible .cs2-hunt-hud {
 .mr-svg-logo.is-ih-haan-svg {
   filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.75)) drop-shadow(0 0 12px rgba(217, 70, 239, 0.65));
 }
+
+
+/* ===================== COMMUNITY VIDEO & IMAGE MEDIA SUPPORT ===================== */
+.cc-media-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.cc-media-row .steam-input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.cc-file-label {
+  padding: 9px 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(240, 168, 0, 0.5);
+  background: rgba(240, 168, 0, 0.14);
+  color: #fde047;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.cc-file-label:hover {
+  background: rgba(240, 168, 0, 0.25);
+}
+
+.comm-media-wrap {
+  margin: 10px 0 12px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(2, 6, 23, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.comm-video-ratio {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+}
+
+.comm-video-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.comm-video-player {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  background: #000;
+}
+
+.comm-post-img {
+  display: block;
+  width: 100%;
+  max-height: 440px;
+  object-fit: cover;
+}
+
+.comm-ext-video-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  color: #fde047;
+  font-weight: 800;
+  font-size: 0.86rem;
+  text-decoration: none;
+}
