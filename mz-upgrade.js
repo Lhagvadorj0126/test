@@ -3520,3 +3520,183 @@ window.addEventListener('DOMContentLoaded', () => {
   renderGlobalOwnerBanner();
   renderOwnerPendingAds();
 });
+
+
+// ===================== 16. GLOBAL CLOUD SYNC VIA GITHUB (ALL BROWSERS & PHONES IN REAL TIME) =====================
+const MZ_GH_OWNER = 'Lhagvadorj0126';
+const MZ_GH_REPO = 'test';
+const MZ_GH_CONFIG_PATH = 'site-config.json';
+const MZ_GH_TOKEN_KEY = 'mz_owner_gh_token_v1';
+
+function getOwnerGithubToken() {
+  try { return (localStorage.getItem(MZ_GH_TOKEN_KEY) || '').trim(); } catch (e) { return ''; }
+}
+
+function updateOwnerSyncStatusUI(customText, color) {
+  const el = document.getElementById('ownerSyncStatus');
+  if (!el) return;
+  if (customText) {
+    el.textContent = customText;
+    el.style.color = color || '#4ade80';
+    return;
+  }
+  const hasTok = !!getOwnerGithubToken();
+  el.textContent = hasTok ? '🟢 Бүх браузертай холбогдсон' : '⚪ Зөвхөн энэ браузерт (Token хийнэ үү)';
+  el.style.color = hasTok ? '#4ade80' : '#fbbf24';
+}
+
+function saveOwnerGithubToken() {
+  const inp = document.getElementById('ownerGhTokenInput');
+  const tok = (inp?.value || '').trim();
+  if (!tok) {
+    localStorage.removeItem(MZ_GH_TOKEN_KEY);
+    updateOwnerSyncStatusUI();
+    if (typeof showToast === 'function') showToast('info', '🔌', 'GitHub Sync салгагдлаа.', '', 2400);
+    return;
+  }
+  try { localStorage.setItem(MZ_GH_TOKEN_KEY, tok); } catch (e) {}
+  if (inp) inp.value = '';
+  updateOwnerSyncStatusUI('⏳ Синк шалгаж байна...', '#38bdf8');
+  pushGlobalSiteConfigToGitHub(true);
+}
+
+// Fetch global site-config.json on EVERY visitor's browser (no token needed to read!)
+async function fetchGlobalSiteConfig() {
+  try {
+    const rawUrl = `https://raw.githubusercontent.com/${MZ_GH_OWNER}/${MZ_GH_REPO}/main/${MZ_GH_CONFIG_PATH}?t=${Date.now()}`;
+    let res = await fetch(rawUrl, { cache: 'no-store' });
+    if (!res.ok) {
+      res = await fetch(`./${MZ_GH_CONFIG_PATH}?t=${Date.now()}`, { cache: 'no-store' });
+    }
+    if (!res.ok) return;
+    const remote = await res.json();
+    if (!remote || typeof remote !== 'object') return;
+
+    // Merge remote global config while preserving local Owner PIN & HUD preference
+    const localCfg = getOwnerConfig();
+    const merged = {
+      ...localCfg,
+      weather: remote.weather || localCfg.weather,
+      bannerText: typeof remote.bannerText === 'string' ? remote.bannerText : localCfg.bannerText,
+      arenaLocked: typeof remote.arenaLocked === 'boolean' ? remote.arenaLocked : localCfg.arenaLocked,
+      arenaMode: remote.arenaMode || localCfg.arenaMode,
+      arenaKey: remote.arenaKey || localCfg.arenaKey,
+      whitelist: Array.isArray(remote.whitelist) ? remote.whitelist : localCfg.whitelist
+    };
+    saveOwnerConfig(merged);
+
+    // Apply weather, banner, arena lock & approved sponsor ads globally
+    if (merged.weather && typeof setManualWeather === 'function') {
+      setManualWeather(merged.weather, null);
+    }
+    if (typeof renderGlobalOwnerBanner === 'function') renderGlobalOwnerBanner();
+    if (typeof updateArenaAccessGateUI === 'function') updateArenaAccessGateUI();
+
+    if (Array.isArray(remote.approvedAds) && remote.approvedAds.length && typeof ARENA_SPONSORS !== 'undefined') {
+      remote.approvedAds.slice().reverse().forEach(ad => {
+        if (!ARENA_SPONSORS.some(x => x.brand === ad.brand && x.title === ad.title)) {
+          ARENA_SPONSORS.unshift(ad);
+        }
+      });
+      if (typeof renderSponsorStage === 'function') renderSponsorStage();
+    }
+  } catch (e) {}
+}
+
+// Commit updated site-config.json to GitHub so EVERY browser & phone worldwide updates immediately
+async function pushGlobalSiteConfigToGitHub(showSuccessToast = false) {
+  const token = getOwnerGithubToken();
+  if (!token) {
+    updateOwnerSyncStatusUI();
+    return false;
+  }
+
+  updateOwnerSyncStatusUI('⏳ Бүх браузер руу илгээж байна...', '#38bdf8');
+  const cfg = getOwnerConfig();
+  let approvedAds = [];
+  try { approvedAds = JSON.parse(localStorage.getItem(MZ_APPROVED_ADS_KEY) || '[]'); } catch (e) {}
+
+  const payloadObj = {
+    weather: cfg.weather || 'summer',
+    bannerText: cfg.bannerText || '',
+    arenaLocked: !!cfg.arenaLocked,
+    arenaMode: cfg.arenaMode || 'vip_or_key',
+    arenaKey: cfg.arenaKey || 'MZPOV2026',
+    whitelist: Array.isArray(cfg.whitelist) ? cfg.whitelist : [],
+    approvedAds: approvedAds.slice(0, 8),
+    updatedAt: new Date().toISOString()
+  };
+
+  const apiUrl = `https://api.github.com/repos/${MZ_GH_OWNER}/${MZ_GH_REPO}/contents/${MZ_GH_CONFIG_PATH}`;
+  try {
+    // 1. Get current file SHA
+    let sha = undefined;
+    const getRes = await fetch(apiUrl, {
+      headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
+    });
+    if (getRes.ok) {
+      const getJson = await getRes.json();
+      sha = getJson.sha;
+    }
+
+    // 2. UTF-8 safe base64 encode
+    const jsonStr = JSON.stringify(payloadObj, null, 2) + '\n';
+    const base64Content = btoa(unescape(encodeURIComponent(jsonStr)));
+
+    // 3. PUT updated site-config.json
+    const putRes = await fetch(apiUrl, {
+      method: 'PUT',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        message: 'Owner Panel live config update',
+        content: base64Content,
+        sha
+      })
+    });
+
+    if (!putRes.ok) {
+      const errData = await putRes.json().catch(() => ({}));
+      updateOwnerSyncStatusUI('❌ Token алдаатай эсвэл эрх дутуу', '#f87171');
+      if (typeof showToast === 'function') {
+        showToast('info', '❌', 'GitHub Sync амжилтгүй!', errData.message || 'Token-оо шалгаад дахин оруулна уу.', 4200);
+      }
+      return false;
+    }
+
+    updateOwnerSyncStatusUI('🟢 Бүх браузерт хадгалагдлаа!', '#4ade80');
+    if (showSuccessToast && typeof showToast === 'function') {
+      showToast('success', '🌐', 'Global Cloud Sync амжилттай холбогдлоо!', 'Одоо таны бүх өөрчлөлт бусад бүх утас, браузер дээр шууд харагдана!', 4000);
+    }
+    return true;
+  } catch (e) {
+    updateOwnerSyncStatusUI('❌ Сүлжээний алдаа', '#f87171');
+    return false;
+  }
+}
+
+// Automatically sync to GitHub whenever Owner updates Weather, Banner, Arena Lock/Key, or Approves an Ad!
+['ownerSetWeather', 'ownerPublishBanner', 'ownerQuickClanWarBanner', 'ownerClearBanner', 'ownerSaveArenaSettings', 'ownerApproveSponsorAd'].forEach(fnName => {
+  const orig = window[fnName];
+  if (typeof orig === 'function') {
+    window[fnName] = function(...args) {
+      const result = orig.apply(this, args);
+      pushGlobalSiteConfigToGitHub(false);
+      return result;
+    };
+  }
+});
+
+const _origSyncOwnerPanelUI2 = window.syncOwnerPanelUI;
+window.syncOwnerPanelUI = function() {
+  if (typeof _origSyncOwnerPanelUI2 === 'function') _origSyncOwnerPanelUI2();
+  updateOwnerSyncStatusUI();
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  fetchGlobalSiteConfig();
+  updateOwnerSyncStatusUI();
+});
