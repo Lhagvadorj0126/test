@@ -8447,25 +8447,32 @@ body.owner-hud-visible .cs2-hunt-hud {
 }
 
 .server-card-mapbg::before,
-.match-card-mapbg::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: var(--map-img);
-  background-size: cover;
-  background-position: center;
-  opacity: 0.45;
-  filter: none;
+.match-card.match-card-mapbg::before,
+.match-card.match-live.match-card-mapbg::before,
+.match-card.match-waiting.match-card-mapbg::before {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-color: transparent !important;
+  background-image: var(--map-img) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  opacity: 0.45 !important;
+  filter: none !important;
   animation: none !important;
   transform: scale(1.01);
-  z-index: 0;
+  z-index: 0 !important;
   pointer-events: none;
   transition: transform 0.35s ease, opacity 0.25s ease;
 }
 
 .server-card-mapbg:hover::before,
-.match-card-mapbg:hover::before {
-  opacity: 0.65;
+.match-card.match-card-mapbg:hover::before,
+.match-card.match-live.match-card-mapbg:hover::before,
+.match-card.match-waiting.match-card-mapbg:hover::before {
+  opacity: 0.65 !important;
   transform: scale(1.07);
 }
 
