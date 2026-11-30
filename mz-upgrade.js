@@ -3155,12 +3155,32 @@ function syncOwnerPanelUI() {
   if (wlInp) wlInp.value = (cfg.whitelist || []).join(', ');
 }
 
-function unlockOwnerPanel(e) {
+async function hashOwnerPin(pinStr) {
+  const txt = 'mz_owner_salt_' + String(pinStr || '');
+  try {
+    if (window.crypto && window.crypto.subtle) {
+      const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+  } catch (e) {}
+  // Fallback deterministic hash for non-HTTPS local file://
+  let h = 2166136261;
+  for (let i = 0; i < txt.length; i++) {
+    h ^= txt.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return 'fnv_' + (h >>> 0).toString(16);
+}
+
+async function unlockOwnerPanel(e) {
   e.preventDefault();
   const inp = document.getElementById('ownerPinInput');
   const pin = (inp?.value || '').trim();
   const cfg = getOwnerConfig();
-  if (pin === cfg.pin) {
+  const enteredHash = await hashOwnerPin(pin);
+  const isMatch = cfg.pinHash ? (enteredHash === cfg.pinHash) : (pin === cfg.pin);
+
+  if (isMatch) {
     mzOwnerAuthenticated = true;
     if (inp) inp.value = '';
     syncOwnerPanelUI();
@@ -3222,7 +3242,7 @@ function copyOwnerArenaKey() {
   }
 }
 
-function ownerChangePin() {
+async function ownerChangePin() {
   const newPin = (document.getElementById('ownerNewPinInput')?.value || '').trim();
   if (newPin.length < 4) {
     if (typeof showToast === 'function') showToast('info', '⚠️', 'PIN код 4-өөс дээш тэмдэгт байх ёстой!', '', 2500);
@@ -3230,9 +3250,19 @@ function ownerChangePin() {
   }
   const cfg = getOwnerConfig();
   cfg.pin = newPin;
+  cfg.pinHash = await hashOwnerPin(newPin);
   saveOwnerConfig(cfg);
   document.getElementById('ownerNewPinInput').value = '';
-  if (typeof showToast === 'function') showToast('success', '🔐', 'Шинэ Owner PIN хадгалагдлаа!', '', 2800);
+  const synced = typeof pushGlobalSiteConfigToGitHub === 'function' ? await pushGlobalSiteConfigToGitHub(false) : false;
+  if (typeof showToast === 'function') {
+    showToast(
+      'success',
+      '🔐',
+      synced ? 'Шинэ Owner PIN бүх браузерт хадгалагдлаа!' : 'Шинэ Owner PIN энэ браузерт хадгалагдлаа!',
+      synced ? 'Одоо ямар ч утас, браузер дээр шинэ PIN кодоороо нэвтэрнэ.' : 'Бүх браузерт синх хийхийн тулд дээрх Global Sync дээр GitHub Token-оо 1 удаа холбоно уу.',
+      4200
+    );
+  }
 }
 
 // Secret Owner shortcuts: Ctrl+Shift+A OR Triple-tap on Navbar Logo OR ?owner=1
@@ -3572,10 +3602,11 @@ async function fetchGlobalSiteConfig() {
     const remote = await res.json();
     if (!remote || typeof remote !== 'object') return;
 
-    // Merge remote global config while preserving local Owner PIN & HUD preference
+    // Merge remote global config while preserving local HUD preference
     const localCfg = getOwnerConfig();
     const merged = {
       ...localCfg,
+      pinHash: remote.pinHash || localCfg.pinHash || '',
       weather: remote.weather || localCfg.weather,
       bannerText: typeof remote.bannerText === 'string' ? remote.bannerText : localCfg.bannerText,
       arenaLocked: typeof remote.arenaLocked === 'boolean' ? remote.arenaLocked : localCfg.arenaLocked,
@@ -3617,6 +3648,7 @@ async function pushGlobalSiteConfigToGitHub(showSuccessToast = false) {
   try { approvedAds = JSON.parse(localStorage.getItem(MZ_APPROVED_ADS_KEY) || '[]'); } catch (e) {}
 
   const payloadObj = {
+    pinHash: cfg.pinHash || '',
     weather: cfg.weather || 'summer',
     bannerText: cfg.bannerText || '',
     arenaLocked: !!cfg.arenaLocked,
