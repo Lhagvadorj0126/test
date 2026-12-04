@@ -9708,3 +9708,43 @@ body.owner-hud-visible .cs2-hunt-hud {
     height: 145px;
   }
 }
+
+
+.ng-photo-visual {
+  cursor: zoom-in;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.ng-photo-visual:hover {
+  filter: brightness(1.12);
+}
+
+.ng-zoom-hint {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(2, 6, 23, 0.78);
+  color: #fde047;
+  font-size: 0.62rem;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.nade-lb-body {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #060a16;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.nade-lb-body img,
+.nade-lb-body svg {
+  width: 100%;
+  height: auto;
+  max-height: 62vh;
+  object-fit: contain;
+  display: block;
+}

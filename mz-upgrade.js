@@ -5556,42 +5556,71 @@ function uploadCustomNadePhoto(nadeId, slot, input) {
   reader.readAsDataURL(input.files[0]);
 }
 
-function buildNadeStageSvg(slot, selected) {
+function openNadeLightbox(nadeId, slot, title) {
+  const list = getFilteredNades();
+  const selected = list.find(n => n.id === nadeId) || list[0];
+  if (!selected) return;
+  const customPhotos = getCustomNadePhotos()[selected.id] || {};
+  const titleEl = document.getElementById('nadeLbTitle');
+  const bodyEl = document.getElementById('nadeLbBody');
+  const capEl = document.getElementById('nadeLbCaption');
+
+  if (titleEl) titleEl.textContent = `${selected.name} — ${title}`;
+  if (bodyEl) {
+    bodyEl.innerHTML = customPhotos[slot]
+      ? `<img src="${customPhotos[slot]}" alt="${title}" />`
+      : buildNadeStageSvg(slot, selected, true);
+  }
+  if (capEl) {
+    capEl.textContent = slot === 'stand' ? selected.stand : (slot === 'aim' ? selected.aim : selected.tip);
+  }
+  document.getElementById('nadePhotoLightbox')?.classList.add('open');
+}
+
+function closeNadeLightbox() {
+  document.getElementById('nadePhotoLightbox')?.classList.remove('open');
+}
+
+function buildNadeStageSvg(slot, selected, isLarge = false) {
+  const h = isLarge ? 340 : 112;
+  const mapImg = `assets/images/maps/${activeNadeMap}.png`;
   if (slot === 'stand') {
     return `
-      <svg viewBox="0 0 180 112" width="100%" height="112" style="display:block">
-        <rect width="180" height="112" fill="#0b1324"/>
-        <polygon points="0,78 180,62 180,112 0,112" fill="#1e293b"/>
-        <rect x="115" y="18" width="55" height="60" fill="#334155" stroke="#475569"/>
-        <circle cx="90" cy="82" r="14" fill="rgba(34,197,94,0.28)" stroke="#22c55e" stroke-width="2"/>
-        <circle cx="90" cy="82" r="5" fill="#4ade80"/>
-        <text x="90" y="58" fill="#86efac" font-size="9" font-weight="800" text-anchor="middle">📍 ЭНД ЗОГСОНО</text>
+      <svg viewBox="0 0 320 180" width="100%" height="${h}" style="display:block">
+        <image href="${mapImg}" x="0" y="0" width="320" height="180" preserveAspectRatio="xMidYMid slice" opacity="0.58"/>
+        <rect width="320" height="180" fill="rgba(6,10,22,0.45)"/>
+        <circle cx="160" cy="112" r="24" fill="rgba(34,197,94,0.28)" stroke="#22c55e" stroke-width="2.6"/>
+        <circle cx="160" cy="112" r="7" fill="#4ade80"/>
+        <rect x="82" y="24" width="156" height="28" rx="8" fill="rgba(2,6,23,0.85)" stroke="#22c55e"/>
+        <text x="160" y="42" fill="#86efac" font-size="12" font-weight="800" text-anchor="middle">📍 1. ЭНД ЗОГСОНО</text>
       </svg>`;
   }
   if (slot === 'aim') {
     return `
-      <svg viewBox="0 0 180 112" width="100%" height="112" style="display:block">
-        <rect width="180" height="112" fill="#0a162b"/>
-        <rect x="20" y="34" width="140" height="78" fill="#1e293b" stroke="#334155"/>
-        <rect x="65" y="48" width="50" height="32" fill="#090d1a" stroke="#64748b"/>
-        <line x1="90" y1="32" x2="90" y2="44" stroke="#00ff66" stroke-width="2.2"/>
-        <line x1="90" y1="52" x2="90" y2="64" stroke="#00ff66" stroke-width="2.2"/>
-        <line x1="74" y1="48" x2="86" y2="48" stroke="#00ff66" stroke-width="2.2"/>
-        <line x1="94" y1="48" x2="106" y2="48" stroke="#00ff66" stroke-width="2.2"/>
-        <circle cx="90" cy="48" r="14" fill="none" stroke="#00ff66" stroke-width="1" stroke-dasharray="3 2"/>
-        <text x="90" y="22" fill="#00ff66" font-size="9" font-weight="800" text-anchor="middle">🎯 CROSSHAIR (+)</text>
+      <svg viewBox="0 0 320 180" width="100%" height="${h}" style="display:block">
+        <image href="${mapImg}" x="-40" y="-30" width="400" height="240" preserveAspectRatio="xMidYMid slice" opacity="0.62"/>
+        <rect width="320" height="180" fill="rgba(6,10,22,0.42)"/>
+        <circle cx="160" cy="90" r="26" fill="rgba(0,255,102,0.1)" stroke="#00ff66" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <line x1="160" y1="58" x2="160" y2="80" stroke="#00ff66" stroke-width="3"/>
+        <line x1="160" y1="100" x2="160" y2="122" stroke="#00ff66" stroke-width="3"/>
+        <line x1="128" y1="90" x2="150" y2="90" stroke="#00ff66" stroke-width="3"/>
+        <line x1="170" y1="90" x2="192" y2="90" stroke="#00ff66" stroke-width="3"/>
+        <circle cx="160" cy="90" r="2.2" fill="#00ff66"/>
+        <rect x="78" y="16" width="164" height="26" rx="8" fill="rgba(2,6,23,0.86)" stroke="#00ff66"/>
+        <text x="160" y="33" fill="#00ff66" font-size="11.5" font-weight="800" text-anchor="middle">🎯 2. ЭНД ОНИЛ (+)</text>
       </svg>`;
   }
-  const bloomColor = selected.type === 'molotov' ? '#f97316' : (selected.type === 'flash' ? '#fde047' : '#cbd5e1');
-  const bloomText = selected.type === 'molotov' ? '🔥 ГАЛ ШАТАХ' : (selected.type === 'flash' ? '⚡ СОХЛОХ БҮС' : '☁️ УТАА ЗАДРАХ');
+  const bloomColor = selected.type === 'molotov' ? '#f97316' : (selected.type === 'flash' ? '#fde047' : '#e2e8f0');
+  const bloomText = selected.type === 'molotov' ? '🔥 3. ГАЛ ШАТАХ БҮС' : (selected.type === 'flash' ? '⚡ 3. СОХЛОХ БҮС' : '☁️ 3. УТАА ЗАДРАХ БҮС');
   return `
-    <svg viewBox="0 0 180 112" width="100%" height="112" style="display:block">
-      <rect width="180" height="112" fill="#0b1120"/>
-      <rect x="25" y="22" width="130" height="76" fill="#1e293b"/>
-      <circle cx="72" cy="64" r="24" fill="${bloomColor}" opacity="0.65"/>
-      <circle cx="95" cy="54" r="28" fill="${bloomColor}" opacity="0.8"/>
-      <circle cx="116" cy="66" r="22" fill="${bloomColor}" opacity="0.7"/>
-      <text x="90" y="18" fill="#fde047" font-size="9" font-weight="800" text-anchor="middle">${bloomText}</text>
+    <svg viewBox="0 0 320 180" width="100%" height="${h}" style="display:block">
+      <image href="${mapImg}" x="0" y="0" width="320" height="180" preserveAspectRatio="xMidYMid slice" opacity="0.58"/>
+      <rect width="320" height="180" fill="rgba(6,10,22,0.42)"/>
+      <circle cx="132" cy="105" r="36" fill="${bloomColor}" opacity="0.72"/>
+      <circle cx="166" cy="92" r="42" fill="${bloomColor}" opacity="0.86"/>
+      <circle cx="198" cy="108" r="34" fill="${bloomColor}" opacity="0.75"/>
+      <rect x="72" y="16" width="176" height="26" rx="8" fill="rgba(2,6,23,0.86)" stroke="#fde047"/>
+      <text x="160" y="33" fill="#fde047" font-size="11.5" font-weight="800" text-anchor="middle">${bloomText}</text>
     </svg>`;
 }
 
@@ -5724,13 +5753,14 @@ function renderNadesBoard() {
     <div class="ng-photo-card">
       <div class="ng-photo-head">
         <span>${title}</span>
-        <label class="ng-photo-upload-btn" title="Өөрийн CS2 зураг оруулах">
+        <label class="ng-photo-upload-btn" title="Өөрийн CS2 зураг оруулах" onclick="event.stopPropagation()">
           📷 Зураг
           <input type="file" accept="image/*" hidden onchange="uploadCustomNadePhoto('${selected.id}','${slot}',this)" />
         </label>
       </div>
-      <div class="ng-photo-visual">
-        ${customPhotos[slot] ? `<img src="${customPhotos[slot]}" alt="${title}" />` : buildNadeStageSvg(slot, selected)}
+      <div class="ng-photo-visual" onclick="openNadeLightbox('${selected.id}','${slot}','${title}')">
+        ${customPhotos[slot] ? `<img src="${customPhotos[slot]}" alt="${title}" />` : buildNadeStageSvg(slot, selected, false)}
+        <span class="ng-zoom-hint">🔍 Томруулах</span>
       </div>
     </div>
   `;
@@ -5756,7 +5786,10 @@ function renderNadesBoard() {
     <div class="ng-step"><strong>1️⃣ ХААНА ЗОГСОХ ВЭ? (📍 Ногоон цэг)</strong>${selected.stand}</div>
     <div class="ng-step"><strong>2️⃣ ХААШ НЬ ОНИЛОХ ВЭ? (🎯 Ногоон +)</strong>${selected.aim}</div>
     <div class="ng-step" style="border-left-color:#22c55e"><strong>3️⃣ ЗАДРАХ & ШИДЭХ АРГА</strong>${selected.tip}</div>
-    <button type="button" class="cw-btn-gold" style="width:100%" onclick="copyNadePracCmd()">📋 CS2 Practice Команд Хуулах (!prac)</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="cw-btn-gold" style="flex:1" onclick="copyNadePracCmd()">📋 Practice Команд (!prac)</button>
+      <a href="https://www.csnades.gg/${activeNadeMap.replace('de_','')}" target="_blank" rel="noopener" class="cw-btn-outline" style="text-decoration:none;display:inline-flex;align-items:center">🌐 CSNades Бодит Видео ↗</a>
+    </div>
   `;
 }
 
