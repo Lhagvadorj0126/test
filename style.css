@@ -9644,3 +9644,67 @@ body.owner-hud-visible .cs2-hunt-hud {
   font-size: 0.7rem;
   font-weight: 800;
 }
+
+
+/* ===================== 3-PHOTO SMOKE GUIDE (1. STAND / 2. AIM / 3. BLOOM) ===================== */
+
+.ng-photos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.ng-photo-card {
+  border-radius: 10px;
+  overflow: hidden;
+  background: #070d1c;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+}
+
+.ng-photo-head {
+  padding: 5px 8px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #fde047;
+  background: rgba(15, 23, 42, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ng-photo-visual {
+  position: relative;
+  height: 112px;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ng-photo-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ng-photo-upload-btn {
+  font-size: 0.65rem;
+  color: #38bdf8;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  .ng-photos-grid {
+    grid-template-columns: 1fr;
+  }
+  .ng-photo-visual {
+    height: 145px;
+  }
+}

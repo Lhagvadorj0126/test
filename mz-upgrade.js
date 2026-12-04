@@ -5488,7 +5488,14 @@ window.addEventListener('DOMContentLoaded', () => {
 // ===================== 23. INTERACTIVE CS2 SMOKE, FLASH & MOLOTOV LINEUP MAP (6 MAPS, 24 PRO LINEUPS) =====================
 const CS2_NADE_LINEUPS = {
   de_mirage: [
-    { id: 'm1', type: 'smoke', side: 'T', name: 'Window Instant Smoke (Mid)', throwType: '🦘 W + Jump-Throw', sx: 84, sy: 55, lx: 46, ly: 48, stand: 'T-Spawn-ийн хогийн савны булан дээр тулж зогсоно.', aim: 'Mid дээрх модон хүрээний дээд зүүн булангаас бага зэрэг баруун тийш чиглүүлнэ.', tip: 'D+Jump-Throw хийвэл 100% Window-ийн цонхыг битүү хаана (CS2 Sub-tick).' },
+    { id: 'm_w1', type: 'smoke', side: 'T', name: 'Window Instant Smoke — Төрөлт #1 (Урд баруун)', throwType: '🦘 W + Jump-Throw', sx: 88, sy: 52, lx: 46, ly: 48, stand: 'T-Spawn #1 төрөлт дээр төрсөн газраасаа ОГТ ХӨДЛӨХГҮЙ зогсоно.', aim: 'Mid дээрх модон хүрээний дээд зүүн булангийн яг ирмэг рүү чиглүүлнэ.', tip: '1-р төрөлтөөс хамгийн хурдан (Instant) Window хаах шидэлт — CT AWP гарахаас өмнө задарна!' },
+    { id: 'm_w2', type: 'smoke', side: 'T', name: 'Window Instant Smoke — Төрөлт #2 (Урд зүүн)', throwType: '🦘 D + Jump-Throw', sx: 86, sy: 60, lx: 46, ly: 48, stand: 'T-Spawn #2 төрөлт дээр хөдлөхгүй зогсоно.', aim: 'Өмнөх байшингийн дээврийн антены дунд үеэс зүүн тийш жижиг хар цэг рүү онилно.', tip: 'D дарж баруун тийш алхам хийнгээ Jump-Throw дарвал яг Window дотор задарна.' },
+    { id: 'm_w3', type: 'smoke', side: 'T', name: 'Window Instant Smoke — Төрөлт #3 (Төв урд)', throwType: '🦘 W + Jump-Throw', sx: 84, sy: 56, lx: 46, ly: 48, stand: 'T-Spawn #3 (гол төрөлт) дээр зогсоно.', aim: 'Дээд хананы бор шугам ба цонхны хүрээний огтлолцол дээр чиглүүлнэ.', tip: 'Төв төрөлтөөс шууд W+Jump-Throw хийгээд Mid авна.' },
+    { id: 'm_w4', type: 'smoke', side: 'T', name: 'Window Instant Smoke — Төрөлт #4 (Арын баруун)', throwType: '🦘 W + D + Jump-Throw', sx: 91, sy: 48, lx: 46, ly: 48, stand: 'T-Spawn #4 (арын баруун төрөлт) дээр зогсоно.', aim: 'Барилгын булангийн дээд тоосгоны ирмэгээс бага зэрэг дээш чиглүүлнэ.', tip: 'W+D зэрэг дарж Jump-Throw хийвэл Window яг битүү задарна.' },
+    { id: 'm_w5', type: 'smoke', side: 'T', name: 'Window Instant Smoke — Төрөлт #5 (Арын зүүн)', throwType: '🦘 W + Jump-Throw', sx: 90, sy: 63, lx: 46, ly: 48, stand: 'T-Spawn #5 (арын зүүн төрөлт) дээр зогсоно.', aim: 'Mid барилгын дээврийн цагаан хүрээний дунд хэсэг рүү онилно.', tip: 'Арын төрөлтөөс цаг алдалгүй Window хаана.' },
+    { id: 'm1', type: 'smoke', side: 'T', name: 'Window Classic Smoke — Хогийн сав (Trashcan)', throwType: '🦘 D + Jump-Throw', sx: 84, sy: 55, lx: 46, ly: 48, stand: 'T-Spawn-ийн хогийн савны булан дээр тулж зогсоно (аль ч төрөлтөөс болно).', aim: 'Mid дээрх модон хүрээний дээд зүүн булангаас бага зэрэг баруун тийш чиглүүлнэ.', tip: 'D+Jump-Throw хийвэл 100% Window-ийн цонхыг битүү хаана (хамгийн найдвартай стандарт).' },
+    { id: 'm_conn', type: 'smoke', side: 'T', name: 'Connector / Top Mid Smoke', throwType: '🦘 Jump-Throw', sx: 82, sy: 58, lx: 50, ly: 58, stand: 'T-Spawn хогийн савны хажуугийн хананд тулж зогсоно.', aim: 'Дээд хивсний булан ба цагаан хананы дунд чиглүүлнэ.', tip: 'Connector-оос Mid харах CT-г хааж Short руу гарах smoke.' },
+    { id: 'm_mkt', type: 'smoke', side: 'T', name: 'Market Window Smoke (B-Site)', throwType: '🦘 Jump-Throw', sx: 26, sy: 68, lx: 18, ly: 32, stand: 'B-Apartments руу орохын өмнөх ТВ-тэй булан дээр зогсоно.', aim: 'Цонхны дээд төмөр торны баруун дээд буланд онилно.', tip: 'Market цонхноос B-Site хамгаалдаг AWP-г бүрэн хаана.' },
     { id: 'm2', type: 'smoke', side: 'T', name: 'CT Ticket Booth Smoke (A-Site)', throwType: '🦘 Jump-Throw', sx: 76, sy: 76, lx: 28, ly: 74, stand: 'A-Ramp-ийн гадна талын шатны хажуугийн хананд тулж зогсоно.', aim: 'Дээврийн жижиг модны үзүүрийн яг дунд хэсэг рүү чиглүүлнэ.', tip: 'CT-ээс AWP харж буй тоглогчийг бүрэн хааж Plant хийхэд хамгийн чухал!' },
     { id: 'm3', type: 'smoke', side: 'T', name: 'Stairs + Jungle Smoke (A-Exec)', throwType: '🖱️ Left-Click', sx: 72, sy: 68, lx: 42, ly: 66, stand: 'Tetris дээрээс хойд шатны хоёр дахь гишгүүр дээр зогсоно.', aim: 'Барилгын дээврийн антены суурь ба дээд булангийн дунд онилно.', tip: 'Stairs болон Jungle хоёрыг зэрэг хаах Pro A-Site execute smoke.' },
     { id: 'm4', type: 'flash', side: 'T', name: 'A-Ramp Pop Flash (Blind Site)', throwType: '🖱️ Left-Click', sx: 78, sy: 80, lx: 56, ly: 76, stand: 'A-Ramp-ийн орох хэсэгт баруун хана дагаж зогсоно.', aim: 'Дээд хананы ирмэг рүү өндөрт чиглүүлж шиднэ.', tip: 'Tetris, Stairs болон Firebox дээрх бүх CT-г 100% сохолно!' },
@@ -5528,7 +5535,65 @@ const CS2_NADE_LINEUPS = {
 
 let activeNadeMap = 'de_mirage';
 let activeNadeType = 'all';
-let activeNadeId = 'm1';
+let activeNadeId = 'm_w1';
+const MZ_NADE_PHOTOS_KEY = 'mz_custom_nade_photos_v1';
+
+function getCustomNadePhotos() {
+  try { return JSON.parse(localStorage.getItem(MZ_NADE_PHOTOS_KEY) || '{}'); } catch (e) { return {}; }
+}
+
+function uploadCustomNadePhoto(nadeId, slot, input) {
+  if (!input || !input.files || !input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const all = getCustomNadePhotos();
+    if (!all[nadeId]) all[nadeId] = {};
+    all[nadeId][slot] = ev.target.result;
+    try { localStorage.setItem(MZ_NADE_PHOTOS_KEY, JSON.stringify(all)); } catch (e) {}
+    renderNadesBoard();
+    if (typeof showToast === 'function') showToast('success', '📷', 'Зураг амжилттай хадгалагдлаа!', '', 2400);
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+function buildNadeStageSvg(slot, selected) {
+  if (slot === 'stand') {
+    return `
+      <svg viewBox="0 0 180 112" width="100%" height="112" style="display:block">
+        <rect width="180" height="112" fill="#0b1324"/>
+        <polygon points="0,78 180,62 180,112 0,112" fill="#1e293b"/>
+        <rect x="115" y="18" width="55" height="60" fill="#334155" stroke="#475569"/>
+        <circle cx="90" cy="82" r="14" fill="rgba(34,197,94,0.28)" stroke="#22c55e" stroke-width="2"/>
+        <circle cx="90" cy="82" r="5" fill="#4ade80"/>
+        <text x="90" y="58" fill="#86efac" font-size="9" font-weight="800" text-anchor="middle">📍 ЭНД ЗОГСОНО</text>
+      </svg>`;
+  }
+  if (slot === 'aim') {
+    return `
+      <svg viewBox="0 0 180 112" width="100%" height="112" style="display:block">
+        <rect width="180" height="112" fill="#0a162b"/>
+        <rect x="20" y="34" width="140" height="78" fill="#1e293b" stroke="#334155"/>
+        <rect x="65" y="48" width="50" height="32" fill="#090d1a" stroke="#64748b"/>
+        <line x1="90" y1="32" x2="90" y2="44" stroke="#00ff66" stroke-width="2.2"/>
+        <line x1="90" y1="52" x2="90" y2="64" stroke="#00ff66" stroke-width="2.2"/>
+        <line x1="74" y1="48" x2="86" y2="48" stroke="#00ff66" stroke-width="2.2"/>
+        <line x1="94" y1="48" x2="106" y2="48" stroke="#00ff66" stroke-width="2.2"/>
+        <circle cx="90" cy="48" r="14" fill="none" stroke="#00ff66" stroke-width="1" stroke-dasharray="3 2"/>
+        <text x="90" y="22" fill="#00ff66" font-size="9" font-weight="800" text-anchor="middle">🎯 CROSSHAIR (+)</text>
+      </svg>`;
+  }
+  const bloomColor = selected.type === 'molotov' ? '#f97316' : (selected.type === 'flash' ? '#fde047' : '#cbd5e1');
+  const bloomText = selected.type === 'molotov' ? '🔥 ГАЛ ШАТАХ' : (selected.type === 'flash' ? '⚡ СОХЛОХ БҮС' : '☁️ УТАА ЗАДРАХ');
+  return `
+    <svg viewBox="0 0 180 112" width="100%" height="112" style="display:block">
+      <rect width="180" height="112" fill="#0b1120"/>
+      <rect x="25" y="22" width="130" height="76" fill="#1e293b"/>
+      <circle cx="72" cy="64" r="24" fill="${bloomColor}" opacity="0.65"/>
+      <circle cx="95" cy="54" r="28" fill="${bloomColor}" opacity="0.8"/>
+      <circle cx="116" cy="66" r="22" fill="${bloomColor}" opacity="0.7"/>
+      <text x="90" y="18" fill="#fde047" font-size="9" font-weight="800" text-anchor="middle">${bloomText}</text>
+    </svg>`;
+}
 
 function selectNadeMap(mapKey, btn) {
   activeNadeMap = mapKey;
@@ -5654,48 +5719,43 @@ function renderNadesBoard() {
         ? ['W (Гүйж явахдаа)', 'Зүүн товч (Шидэх)']
         : ['Зогсоод', 'Зүүн товч (Left-Click)'];
 
+  const customPhotos = getCustomNadePhotos()[selected.id] || {};
+  const renderPhotoSlot = (slot, title) => `
+    <div class="ng-photo-card">
+      <div class="ng-photo-head">
+        <span>${title}</span>
+        <label class="ng-photo-upload-btn" title="Өөрийн CS2 зураг оруулах">
+          📷 Зураг
+          <input type="file" accept="image/*" hidden onchange="uploadCustomNadePhoto('${selected.id}','${slot}',this)" />
+        </label>
+      </div>
+      <div class="ng-photo-visual">
+        ${customPhotos[slot] ? `<img src="${customPhotos[slot]}" alt="${title}" />` : buildNadeStageSvg(slot, selected)}
+      </div>
+    </div>
+  `;
+
   guideEl.innerHTML = `
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
       <span class="cw-tag-pill" style="background:${selected.side === 'CT' ? '#3b82f6' : '#f0a800'};color:${selected.side === 'CT' ? '#fff' : '#09090b'}">${selected.side} SIDE · ${typeLabels[selected.type]}</span>
       <span style="font-size:0.78rem;color:#4ade80;font-weight:800">${selected.throwType}</span>
     </div>
-    <h3 style="margin:0;font-size:1.15rem;color:#fff">${selected.name}</h3>
+    <h3 style="margin:0;font-size:1.12rem;color:#fff">${selected.name}</h3>
 
-    <!-- Visual Crosshair Aiming Diagram -->
-    <div class="ng-aim-diagram">
-      <div class="ng-aim-title">
-        <span>🎯 ОНИЛОХ БҮДҮҮВЧ (CROSSHAIR)</span>
-        <span style="color:#4ade80">📍 Зогсох ➜ 🎯 Унах</span>
-      </div>
-      <svg viewBox="0 0 280 92" width="100%" height="92" style="display:block;border-radius:8px;background:#070d1c">
-        <!-- Sky & building silhouette -->
-        <rect x="0" y="54" width="280" height="38" fill="#131c31"/>
-        <rect x="18" y="24" width="68" height="68" fill="#1e293b"/>
-        <rect x="188" y="18" width="76" height="74" fill="#1e293b"/>
-        <!-- Trajectory arc -->
-        <path d="M40,78 Q140,8 238,52" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="5 4"/>
-        <!-- Stand point -->
-        <circle cx="40" cy="78" r="6" fill="#22c55e" stroke="#fff" stroke-width="1.5"/>
-        <text x="40" y="70" fill="#86efac" font-size="8" font-weight="700" text-anchor="middle">1. ЗОГС</text>
-        <!-- Aim crosshair -->
-        <circle cx="140" cy="34" r="10" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.2"/>
-        <line x1="140" y1="20" x2="140" y2="29" stroke="#00ff66" stroke-width="2"/>
-        <line x1="140" y1="39" x2="140" y2="48" stroke="#00ff66" stroke-width="2"/>
-        <line x1="126" y1="34" x2="135" y2="34" stroke="#00ff66" stroke-width="2"/>
-        <line x1="145" y1="34" x2="154" y2="34" stroke="#00ff66" stroke-width="2"/>
-        <text x="140" y="14" fill="#00ff66" font-size="8" font-weight="800" text-anchor="middle">2. ЭНД ОНИЛ (+)</text>
-        <!-- Landing -->
-        <circle cx="238" cy="52" r="9" fill="rgba(240,168,0,0.3)" stroke="#fde047" stroke-width="1.5"/>
-        <text x="238" y="40" fill="#fde047" font-size="8" font-weight="800" text-anchor="middle">3. УНАХ ЦЭГ</text>
-      </svg>
-      <div class="ng-keys-row">
-        ${keyCaps.map(k => `<span class="ng-key-cap">${k}</span>`).join('')}
-      </div>
+    <!-- 3 Separate Visual Cards: 1. Stand Spot | 2. Aim Crosshair | 3. Smoke Bloom -->
+    <div class="ng-photos-grid">
+      ${renderPhotoSlot('stand', '1️⃣ Зогсох цэг')}
+      ${renderPhotoSlot('aim', '2️⃣ Онилох цэг')}
+      ${renderPhotoSlot('bloom', '3️⃣ Задрах цэг')}
+    </div>
+
+    <div class="ng-keys-row">
+      ${keyCaps.map(k => `<span class="ng-key-cap">${k}</span>`).join('')}
     </div>
 
     <div class="ng-step"><strong>1️⃣ ХААНА ЗОГСОХ ВЭ? (📍 Ногоон цэг)</strong>${selected.stand}</div>
     <div class="ng-step"><strong>2️⃣ ХААШ НЬ ОНИЛОХ ВЭ? (🎯 Ногоон +)</strong>${selected.aim}</div>
-    <div class="ng-step" style="border-left-color:#22c55e"><strong>3️⃣ ШИДЭХ АРГА & ЗӨВЛӨГӨӨ</strong>${selected.tip}</div>
+    <div class="ng-step" style="border-left-color:#22c55e"><strong>3️⃣ ЗАДРАХ & ШИДЭХ АРГА</strong>${selected.tip}</div>
     <button type="button" class="cw-btn-gold" style="width:100%" onclick="copyNadePracCmd()">📋 CS2 Practice Команд Хуулах (!prac)</button>
   `;
 }
