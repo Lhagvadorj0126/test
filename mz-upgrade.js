@@ -5571,6 +5571,7 @@ function renderNadesBoard() {
   const pinsEl = document.getElementById('nadesPinsLayer');
   const svgEl = document.getElementById('nadesTrajSvg');
   const guideEl = document.getElementById('nadesGuideCard');
+  const boardEl = document.getElementById('nadesBoard');
   if (!bgEl || !pinsEl || !guideEl) return;
 
   const mapBg = typeof getMapBgInfo === 'function' ? getMapBgInfo(activeNadeMap) : { img: `assets/images/maps/${activeNadeMap}.png` };
@@ -5582,23 +5583,61 @@ function renderNadesBoard() {
 
   const iconMap = { smoke: '☁️', flash: '⚡', molotov: '🔥' };
 
-  pinsEl.innerHTML = list.map(n => `
-    <button type="button" class="nade-pin ${n.type} ${selected && n.id === selected.id ? 'active' : ''}"
-            style="left:${n.lx}%;top:${n.ly}%"
-            title="${n.name}"
-            onclick="selectNadePin('${n.id}')">
-      ${iconMap[n.type] || '💣'}
-    </button>
-  `).join('') + (selected ? `
-    <div class="nade-stand-dot" style="left:${selected.sx}%;top:${selected.sy}%">📍 Зогсох цэг</div>
+  // Tactical Callout Zone Labels so user clearly sees A Site / B Site / Mid / T Spawn / CT Spawn
+  const callouts = [
+    { txt: 'A SITE', x: 76, y: 24 },
+    { txt: 'MID', x: 50, y: 48 },
+    { txt: 'B SITE', x: 22, y: 26 },
+    { txt: 'T SPAWN', x: 64, y: 84 },
+    { txt: 'CT SPAWN', x: 34, y: 14 }
+  ];
+
+  const calloutHtml = callouts.map(c => `<div class="nade-callout-lbl" style="left:${c.x}%;top:${c.y}%">${c.txt}</div>`).join('');
+
+  pinsEl.innerHTML = calloutHtml + list.map(n => {
+    const isAct = selected && n.id === selected.id;
+    const shortName = n.name.split('(')[0].trim();
+    return `
+      <div class="nade-pin-wrap ${isAct ? 'active' : ''}" style="left:${n.lx}%;top:${n.ly}%" onclick="selectNadePin('${n.id}')">
+        <button type="button" class="nade-pin ${n.type} ${isAct ? 'active' : ''}" style="position:static;transform:none" title="${n.name}">
+          ${iconMap[n.type] || '💣'}
+        </button>
+        <span class="nade-pin-caption">${isAct ? '🎯 УНАХ: ' : ''}${shortName}</span>
+      </div>
+    `;
+  }).join('') + (selected ? `
+    <div class="nade-stand-dot" style="left:${selected.sx}%;top:${selected.sy}%">📍 1. ЭНД ЗОГС</div>
   ` : '');
 
   if (svgEl) {
     svgEl.innerHTML = selected ? `
+      <defs>
+        <marker id="nadeArrow" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="#fde047"/>
+        </marker>
+      </defs>
       <line x1="${selected.sx}" y1="${selected.sy}" x2="${selected.lx}" y2="${selected.ly}"
-            stroke="#fde047" stroke-width="0.9" stroke-dasharray="2.2 1.6" stroke-linecap="round"/>
-      <circle cx="${selected.lx}" cy="${selected.ly}" r="3.2" fill="none" stroke="#4ade80" stroke-width="0.8"/>
+            stroke="#fde047" stroke-width="1.15" stroke-dasharray="2.6 1.6" stroke-linecap="round" marker-end="url(#nadeArrow)"/>
+      <circle cx="${selected.sx}" cy="${selected.sy}" r="2.2" fill="#22c55e" stroke="#fff" stroke-width="0.6"/>
+      <circle cx="${selected.lx}" cy="${selected.ly}" r="3.6" fill="none" stroke="#4ade80" stroke-width="0.9"/>
     ` : '';
+  }
+
+  // Also render a super clear clickable lineup list right below the map board
+  if (boardEl) {
+    let quickList = document.getElementById('nadesQuickList');
+    if (!quickList) {
+      quickList = document.createElement('div');
+      quickList.id = 'nadesQuickList';
+      quickList.className = 'nades-quick-list';
+      boardEl.insertAdjacentElement('afterend', quickList);
+    }
+    quickList.innerHTML = list.map(n => `
+      <button type="button" class="nade-list-btn ${selected && n.id === selected.id ? 'active' : ''}" onclick="selectNadePin('${n.id}')">
+        <span style="font-size:1.1rem">${iconMap[n.type] || '💣'}</span>
+        <span>${n.name}</span>
+      </button>
+    `).join('');
   }
 
   if (!selected) {
@@ -5607,15 +5646,56 @@ function renderNadesBoard() {
   }
 
   const typeLabels = { smoke: '☁️ SMOKE', flash: '⚡ FLASHBANG', molotov: '🔥 MOLOTOV' };
+  const keyCaps = selected.throwType.includes('W +')
+    ? ['W (Урагш)', 'SPACE (Үсрэх)', 'Зүүн товч (Шидэх)']
+    : selected.throwType.includes('Jump')
+      ? ['Зогсоод', 'SPACE (Үсрэх)', 'Зүүн товч (Шидэх)']
+      : selected.throwType.includes('Run')
+        ? ['W (Гүйж явахдаа)', 'Зүүн товч (Шидэх)']
+        : ['Зогсоод', 'Зүүн товч (Left-Click)'];
+
   guideEl.innerHTML = `
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
       <span class="cw-tag-pill" style="background:${selected.side === 'CT' ? '#3b82f6' : '#f0a800'};color:${selected.side === 'CT' ? '#fff' : '#09090b'}">${selected.side} SIDE · ${typeLabels[selected.type]}</span>
-      <span style="font-size:0.76rem;color:#4ade80;font-weight:800">${selected.throwType}</span>
+      <span style="font-size:0.78rem;color:#4ade80;font-weight:800">${selected.throwType}</span>
     </div>
-    <h3 style="margin:0;font-size:1.12rem;color:#fff">${selected.name}</h3>
-    <div class="ng-step"><strong>1️⃣ Зогсох цэг (📍 Ногоон цэг)</strong>${selected.stand}</div>
-    <div class="ng-step"><strong>2️⃣ Онилох цэг</strong>${selected.aim}</div>
-    <div class="ng-step" style="border-left-color:#22c55e"><strong>3️⃣ Pro Зөвлөгөө (${selected.throwType})</strong>${selected.tip}</div>
+    <h3 style="margin:0;font-size:1.15rem;color:#fff">${selected.name}</h3>
+
+    <!-- Visual Crosshair Aiming Diagram -->
+    <div class="ng-aim-diagram">
+      <div class="ng-aim-title">
+        <span>🎯 ОНИЛОХ БҮДҮҮВЧ (CROSSHAIR)</span>
+        <span style="color:#4ade80">📍 Зогсох ➜ 🎯 Унах</span>
+      </div>
+      <svg viewBox="0 0 280 92" width="100%" height="92" style="display:block;border-radius:8px;background:#070d1c">
+        <!-- Sky & building silhouette -->
+        <rect x="0" y="54" width="280" height="38" fill="#131c31"/>
+        <rect x="18" y="24" width="68" height="68" fill="#1e293b"/>
+        <rect x="188" y="18" width="76" height="74" fill="#1e293b"/>
+        <!-- Trajectory arc -->
+        <path d="M40,78 Q140,8 238,52" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="5 4"/>
+        <!-- Stand point -->
+        <circle cx="40" cy="78" r="6" fill="#22c55e" stroke="#fff" stroke-width="1.5"/>
+        <text x="40" y="70" fill="#86efac" font-size="8" font-weight="700" text-anchor="middle">1. ЗОГС</text>
+        <!-- Aim crosshair -->
+        <circle cx="140" cy="34" r="10" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.2"/>
+        <line x1="140" y1="20" x2="140" y2="29" stroke="#00ff66" stroke-width="2"/>
+        <line x1="140" y1="39" x2="140" y2="48" stroke="#00ff66" stroke-width="2"/>
+        <line x1="126" y1="34" x2="135" y2="34" stroke="#00ff66" stroke-width="2"/>
+        <line x1="145" y1="34" x2="154" y2="34" stroke="#00ff66" stroke-width="2"/>
+        <text x="140" y="14" fill="#00ff66" font-size="8" font-weight="800" text-anchor="middle">2. ЭНД ОНИЛ (+)</text>
+        <!-- Landing -->
+        <circle cx="238" cy="52" r="9" fill="rgba(240,168,0,0.3)" stroke="#fde047" stroke-width="1.5"/>
+        <text x="238" y="40" fill="#fde047" font-size="8" font-weight="800" text-anchor="middle">3. УНАХ ЦЭГ</text>
+      </svg>
+      <div class="ng-keys-row">
+        ${keyCaps.map(k => `<span class="ng-key-cap">${k}</span>`).join('')}
+      </div>
+    </div>
+
+    <div class="ng-step"><strong>1️⃣ ХААНА ЗОГСОХ ВЭ? (📍 Ногоон цэг)</strong>${selected.stand}</div>
+    <div class="ng-step"><strong>2️⃣ ХААШ НЬ ОНИЛОХ ВЭ? (🎯 Ногоон +)</strong>${selected.aim}</div>
+    <div class="ng-step" style="border-left-color:#22c55e"><strong>3️⃣ ШИДЭХ АРГА & ЗӨВЛӨГӨӨ</strong>${selected.tip}</div>
     <button type="button" class="cw-btn-gold" style="width:100%" onclick="copyNadePracCmd()">📋 CS2 Practice Команд Хуулах (!prac)</button>
   `;
 }

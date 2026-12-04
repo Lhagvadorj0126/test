@@ -9525,3 +9525,122 @@ body.owner-hud-visible .cs2-hunt-hud {
     height: 320px;
   }
 }
+
+
+/* ===================== CRYSTAL-CLEAR TACTICAL CALLOUTS, LINEUP LIST & AIM DIAGRAM ===================== */
+
+.nade-callout-lbl {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(2, 6, 23, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(248, 250, 252, 0.85);
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.nade-pin-wrap {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  z-index: 4;
+  cursor: pointer;
+}
+
+.nade-pin-wrap.active {
+  z-index: 7;
+}
+
+.nade-pin-caption {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(2, 6, 23, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f8fafc;
+  font-size: 0.66rem;
+  font-weight: 800;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.nade-pin-wrap.active .nade-pin-caption {
+  background: #f0a800;
+  color: #09090b;
+  border-color: #fde047;
+}
+
+.nades-quick-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.nade-list-btn {
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 23, 42, 0.85);
+  color: #e2e8f0;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: all 0.15s ease;
+}
+
+.nade-list-btn:hover {
+  border-color: rgba(240, 168, 0, 0.55);
+}
+
+.nade-list-btn.active {
+  background: rgba(240, 168, 0, 0.18);
+  border-color: #fde047;
+  color: #fff;
+}
+
+.ng-aim-diagram {
+  border-radius: 12px;
+  background: linear-gradient(180deg, #0b1326 0%, #111827 100%);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 10px 12px;
+}
+
+.ng-aim-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #38bdf8;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.ng-keys-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.ng-key-cap {
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(240, 168, 0, 0.18);
+  border: 1px solid rgba(240, 168, 0, 0.55);
+  color: #fde047;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
