@@ -8774,3 +8774,297 @@ body.owner-hud-visible .cs2-hunt-hud {
   position: relative !important;
   z-index: 2 !important;
 }
+
+
+/* ===================== MY PROFILE & LIVE PICK'EM (MZ COIN ТААВАР) ===================== */
+
+.profile-section {
+  padding: 110px 0 80px;
+}
+
+.prof-hero-card {
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.94), rgba(10, 12, 24, 0.96));
+  border: 1px solid rgba(240, 168, 0, 0.42);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.prof-rank-emblem {
+  width: 84px;
+  height: 84px;
+  border-radius: 16px;
+  background: rgba(2, 6, 23, 0.8);
+  border: 1.5px solid rgba(240, 168, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.prof-name-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.prof-name-row h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  color: #fff;
+}
+
+.prof-progress-wrap {
+  margin-top: 10px;
+}
+
+.prof-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  margin-bottom: 5px;
+}
+
+.prof-progress-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.prof-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f0a800, #d946ef);
+  box-shadow: 0 0 12px rgba(217, 70, 239, 0.55);
+  transition: width 0.4s ease;
+}
+
+.prof-stats-mini {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.prof-stat-pill {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(2, 6, 23, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  min-width: 96px;
+}
+
+.prof-stat-pill strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  color: #fde047;
+}
+
+.prof-stat-pill span {
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+.prof-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.prof-card {
+  padding: 18px;
+  border-radius: 15px;
+  background: rgba(12, 16, 30, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.prof-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.prof-card-head h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  color: #f8fafc;
+}
+
+.prof-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.prof-item-row {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.82rem;
+}
+
+/* ---- LIVE PICK'EM SECTION ---- */
+.pickem-section {
+  margin-top: 26px;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(10, 14, 28, 0.9);
+  border: 1px solid rgba(217, 70, 239, 0.35);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+
+.pickem-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.pickem-badge {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #f0abfc;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+
+.pickem-head h3 {
+  margin: 0 0 4px;
+  font-size: 1.12rem;
+  color: #fff;
+}
+
+.pickem-head p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+
+.pickem-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pk-chip {
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 23, 42, 0.85);
+  color: #e2e8f0;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.pk-chip.active {
+  background: linear-gradient(135deg, #f0a800, #d97706);
+  border-color: #fde047;
+  color: #09090b;
+}
+
+.pickem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.pk-match-card {
+  padding: 15px;
+  border-radius: 13px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pk-match-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.74rem;
+  color: #fde047;
+  font-weight: 800;
+}
+
+.pk-teams-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.pk-team-btn {
+  padding: 10px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(2, 6, 23, 0.72);
+  color: #fff;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.16s ease;
+}
+
+.pk-team-btn:hover {
+  border-color: #fde047;
+  background: rgba(240, 168, 0, 0.16);
+}
+
+.pk-team-btn.picked {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.2);
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.25);
+}
+
+.pk-team-btn strong {
+  display: block;
+  font-size: 0.84rem;
+}
+
+.pk-team-btn span {
+  display: block;
+  font-size: 0.72rem;
+  color: #4ade80;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+@media (max-width: 860px) {
+  .prof-hero-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+  .prof-grid {
+    grid-template-columns: 1fr;
+  }
+}

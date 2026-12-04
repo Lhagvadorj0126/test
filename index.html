@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261130p" />
+  <link rel="stylesheet" href="style.css?v=20261204a" />
 </head>
 <body>
 
@@ -114,6 +114,7 @@
       <li><a href="#shop" class="nav-link nav-link-shop" data-page="shop" onclick="navigatePage('shop');return false;">🛒 Дэлгүүр</a></li>
       <li><a href="#leaderboard" class="nav-link" data-page="leaderboard" onclick="navigatePage('leaderboard');return false;">🏆 Top 15</a></li>
       <li><a href="#community" class="nav-link" data-page="community" onclick="navigatePage('community');return false;">🗣️ Community</a></li>
+      <li><a href="#profile" class="nav-link" data-page="profile" onclick="navigatePage('profile');return false;">👤 Профайл</a></li>
       <li><a href="#banlist" class="nav-link" data-page="banlist" onclick="navigatePage('banlist');return false;">🛡️ Banlist</a></li>
     </ul>
     <div class="nav-actions">
@@ -125,7 +126,7 @@
         </div>
         <button class="mz-add-btn" type="button" title="MZ Coin цэнэглэх">+</button>
       </div>
-      <div class="user-rank-pill" id="userRankPill" title="Таны одоогийн эрх">
+      <div class="user-rank-pill" id="userRankPill" onclick="navigatePage('profile')" style="cursor:pointer" title="Миний Профайл & Цол харах">
         <span class="rank-dot"></span>
         <span id="userRankText">ТОГЛОГЧ</span>
       </div>
@@ -421,6 +422,24 @@
         </div>
 
       </div>
+    </div>
+
+    <!-- 🔮 LIVE MATCH & 1 САРЫН ЦОМ PICK'EM (MZ COIN ТААВАР) -->
+    <div class="pickem-section" id="arenaPickemBox">
+      <div class="pickem-head">
+        <div>
+          <div class="pickem-badge">🔮 LIVE PICK'EM · ЗӨВХӨН MZ COIN ТААВАР</div>
+          <h3>Онцлох 5v5 & 1 Сарын Цомын Ялагчийг Тааж MZ Coin Хожоорой!</h3>
+          <p>Доорх бооцооны дүнгээ сонгоод ялна гэж бодож буй баг дээрээ дарна уу. Зөв таавал <strong>1.75x – 2.10x MZ Coin</strong> шууд дансанд орно!</p>
+        </div>
+        <div class="pickem-chips" id="pickemWagerChips">
+          <button type="button" class="pk-chip active" onclick="selectPickemWager(500, this)">500 MZ</button>
+          <button type="button" class="pk-chip" onclick="selectPickemWager(1000, this)">1,000 MZ</button>
+          <button type="button" class="pk-chip" onclick="selectPickemWager(2500, this)">2,500 MZ</button>
+          <button type="button" class="pk-chip" onclick="selectPickemWager(5000, this)">5,000 MZ</button>
+        </div>
+      </div>
+      <div class="pickem-grid" id="pickemMatchesGrid"></div>
     </div>
   </div>
 </section>
@@ -1655,6 +1674,55 @@
   </div>
 </div>
 
+<!-- ===== MY PROFILE & MONGOL RANK PROGRESSION PAGE ===== -->
+<section class="profile-section page-section" id="profile" data-page-id="profile" style="display:none">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">👤 MY PROFILE · 15 МОНГОЛ ЦОЛ & INVENTORY</div>
+      <h2 class="section-title">Миний Профайл & Цолны Ахиц</h2>
+      <p class="section-desc">Таны 15 Монгол цолны түвшин, зүүсэн Skin-үүд, түрээслэсэн 5v5 RCON сервер, Inventory болон Pick'Em тааврын түүх</p>
+    </div>
+
+    <!-- Top Player Identity + Mongol Rank Progress Card -->
+    <div class="prof-hero-card" id="profHeroCard"></div>
+
+    <!-- 4-Card Personal Dashboard -->
+    <div class="prof-grid">
+      <div class="prof-card">
+        <div class="prof-card-head">
+          <h3>🎨 Миний Зүүсэн Скинүүд</h3>
+          <button type="button" class="cw-btn-outline" style="padding:5px 10px;font-size:0.74rem" onclick="navigatePage('skinchanger')">Солих ➜</button>
+        </div>
+        <div class="prof-items-list" id="profSkinsList"></div>
+      </div>
+
+      <div class="prof-card">
+        <div class="prof-card-head">
+          <h3>🖥️ Түрээслэсэн 5v5 Сервер (RCON)</h3>
+          <button type="button" class="cw-btn-outline" style="padding:5px 10px;font-size:0.74rem" onclick="navigatePage('shop');switchShopTab('rental')">Түрээслэх ➜</button>
+        </div>
+        <div class="prof-items-list" id="profRentalsList"></div>
+      </div>
+
+      <div class="prof-card">
+        <div class="prof-card-head">
+          <h3>🎒 Кейс Inventory & Идэвхтэй Багц</h3>
+          <button type="button" class="cw-btn-outline" style="padding:5px 10px;font-size:0.74rem" onclick="navigatePage('cases')">Кейс нээх ➜</button>
+        </div>
+        <div class="prof-items-list" id="profInventoryList"></div>
+      </div>
+
+      <div class="prof-card">
+        <div class="prof-card-head">
+          <h3>🔮 Миний Pick'Em Тааврууд</h3>
+          <button type="button" class="cw-btn-outline" style="padding:5px 10px;font-size:0.74rem" onclick="navigatePage('arena')">Таавар тавих ➜</button>
+        </div>
+        <div class="prof-items-list" id="profPickemList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== STATS SECTION (SHOWN ON HOME) ===== -->
 <section class="stats-section page-section active" id="stats" data-page-id="home">
   <div class="container">
@@ -1783,6 +1851,10 @@
     <button type="button" class="mob-drawer-item" data-page="community" onclick="mobileDrawerGo('community')">
       <span class="mdi-ico">🗣️</span>
       <span class="mdi-txt"><strong>Community</strong><small>Пост, зарлал, хэлэлцүүлэг</small></span>
+    </button>
+    <button type="button" class="mob-drawer-item" data-page="profile" onclick="mobileDrawerGo('profile')">
+      <span class="mdi-ico">👤</span>
+      <span class="mdi-txt"><strong>Миний Профайл</strong><small>15 Монгол цол, Skin, RCON, Таавар</small></span>
     </button>
     <button type="button" class="mob-drawer-item" data-page="banlist" onclick="mobileDrawerGo('banlist')">
       <span class="mdi-ico">🛡️</span>
@@ -1984,7 +2056,7 @@
   </div>
 </div>
 
-<script src="app.js?v=20261130s"></script>
-<script src="mz-upgrade.js?v=20261130s"></script>
+<script src="app.js?v=20261204a"></script>
+<script src="mz-upgrade.js?v=20261204a"></script>
 </body>
 </html>

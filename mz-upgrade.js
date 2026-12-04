@@ -16,7 +16,7 @@
 let currentPageId = 'home';
 
 function navigatePage(pageId) {
-  const validPages = ['home', 'arena', 'servers', 'clanwar', 'skinchanger', 'cases', 'shop', 'leaderboard', 'community', 'banlist'];
+  const validPages = ['home', 'arena', 'servers', 'clanwar', 'skinchanger', 'cases', 'shop', 'leaderboard', 'community', 'profile', 'banlist'];
   if (!validPages.includes(pageId)) pageId = 'home';
   currentPageId = pageId;
 
@@ -4790,3 +4790,267 @@ function drawChristmasWonderland(ctx, w, h, px, py) {
     }
   }
 }
+
+
+// ===================== 21. MY PROFILE DASHBOARD & LIVE PICK'EM (MZ COIN ТААВАР) =====================
+const MZ_PICKEM_STORAGE_KEY = 'mz_pickem_bets_v1';
+let pickemSelectedWager = 500;
+
+const PICKEM_MATCHES = [
+  { id: 'pk_cup_final', tag: '🏆 1 САРЫН ЦОМ · ИХ ФИНАЛ (BO3)', map: 'Mirage / Inferno / Dust2', teamA: '[KHAN] Chinggis Five', oddsA: 1.75, teamB: '[MGL] MongolZ Academy', oddsB: 2.10 },
+  { id: 'pk_m1', tag: '🎥 5v5 MATCH #01 · LIVE', map: 'de_mirage', teamA: 'Team bLitz', oddsA: 1.85, teamB: 'Team Senzu', oddsB: 1.95 },
+  { id: 'pk_m2', tag: '🎥 5v5 MATCH #02 · LIVE', map: 'de_dust2', teamA: 'Team 910', oddsA: 1.90, teamB: 'Team Techno4K', oddsB: 1.90 }
+];
+
+function getPickemBets() {
+  try { return JSON.parse(localStorage.getItem(MZ_PICKEM_STORAGE_KEY) || '[]'); } catch (e) { return []; }
+}
+
+function savePickemBets(list) {
+  try { localStorage.setItem(MZ_PICKEM_STORAGE_KEY, JSON.stringify(list.slice(0, 25))); } catch (e) {}
+}
+
+function selectPickemWager(amount, btn) {
+  pickemSelectedWager = amount;
+  document.querySelectorAll('#pickemWagerChips .pk-chip').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function placePickemBet(matchId, side) {
+  const m = PICKEM_MATCHES.find(x => x.id === matchId);
+  if (!m) return;
+  const wager = pickemSelectedWager || 500;
+
+  if (typeof mzBalance !== 'undefined' && mzBalance < wager) {
+    if (typeof showToast === 'function') showToast('info', '🪙', 'MZ Coin хүрэлцэхгүй байна!', `${wager.toLocaleString()} MZ Coin шаардлагатай.`, 3000);
+    if (typeof openTopupModal === 'function') openTopupModal();
+    return;
+  }
+
+  if (typeof mzBalance !== 'undefined') {
+    mzBalance -= wager;
+    if (typeof updateMzWalletUI === 'function') updateMzWalletUI();
+  }
+
+  const pickedTeam = side === 'A' ? m.teamA : m.teamB;
+  const odds = side === 'A' ? m.oddsA : m.oddsB;
+  const payout = Math.round(wager * odds);
+
+  const bets = getPickemBets();
+  bets.unshift({
+    id: 'bet_' + Date.now(),
+    matchId: m.id,
+    matchTag: m.tag,
+    side,
+    pickedTeam,
+    wager,
+    odds,
+    payout,
+    status: 'pending', // 'pending' | 'won' | 'lost'
+    time: new Date().toLocaleTimeString('mn-MN', { hour: '2-digit', minute: '2-digit' })
+  });
+  savePickemBets(bets);
+  renderPickemMatches();
+  renderMyProfilePage();
+
+  if (typeof showToast === 'function') {
+    showToast('gold', '🔮', `Таавар баталгаажлаа: ${pickedTeam}`, `Бооцоо: ${wager.toLocaleString()} MZ · Хожвол: +${payout.toLocaleString()} MZ!`, 3600);
+  }
+}
+
+function settlePickemDemo(betId) {
+  const bets = getPickemBets();
+  const bet = bets.find(b => b.id === betId);
+  if (!bet || bet.status !== 'pending') return;
+
+  const won = Math.random() < 0.58; // Slight player-friendly demo settle
+  bet.status = won ? 'won' : 'lost';
+  savePickemBets(bets);
+
+  if (won && typeof mzBalance !== 'undefined') {
+    mzBalance += bet.payout;
+    if (typeof updateMzWalletUI === 'function') updateMzWalletUI();
+  }
+
+  renderPickemMatches();
+  renderMyProfilePage();
+  if (typeof showToast === 'function') {
+    showToast(
+      won ? 'gold' : 'info',
+      won ? '🎉' : '💔',
+      won ? `ТААВАР ХОЖЛОО! +${bet.payout.toLocaleString()} MZ Coin` : `Энэ удаа ${bet.pickedTeam} ялагдлаа`,
+      won ? 'Шагнал таны MZ Coin дансанд шууд орлоо!' : 'Дараагийн тоглолт дээр даагаа нэхээрэй!',
+      3800
+    );
+  }
+}
+
+function renderPickemMatches() {
+  const grid = document.getElementById('pickemMatchesGrid');
+  if (!grid) return;
+  const bets = getPickemBets();
+
+  grid.innerHTML = PICKEM_MATCHES.map(m => {
+    const activeBet = bets.find(b => b.matchId === m.id && b.status === 'pending');
+    return `
+      <div class="pk-match-card">
+        <div class="pk-match-top">
+          <span>${m.tag}</span>
+          <span style="color:#94a3b8">${m.map}</span>
+        </div>
+        <div class="pk-teams-row">
+          <button type="button" class="pk-team-btn ${activeBet && activeBet.side === 'A' ? 'picked' : ''}" onclick="placePickemBet('${m.id}', 'A')">
+            <strong>${m.teamA}</strong>
+            <span>${m.oddsA.toFixed(2)}x</span>
+          </button>
+          <span style="font-size:0.74rem;font-weight:900;color:#94a3b8">VS</span>
+          <button type="button" class="pk-team-btn ${activeBet && activeBet.side === 'B' ? 'picked' : ''}" onclick="placePickemBet('${m.id}', 'B')">
+            <strong>${m.teamB}</strong>
+            <span>${m.oddsB.toFixed(2)}x</span>
+          </button>
+        </div>
+        ${activeBet ? `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:9px;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.35);font-size:0.75rem">
+            <span style="color:#86efac">✅ <strong>${activeBet.pickedTeam}</strong> (+${activeBet.payout.toLocaleString()} MZ)</span>
+            <button type="button" class="cw-btn-outline" style="padding:4px 9px;font-size:0.72rem" onclick="settlePickemDemo('${activeBet.id}')">🎲 Дүн шалгах</button>
+          </div>
+        ` : `<div style="font-size:0.74rem;color:var(--text-muted);text-align:center">Ялна гэж бодсон баг дээрээ дарж таавар тавина уу</div>`}
+      </div>
+    `;
+  }).join('');
+}
+
+// ---- MY PROFILE RENDERER ----
+function getMongolRankByElo(elo) {
+  const thresholds = [0, 1500, 3000, 5000, 7500, 10500, 14000, 18000, 22500, 27500, 33000, 39000, 46000, 55000];
+  let idx = 0;
+  for (let i = 0; i < thresholds.length; i++) {
+    if (elo >= thresholds[i]) idx = i;
+  }
+  const current = (typeof MONGOL_15_RANKS !== 'undefined' && MONGOL_15_RANKS[idx]) || { tier: 6, name: 'Баатар', color: '#10b981' };
+  const next = (typeof MONGOL_15_RANKS !== 'undefined' && MONGOL_15_RANKS[idx + 1]) || MONGOL_15_RANKS[14];
+  const currMin = thresholds[idx] || 0;
+  const nextMin = thresholds[idx + 1] || 65000;
+  const pct = Math.max(4, Math.min(100, Math.round(((elo - currMin) / Math.max(1, nextMin - currMin)) * 100)));
+  return { current, next, nextMin, pct, remaining: Math.max(0, nextMin - elo) };
+}
+
+function renderMyProfilePage() {
+  const hero = document.getElementById('profHeroCard');
+  if (!hero) return;
+
+  const userName = (window.steamUser && window.steamUser.name)
+    ? window.steamUser.name
+    : (typeof linkedDiscordUser !== 'undefined' && linkedDiscordUser ? linkedDiscordUser.username.split('#')[0] : 'MongolZ_Player');
+  const rankTxt = document.getElementById('userRankText')?.textContent || 'ТОГЛОГЧ';
+  const bal = typeof mzBalance !== 'undefined' ? mzBalance : 25000;
+  const userElo = typeof playerElo !== 'undefined' ? playerElo : 12450;
+  const clanTag = (typeof cwUserClan !== 'undefined' && cwUserClan) ? `[${cwUserClan.tag}]` : '';
+  const rInfo = getMongolRankByElo(userElo);
+  const svgLogo = typeof getMongolRankSvg === 'function' ? getMongolRankSvg(rInfo.current.tier, 62) : '🔥';
+
+  hero.innerHTML = `
+    <div class="prof-rank-emblem" style="border-color:${rInfo.current.color}">${svgLogo}</div>
+    <div style="width:100%">
+      <div class="prof-name-row">
+        ${clanTag ? `<span class="cw-tag-pill">${clanTag}</span>` : ''}
+        <h3>${userName}</h3>
+        <span class="mr-badge" style="--mr-color:${rInfo.current.color}">${rInfo.current.tier}. ${rInfo.current.name}</span>
+        <span class="cw-tag-pill" style="background:rgba(59,130,246,0.22);color:#93c5fd;border:1px solid rgba(59,130,246,0.5)">${rankTxt}</span>
+      </div>
+      <div class="prof-progress-wrap">
+        <div class="prof-progress-labels">
+          <span>Одоогийн цол: <strong style="color:${rInfo.current.color}">${rInfo.current.name}</strong> (${userElo.toLocaleString()} оноо)</span>
+          <span>Дараагийн цол: <strong style="color:${rInfo.next.color}">${rInfo.next.name}</strong> (+${rInfo.remaining.toLocaleString()} оноо дутуу)</span>
+        </div>
+        <div class="prof-progress-bar">
+          <div class="prof-progress-fill" style="width:${rInfo.pct}%"></div>
+        </div>
+      </div>
+    </div>
+    <div class="prof-stats-mini">
+      <div class="prof-stat-pill"><strong>${bal.toLocaleString()}</strong><span>MZ COIN</span></div>
+      <div class="prof-stat-pill"><strong>${userElo.toLocaleString()}</strong><span>ЦОЛНЫ ОНОО</span></div>
+    </div>
+  `;
+
+  // 1. Equipped Skins
+  const skinsEl = document.getElementById('profSkinsList');
+  if (skinsEl) {
+    const eqList = typeof sc_equipped !== 'undefined' ? Object.values(sc_equipped) : [];
+    skinsEl.innerHTML = eqList.length
+      ? eqList.map(eq => `
+          <div class="prof-item-row">
+            <span><strong>${eq.weaponName}</strong> · <span style="color:#fde047">${eq.name}</span></span>
+            <span style="color:#4ade80;font-size:0.74rem">Equipped</span>
+          </div>`).join('')
+      : `<div style="font-size:0.8rem;color:var(--text-muted);padding:10px 0">Одоогоор Skin Changer дээр скин зүүгээгүй байна.</div>`;
+  }
+
+  // 2. Active 5v5 Rentals
+  const rentEl = document.getElementById('profRentalsList');
+  if (rentEl && typeof getRented5v5Servers === 'function') {
+    const rented = Object.values(getRented5v5Servers());
+    rentEl.innerHTML = rented.length
+      ? rented.map(r => {
+          const hrs = Math.max(1, Math.ceil((r.expiresAt - Date.now()) / 3600000));
+          return `
+            <div class="prof-item-row">
+              <span><strong>5v5 Match #0${r.matchId}</strong> · RCON: <code style="color:#4ade80">${r.rconPass}</code> (${hrs}ц)</span>
+              <button type="button" class="cw-btn-outline" style="padding:4px 8px;font-size:0.72rem" onclick="openServerRentalModal(${r.matchId})">🔑 Харах</button>
+            </div>`;
+        }).join('')
+      : `<div style="font-size:0.8rem;color:var(--text-muted);padding:10px 0">Идэвхтэй 5v5 сервер түрээс алга байна.</div>`;
+  }
+
+  // 3. Inventory & Active FX/Tag Pack
+  const invEl = document.getElementById('profInventoryList');
+  if (invEl) {
+    const rows = [];
+    try {
+      const fx = JSON.parse(localStorage.getItem('mz_fx_tag_pack_v1') || 'null');
+      if (fx && fx.expiresAt > Date.now()) {
+        rows.push(`<div class="prof-item-row"><span>✨ <strong>${fx.tag}</strong> · ${fx.killFx}</span><span style="color:#4ade80">Идэвхтэй</span></div>`);
+      }
+    } catch (e) {}
+    if (typeof caseWonItems !== 'undefined' && Array.isArray(caseWonItems)) {
+      caseWonItems.slice(0, 6).forEach(it => {
+        rows.push(`<div class="prof-item-row"><span>${it.emoji || '🎁'} <strong>${it.weaponName || ''} ${it.skinName || it.name || ''}</strong></span><span style="color:#fde047">Кейс</span></div>`);
+      });
+    }
+    invEl.innerHTML = rows.length ? rows.join('') : `<div style="font-size:0.8rem;color:var(--text-muted);padding:10px 0">Кейс нээж эсвэл Дэлгүүрээс багц авснаар энд харагдана.</div>`;
+  }
+
+  // 4. Pick'Em History
+  const pkEl = document.getElementById('profPickemList');
+  if (pkEl) {
+    const bets = getPickemBets();
+    pkEl.innerHTML = bets.length
+      ? bets.slice(0, 8).map(b => {
+          const st = b.status === 'won'
+            ? `<span style="color:#4ade80;font-weight:800">+${b.payout.toLocaleString()} MZ</span>`
+            : b.status === 'lost'
+              ? `<span style="color:#f87171">-${b.wager.toLocaleString()} MZ</span>`
+              : `<button type="button" class="cw-btn-outline" style="padding:3px 8px;font-size:0.7rem" onclick="settlePickemDemo('${b.id}')">🎲 Шалгах</button>`;
+          return `
+            <div class="prof-item-row">
+              <span><strong>${b.pickedTeam}</strong> <small style="color:#94a3b8">(${b.wager.toLocaleString()} MZ · ${b.odds}x)</small></span>
+              ${st}
+            </div>`;
+        }).join('')
+      : `<div style="font-size:0.8rem;color:var(--text-muted);padding:10px 0">Одоогоор Pick'Em таавар тавиагүй байна.</div>`;
+  }
+}
+
+// Refresh Profile whenever navigating to #profile
+const _origNavForProfile = window.navigatePage;
+window.navigatePage = function(pageId) {
+  if (typeof _origNavForProfile === 'function') _origNavForProfile(pageId);
+  if (pageId === 'profile') renderMyProfilePage();
+  if (pageId === 'arena') renderPickemMatches();
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderPickemMatches();
+  renderMyProfilePage();
+});
