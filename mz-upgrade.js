@@ -5582,53 +5582,56 @@ function closeNadeLightbox() {
 }
 
 function buildNadeStageSvg(slot, selected, isLarge = false) {
-  const h = isLarge ? 360 : 112;
+  const h = isLarge ? 360 : 118;
   const radarImg = `assets/images/radars/${activeNadeMap}.png`;
-  // Exact zoomed-in crop on the REAL CS2 Top-Down Radar centered at (sx, sy) for Stand or (lx, ly) for Bloom!
+  const mapPhoto = `assets/images/maps/${activeNadeMap}.png`;
+
   if (slot === 'stand' || slot === 'bloom') {
     const cx = slot === 'stand' ? selected.sx : selected.lx;
     const cy = slot === 'stand' ? selected.sy : selected.ly;
-    const zoomW = 640; // 2x zoomed square radar centered precisely on the exact coordinate!
-    const imgX = 160 - (cx / 100) * zoomW;
-    const imgY = 90 - (cy / 100) * zoomW;
+    const zoomW = 460;
+    // Clamp offset so the radar NEVER pans into blank transparent edges!
+    const imgX = Math.min(0, Math.max(320 - zoomW, 160 - (cx / 100) * zoomW));
+    const imgY = Math.min(0, Math.max(180 - zoomW, 90 - (cy / 100) * zoomW));
+    const dotX = imgX + (cx / 100) * zoomW;
+    const dotY = imgY + (cy / 100) * zoomW;
+
     const accent = slot === 'stand'
       ? '#22c55e'
       : (selected.type === 'molotov' ? '#f97316' : (selected.type === 'flash' ? '#fde047' : '#e2e8f0'));
     const label = slot === 'stand'
-      ? '📍 1. ЭНД ЗОГСОНО (RADAR ZOOM)'
+      ? '📍 1. ЗОГСОХ БАЙРЛАЛ'
       : (selected.type === 'molotov' ? '🔥 3. ГАЛ ШАТАХ БҮС' : (selected.type === 'flash' ? '⚡ 3. СОХЛОХ БҮС' : '☁️ 3. УТАА ЗАДРАХ БҮС'));
 
     return `
       <svg viewBox="0 0 320 180" width="100%" height="${h}" style="display:block;background:#070d1a">
-        <image href="${radarImg}" x="${imgX.toFixed(1)}" y="${imgY.toFixed(1)}" width="${zoomW}" height="${zoomW}" preserveAspectRatio="none"/>
-        <rect width="320" height="180" fill="rgba(4,8,18,0.22)"/>
+        <image href="${mapPhoto}" x="0" y="0" width="320" height="180" preserveAspectRatio="xMidYMid slice" opacity="0.28"/>
+        <image href="${radarImg}" x="${imgX.toFixed(1)}" y="${imgY.toFixed(1)}" width="${zoomW}" height="${zoomW}" preserveAspectRatio="none" opacity="0.94"/>
         ${slot === 'stand'
-          ? `<circle cx="160" cy="90" r="24" fill="rgba(34,197,94,0.28)" stroke="#22c55e" stroke-width="3"/>
-             <circle cx="160" cy="90" r="7" fill="#4ade80" stroke="#fff" stroke-width="1.5"/>`
-          : `<circle cx="160" cy="90" r="34" fill="${accent}" opacity="0.58" stroke="#fff" stroke-width="2" stroke-dasharray="5 3"/>
-             <circle cx="160" cy="90" r="18" fill="${accent}" opacity="0.82"/>`
+          ? `<circle cx="${dotX.toFixed(1)}" cy="${dotY.toFixed(1)}" r="20" fill="rgba(34,197,94,0.28)" stroke="#22c55e" stroke-width="2.6"/>
+             <circle cx="${dotX.toFixed(1)}" cy="${dotY.toFixed(1)}" r="6" fill="#4ade80" stroke="#fff" stroke-width="1.5"/>`
+          : `<circle cx="${dotX.toFixed(1)}" cy="${dotY.toFixed(1)}" r="28" fill="${accent}" opacity="0.58" stroke="#fff" stroke-width="2" stroke-dasharray="5 3"/>
+             <circle cx="${dotX.toFixed(1)}" cy="${dotY.toFixed(1)}" r="14" fill="${accent}" opacity="0.85"/>`
         }
-        <rect x="46" y="10" width="228" height="24" rx="7" fill="rgba(2,6,23,0.88)" stroke="${accent}"/>
-        <text x="160" y="26" fill="${accent}" font-size="10.5" font-weight="800" text-anchor="middle">${label}</text>
+        <rect x="46" y="8" width="228" height="24" rx="7" fill="rgba(2,6,23,0.88)" stroke="${accent}"/>
+        <text x="160" y="24" fill="${accent}" font-size="10.5" font-weight="800" text-anchor="middle">${label}</text>
       </svg>`;
   }
 
-  // Slot 2: Clean Tactical First-Person Crosshair Aim Blueprint (no mismatched map screenshot!)
+  // Slot 2: Crisp First-Person Crosshair Aim Card over dimmed map atmosphere
   return `
-    <svg viewBox="0 0 320 180" width="100%" height="${h}" style="display:block;background:linear-gradient(180deg,#0b152a 0%,#111827 100%)">
-      <!-- Clean architectural wall/sky reference grid -->
-      <rect x="0" y="112" width="320" height="68" fill="#172033"/>
-      <rect x="34" y="46" width="252" height="104" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
-      <rect x="116" y="64" width="88" height="52" fill="#090e1c" stroke="#475569" stroke-width="1.5"/>
-      <!-- CS2 Green Crosshair (+) -->
-      <circle cx="160" cy="90" r="26" fill="rgba(0,255,102,0.09)" stroke="#00ff66" stroke-width="1.4" stroke-dasharray="4 3"/>
-      <line x1="160" y1="58" x2="160" y2="80" stroke="#00ff66" stroke-width="3"/>
-      <line x1="160" y1="100" x2="160" y2="122" stroke="#00ff66" stroke-width="3"/>
-      <line x1="128" y1="90" x2="150" y2="90" stroke="#00ff66" stroke-width="3"/>
-      <line x1="170" y1="90" x2="192" y2="90" stroke="#00ff66" stroke-width="3"/>
-      <circle cx="160" cy="90" r="2.2" fill="#00ff66"/>
-      <rect x="64" y="10" width="192" height="24" rx="7" fill="rgba(2,6,23,0.9)" stroke="#00ff66"/>
-      <text x="160" y="26" fill="#00ff66" font-size="10.5" font-weight="800" text-anchor="middle">🎯 2. ОНИЛОХ ЦЭГ (${selected.throwType.replace(/[^\w\s+-]/g,'').trim()})</text>
+    <svg viewBox="0 0 320 180" width="100%" height="${h}" style="display:block;background:#090f1f">
+      <image href="${mapPhoto}" x="0" y="0" width="320" height="180" preserveAspectRatio="xMidYMid slice" opacity="0.35"/>
+      <rect width="320" height="180" fill="rgba(7,12,24,0.58)"/>
+      <circle cx="160" cy="94" r="26" fill="rgba(0,255,102,0.10)" stroke="#00ff66" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <line x1="160" y1="62" x2="160" y2="84" stroke="#00ff66" stroke-width="3"/>
+      <line x1="160" y1="104" x2="160" y2="126" stroke="#00ff66" stroke-width="3"/>
+      <line x1="128" y1="94" x2="150" y2="94" stroke="#00ff66" stroke-width="3"/>
+      <line x1="170" y1="94" x2="192" y2="94" stroke="#00ff66" stroke-width="3"/>
+      <circle cx="160" cy="94" r="2.2" fill="#00ff66"/>
+      <rect x="52" y="8" width="216" height="24" rx="7" fill="rgba(2,6,23,0.9)" stroke="#00ff66"/>
+      <text x="160" y="24" fill="#00ff66" font-size="10.5" font-weight="800" text-anchor="middle">🎯 2. ОНИЛОХ ЦЭГ (${selected.throwType.replace(/[^\w\s+-]/g,'').trim()})</text>
+      <text x="160" y="166" fill="#cbd5e1" font-size="9" text-anchor="middle">📷 Тоглоом доторх F12 зургаа оруулж сольж болно</text>
     </svg>`;
 }
 
