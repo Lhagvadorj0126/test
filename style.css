@@ -9362,3 +9362,166 @@ body.owner-hud-visible .cs2-hunt-hud {
     height: 350px;
   }
 }
+
+
+/* ===================== INTERACTIVE CS2 SMOKE, FLASH & MOLOTOV LINEUP MAP ===================== */
+
+.nades-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.nades-map-tabs,
+.nades-type-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nades-type-filters .cw-btn-outline.active {
+  background: rgba(240, 168, 0, 0.22);
+  border-color: #fde047;
+  color: #fde047;
+}
+
+.nades-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.nades-board {
+  position: relative;
+  height: 430px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid rgba(240, 168, 0, 0.42);
+  background: #060a16;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.7);
+}
+
+.nades-board-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.58) contrast(1.08);
+  transition: background-image 0.25s ease;
+}
+
+.nades-traj-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.nades-pins-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.nade-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: rgba(15, 23, 42, 0.9);
+  color: #fff;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(0, 0, 0, 0.85);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.nade-pin.smoke   { border-color: #94a3b8; box-shadow: 0 0 16px rgba(148, 163, 184, 0.7); }
+.nade-pin.flash   { border-color: #fde047; box-shadow: 0 0 16px rgba(253, 224, 71, 0.75); }
+.nade-pin.molotov { border-color: #f97316; box-shadow: 0 0 16px rgba(249, 115, 22, 0.8); }
+
+.nade-pin:hover,
+.nade-pin.active {
+  transform: translate(-50%, -50%) scale(1.22);
+  background: #f0a800;
+  color: #09090b;
+  z-index: 6;
+}
+
+.nade-stand-dot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.92);
+  color: #052e16;
+  font-size: 0.68rem;
+  font-weight: 900;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 5;
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.8);
+}
+
+.nades-board-hint {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  z-index: 4;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(2, 6, 23, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  font-size: 0.74rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.nades-guide-card {
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(10, 14, 28, 0.92);
+  border: 1px solid rgba(240, 168, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ng-step {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.72);
+  border-left: 3px solid #f0a800;
+  font-size: 0.82rem;
+  color: #e2e8f0;
+  line-height: 1.45;
+}
+
+.ng-step strong {
+  color: #fde047;
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.76rem;
+}
+
+@media (max-width: 900px) {
+  .nades-layout {
+    grid-template-columns: 1fr;
+  }
+  .nades-board {
+    height: 320px;
+  }
+}

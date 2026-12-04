@@ -5191,6 +5191,17 @@ function switchAimMode(mode) {
     b.classList.toggle('active', b.dataset.aimmode === mode);
   });
 
+  const aimWrap = document.getElementById('aimTrainerWrap');
+  const nadesWrap = document.getElementById('nadesMapWrap');
+  if (mode === 'nades') {
+    if (aimWrap) aimWrap.style.display = 'none';
+    if (nadesWrap) nadesWrap.style.display = 'block';
+    if (typeof renderNadesBoard === 'function') renderNadesBoard();
+    return;
+  }
+  if (aimWrap) aimWrap.style.display = '';
+  if (nadesWrap) nadesWrap.style.display = 'none';
+
   const ov = document.getElementById('aimOverlay');
   const resEl = document.getElementById('aimOvResult');
   const shareBtn = document.getElementById('aimShareBtn');
@@ -5471,4 +5482,144 @@ function shareAimResult() {
 
 window.addEventListener('DOMContentLoaded', () => {
   renderAimLeaderboard();
+});
+
+
+// ===================== 23. INTERACTIVE CS2 SMOKE, FLASH & MOLOTOV LINEUP MAP (6 MAPS, 24 PRO LINEUPS) =====================
+const CS2_NADE_LINEUPS = {
+  de_mirage: [
+    { id: 'm1', type: 'smoke', side: 'T', name: 'Window Instant Smoke (Mid)', throwType: '🦘 W + Jump-Throw', sx: 84, sy: 55, lx: 46, ly: 48, stand: 'T-Spawn-ийн хогийн савны булан дээр тулж зогсоно.', aim: 'Mid дээрх модон хүрээний дээд зүүн булангаас бага зэрэг баруун тийш чиглүүлнэ.', tip: 'D+Jump-Throw хийвэл 100% Window-ийн цонхыг битүү хаана (CS2 Sub-tick).' },
+    { id: 'm2', type: 'smoke', side: 'T', name: 'CT Ticket Booth Smoke (A-Site)', throwType: '🦘 Jump-Throw', sx: 76, sy: 76, lx: 28, ly: 74, stand: 'A-Ramp-ийн гадна талын шатны хажуугийн хананд тулж зогсоно.', aim: 'Дээврийн жижиг модны үзүүрийн яг дунд хэсэг рүү чиглүүлнэ.', tip: 'CT-ээс AWP харж буй тоглогчийг бүрэн хааж Plant хийхэд хамгийн чухал!' },
+    { id: 'm3', type: 'smoke', side: 'T', name: 'Stairs + Jungle Smoke (A-Exec)', throwType: '🖱️ Left-Click', sx: 72, sy: 68, lx: 42, ly: 66, stand: 'Tetris дээрээс хойд шатны хоёр дахь гишгүүр дээр зогсоно.', aim: 'Барилгын дээврийн антены суурь ба дээд булангийн дунд онилно.', tip: 'Stairs болон Jungle хоёрыг зэрэг хаах Pro A-Site execute smoke.' },
+    { id: 'm4', type: 'flash', side: 'T', name: 'A-Ramp Pop Flash (Blind Site)', throwType: '🖱️ Left-Click', sx: 78, sy: 80, lx: 56, ly: 76, stand: 'A-Ramp-ийн орох хэсэгт баруун хана дагаж зогсоно.', aim: 'Дээд хананы ирмэг рүү өндөрт чиглүүлж шиднэ.', tip: 'Tetris, Stairs болон Firebox дээрх бүх CT-г 100% сохолно!' },
+    { id: 'm5', type: 'molotov', side: 'T', name: 'Default / Firebox Molotov', throwType: '🏃 Run + Left-Click', sx: 68, sy: 82, lx: 40, ly: 82, stand: 'Palace эсвэл A-Ramp-аас Tetris харагдах цэг дээр зогсоно.', aim: 'A-Site-ийн дунд хайрцгийн дээд булангаар давуулж шиднэ.', tip: 'Firebox ба Ninja буланд нуугдсан CT-г шууд гаргаж ирнэ.' }
+  ],
+  de_dust2: [
+    { id: 'd1', type: 'smoke', side: 'T', name: 'Xbox Smoke (Mid Control)', throwType: '🦘 Jump-Throw', sx: 54, sy: 86, lx: 48, ly: 48, stand: 'T-Spawn-ийн баруун булангийн хананд тулж зогсоно.', aim: 'Suicide-ийн дээд барилгын цонхны баруун дээд буланд онилно.', tip: 'Short (Catwalk) руу AWP-д буудуулахгүйгээр аюулгүй гарахад заавал хэрэгтэй!' },
+    { id: 'd2', type: 'smoke', side: 'T', name: 'Long Cross Smoke (A-Site)', throwType: '🖱️ Left-Click', sx: 84, sy: 56, lx: 66, ly: 32, stand: 'Long Corner-ийн цэнхэр хайрцгийн ард зогсоно.', aim: 'A-Site чиглэсэн гэрлийн шонгийн дээд хэсэг рүү шиднэ.', tip: 'CT-Spawn болон Elevator-аас AWP харах боломжийг хаана.' },
+    { id: 'd3', type: 'flash', side: 'T', name: 'Long Doors Pop Flash', throwType: '🏃 Run + Left-Click', sx: 78, sy: 74, lx: 84, ly: 60, stand: 'Long Doors орохын өмнө зүүн хана дагаж зогсоно.', aim: 'Хаалганы дээд цоорхойгоор дээш чиглүүлж шиднэ.', tip: 'Long дээр зогсож байгаа CT-д эргэж амжих хугацаа өгөхгүй Pop Flash!' },
+    { id: 'd4', type: 'molotov', side: 'T', name: 'B-Site Car / Closet Molotov', throwType: '🖱️ Left-Click', sx: 26, sy: 54, lx: 20, ly: 28, stand: 'Upper Tunnels-ийн баруун булан дээр зогсоно.', aim: 'B-Site-ийн хаалганы дээд хананд ойлгож Car руу унагаана.', tip: 'Car ард нуугдсан CT-г шууд гаргана.' }
+  ],
+  de_inferno: [
+    { id: 'i1', type: 'smoke', side: 'T', name: 'Coffins Smoke (B-Site)', throwType: '🦘 Jump-Throw', sx: 46, sy: 54, lx: 40, ly: 18, stand: 'Banana-ийн модон хавтангийн (Half-Wall) буланд зогсоно.', aim: 'Сүмийн дээврийн загалмайн баруун талын тоосгон дээр онилно.', tip: 'Coffins дээрх AWP тоглогчийг 100% хаах хамгийн чухал B smoke.' },
+    { id: 'i2', type: 'smoke', side: 'T', name: 'CT Spawn Smoke (B-Exec)', throwType: '🖱️ Left-Click', sx: 48, sy: 50, lx: 56, ly: 24, stand: 'Banana Car-ийн зүүн хананд наалдаж зогсоно.', aim: 'Дээд гэрлийн утасны огтлолцол руу чиглүүлнэ.', tip: 'CT-ээс B руу ирэх тусламжийг бүрэн хаана.' },
+    { id: 'i3', type: 'flash', side: 'CT', name: 'Banana Anti-Rush Flash', throwType: '🖱️ Left-Click', sx: 48, sy: 34, lx: 46, ly: 48, stand: 'B-Site-ийн Sandbags / Car ард зогсоно.', aim: 'Banana-ийн баруун дээд дээвэр дээгүүр давуулж шиднэ.', tip: 'Эхний 10 секундэд Banana руу гүйж орж ирэх T багийг бүгдийг нь сохолно.' },
+    { id: 'i4', type: 'molotov', side: 'T', name: 'Newbox / Dark Molotov', throwType: '🖱️ Left-Click', sx: 44, sy: 44, lx: 34, ly: 24, stand: 'Banana Car-аас B-Site руу харж зогсоно.', aim: 'Newbox-ийн ар талын хананд ойлгож шиднэ.', tip: 'B-Site дээр хамгийн аюултай нуувчийг цэвэрлэнэ.' }
+  ],
+  de_ancient: [
+    { id: 'a1', type: 'smoke', side: 'T', name: 'Donut Smoke (A-Site)', throwType: '🦘 Jump-Throw', sx: 74, sy: 72, lx: 56, ly: 34, stand: 'T-Spawn-аас A-Main орох булан дээр зогсоно.', aim: 'Модны навчны дундах цоорхой хэсэг рүү чиглүүлнэ.', tip: 'Mid болон Donut-аас A-Site руу гарч ирэх CT-г бүрэн хаана.' },
+    { id: 'a2', type: 'smoke', side: 'T', name: 'Red Room / Mid House Smoke', throwType: '🦘 Jump-Throw', sx: 54, sy: 82, lx: 50, ly: 44, stand: 'T-Spawn-ийн төв чулуун баганын дэргэд зогсоно.', aim: 'Хэрмийн дээд ирмэгээс бага зэрэг дээш онилно.', tip: 'Mid дээрх CT AWP-г эхний секундэд шууд хаах Instant Smoke.' },
+    { id: 'a3', type: 'flash', side: 'T', name: 'B-Ramp Pop Flash', throwType: '🖱️ Left-Click', sx: 26, sy: 66, lx: 24, ly: 42, stand: 'B-Ramp-ийн зүүн хананд зогсоно.', aim: 'Чулуун хаалганы дээд булан руу өндөрт шиднэ.', tip: 'Cave болон Site дээрх CT-г бүрэн сохолно.' },
+    { id: 'a4', type: 'molotov', side: 'CT', name: 'Mid Elbow Fast Molotov', throwType: '🏃 Run + Left-Click', sx: 48, sy: 34, lx: 46, ly: 56, stand: 'Mid руу эхний секундэд гүйж орно.', aim: 'Elbow орох замын голд шууд шиднэ.', tip: 'T багийн Mid хурдан дайралтыг зогсооно.' }
+  ],
+  de_nuke: [
+    { id: 'n1', type: 'smoke', side: 'T', name: 'Outside Cross Smoke #1 (Secret)', throwType: '🦘 Jump-Throw', sx: 30, sy: 72, lx: 58, ly: 66, stand: 'T-Spawn ачааны машины булан дээр зогсоно.', aim: 'Хөх агуулахын дээд цонхны хүрээний голд онилно.', tip: 'Outside-аар Secret руу аюулгүй гүйж орох Pro хананы smoke!' },
+    { id: 'n2', type: 'smoke', side: 'T', name: 'Heaven Smoke (A-Site)', throwType: '🖱️ Left-Click', sx: 36, sy: 44, lx: 64, ly: 32, stand: 'T-Roof дээврийн шилэн цонх хагалаад зогсоно.', aim: 'Heaven-ийн цонхны дээд төмөр дам нуруу руу шиднэ.', tip: 'Дээрээс бууддаг CT-г хааж A-Site эзлэхэд маш амар.' },
+    { id: 'n3', type: 'flash', side: 'T', name: 'Ramp Entry Pop Flash', throwType: '🖱️ Left-Click', sx: 26, sy: 30, lx: 44, ly: 22, stand: 'Radio өрөөний баруун хаалганд зогсоно.', aim: 'Таазны булан дээр ойлгож шиднэ.', tip: 'Ramp дээрх бүх CT тоглогчийг сохолно.' },
+    { id: 'n4', type: 'molotov', side: 'T', name: 'Hut Top Molotov (A-Site)', throwType: '🏃 Run + Left-Click', sx: 34, sy: 48, lx: 50, ly: 42, stand: 'Squeaky хаалга онгойлгож ороод шиднэ.', aim: 'Hut дээвэр дээр унахаар дээш чиглүүлнэ.', tip: 'Hut дээр сууж байгаа CT-г шууд буулгана.' }
+  ],
+  de_anubis: [
+    { id: 'an1', type: 'smoke', side: 'T', name: 'Connector / E-Box Smoke (B-Site)', throwType: '🦘 Jump-Throw', sx: 38, sy: 76, lx: 42, ly: 44, stand: 'Ruins орох замын зүүн буланд зогсоно.', aim: 'Барилгын дээд цонхны ирмэг рүү чиглүүлнэ.', tip: 'B-Site эзлэхэд Connector-оос ирэх CT-г бүрэн хаана.' },
+    { id: 'an2', type: 'smoke', side: 'T', name: 'Heaven / Camera Smoke (A-Site)', throwType: '🦘 Jump-Throw', sx: 74, sy: 68, lx: 70, ly: 26, stand: 'A-Main шатны доор зогсоно.', aim: 'Нарны тусгалтай дээврийн булан руу онилно.', tip: 'A-Site-ийн хамгийн аюултай өндөрлөгийг хаана.' },
+    { id: 'an3', type: 'flash', side: 'T', name: 'Mid Bridge Pop Flash', throwType: '🖱️ Left-Click', sx: 54, sy: 72, lx: 52, ly: 46, stand: 'T-Mid хаалганы ард зогсоно.', aim: 'Баруун талын багана дээр ойлгож шиднэ.', tip: 'Mid дээр AWP харж буй CT-г шууд сохолно.' },
+    { id: 'an4', type: 'molotov', side: 'T', name: 'B-Site Pillar / Back Molotov', throwType: '🖱️ Left-Click', sx: 28, sy: 64, lx: 22, ly: 34, stand: 'B-Main орох хэсэгт зогсоно.', aim: 'Баганын баруун талаар давуулж ард нь унагаана.', tip: 'B-Site-ийн арын нуувчийг цэвэрлэнэ.' }
+  ]
+};
+
+let activeNadeMap = 'de_mirage';
+let activeNadeType = 'all';
+let activeNadeId = 'm1';
+
+function selectNadeMap(mapKey, btn) {
+  activeNadeMap = mapKey;
+  document.querySelectorAll('#nadesMapTabs .pk-chip').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const list = getFilteredNades();
+  activeNadeId = list[0] ? list[0].id : '';
+  renderNadesBoard();
+}
+
+function filterNadeType(type, btn) {
+  activeNadeType = type;
+  document.querySelectorAll('#nadesTypeFilters .cw-btn-outline').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const list = getFilteredNades();
+  activeNadeId = list[0] ? list[0].id : '';
+  renderNadesBoard();
+}
+
+function getFilteredNades() {
+  const all = CS2_NADE_LINEUPS[activeNadeMap] || [];
+  return activeNadeType === 'all' ? all : all.filter(n => n.type === activeNadeType);
+}
+
+function selectNadePin(id) {
+  activeNadeId = id;
+  renderNadesBoard();
+}
+
+function copyNadePracCmd() {
+  const cmd = `sv_cheats 1; mp_roundtime_defuse 60; sv_infinite_ammo 1; ammo_grenade_limit_total 5; sv_grenade_trajectory_prac_pipreview 1; mp_buy_anywhere 1; mp_restartgame 1`;
+  navigator.clipboard?.writeText(cmd).catch(() => {});
+  if (typeof showToast === 'function') {
+    showToast('success', '💣', 'CS2 Smoke Practice команд хуулагдлаа!', 'Offline/RCON Console (~) дээр Paste хийгээд шууд бэлтгэлээ хийгээрэй!', 3500);
+  }
+}
+
+function renderNadesBoard() {
+  const bgEl = document.getElementById('nadesBoardBg');
+  const pinsEl = document.getElementById('nadesPinsLayer');
+  const svgEl = document.getElementById('nadesTrajSvg');
+  const guideEl = document.getElementById('nadesGuideCard');
+  if (!bgEl || !pinsEl || !guideEl) return;
+
+  const mapBg = typeof getMapBgInfo === 'function' ? getMapBgInfo(activeNadeMap) : { img: `assets/images/maps/${activeNadeMap}.png` };
+  bgEl.style.backgroundImage = `url('${mapBg.img}')`;
+
+  const list = getFilteredNades();
+  const selected = list.find(n => n.id === activeNadeId) || list[0];
+  if (selected) activeNadeId = selected.id;
+
+  const iconMap = { smoke: '☁️', flash: '⚡', molotov: '🔥' };
+
+  pinsEl.innerHTML = list.map(n => `
+    <button type="button" class="nade-pin ${n.type} ${selected && n.id === selected.id ? 'active' : ''}"
+            style="left:${n.lx}%;top:${n.ly}%"
+            title="${n.name}"
+            onclick="selectNadePin('${n.id}')">
+      ${iconMap[n.type] || '💣'}
+    </button>
+  `).join('') + (selected ? `
+    <div class="nade-stand-dot" style="left:${selected.sx}%;top:${selected.sy}%">📍 Зогсох цэг</div>
+  ` : '');
+
+  if (svgEl) {
+    svgEl.innerHTML = selected ? `
+      <line x1="${selected.sx}" y1="${selected.sy}" x2="${selected.lx}" y2="${selected.ly}"
+            stroke="#fde047" stroke-width="0.9" stroke-dasharray="2.2 1.6" stroke-linecap="round"/>
+      <circle cx="${selected.lx}" cy="${selected.ly}" r="3.2" fill="none" stroke="#4ade80" stroke-width="0.8"/>
+    ` : '';
+  }
+
+  if (!selected) {
+    guideEl.innerHTML = `<div style="color:var(--text-muted);font-size:0.86rem">Энэ төрлийн гранат олдсонгүй.</div>`;
+    return;
+  }
+
+  const typeLabels = { smoke: '☁️ SMOKE', flash: '⚡ FLASHBANG', molotov: '🔥 MOLOTOV' };
+  guideEl.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+      <span class="cw-tag-pill" style="background:${selected.side === 'CT' ? '#3b82f6' : '#f0a800'};color:${selected.side === 'CT' ? '#fff' : '#09090b'}">${selected.side} SIDE · ${typeLabels[selected.type]}</span>
+      <span style="font-size:0.76rem;color:#4ade80;font-weight:800">${selected.throwType}</span>
+    </div>
+    <h3 style="margin:0;font-size:1.12rem;color:#fff">${selected.name}</h3>
+    <div class="ng-step"><strong>1️⃣ Зогсох цэг (📍 Ногоон цэг)</strong>${selected.stand}</div>
+    <div class="ng-step"><strong>2️⃣ Онилох цэг</strong>${selected.aim}</div>
+    <div class="ng-step" style="border-left-color:#22c55e"><strong>3️⃣ Pro Зөвлөгөө (${selected.throwType})</strong>${selected.tip}</div>
+    <button type="button" class="cw-btn-gold" style="width:100%" onclick="copyNadePracCmd()">📋 CS2 Practice Команд Хуулах (!prac)</button>
+  `;
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderNadesBoard();
 });
