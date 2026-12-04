@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261204g" />
+  <link rel="stylesheet" href="style.css?v=20261204i" />
 </head>
 <body>
 
@@ -1679,17 +1679,16 @@
 <section class="aimlab-section page-section" id="aimlab" data-page-id="aimlab" style="display:none">
   <div class="container">
     <div class="section-header">
-      <div class="section-tag">🎯 CS2 AIM LAB & 💣 SMOKE / FLASH LINEUPS</div>
-      <h2 class="section-title">🎯 CS2 Aim Lab & Smoke / Flash Мап</h2>
-      <p class="section-desc">Тоглоом руу орохын өмнө гараа халааж, 6 үндсэн мапын Pro Smoke, Flash, Molotov шидэлтүүдийг зураг дээрээс шууд сураарай!</p>
+      <div class="section-tag">🎯 CS2 AIM LAB · WARMUP & REACTION TEST</div>
+      <h2 class="section-title">🎯 CS2 Aim & Reaction Trainer</h2>
+      <p class="section-desc">Тоглоом руу орохын өмнө гараа халааж, Headshot Flick, AWP Reaction (`ms`) болон Tracking хурдаа шалгаад Aim Top 10-т ороорой!</p>
     </div>
 
-    <!-- 4 Mode Selector Tabs (3 Aim Modes + Interactive Smoke & Flash Map) -->
+    <!-- 3 Mode Selector Tabs -->
     <div class="cw-tabs" id="aimModeTabs">
       <button type="button" class="cw-tab active" data-aimmode="gridshot" onclick="switchAimMode('gridshot')">🎯 Headshot Gridshot (30с)</button>
       <button type="button" class="cw-tab" data-aimmode="reaction" onclick="switchAimMode('reaction')">⚡ AWP Reaction Test (ms)</button>
       <button type="button" class="cw-tab" data-aimmode="tracking" onclick="switchAimMode('tracking')">🏃 Moving Tracking (20с)</button>
-      <button type="button" class="cw-tab" data-aimmode="nades" onclick="switchAimMode('nades')" style="color:#fde047">💣 Smoke & Flash Мап (6 Мап)</button>
     </div>
 
     <div class="aim-layout" id="aimTrainerWrap">
@@ -1736,39 +1735,6 @@
           <span style="font-size:0.74rem;color:var(--text-muted)" id="aimLbModeLabel">Gridshot</span>
         </div>
         <div class="aim-lb-list" id="aimLbList"></div>
-      </div>
-    </div>
-
-    <!-- 💣 INTERACTIVE CS2 SMOKE, FLASH & MOLOTOV LINEUP MAP -->
-    <div class="nades-wrap" id="nadesMapWrap" style="display:none">
-      <div class="nades-toolbar">
-        <div class="nades-map-tabs" id="nadesMapTabs">
-          <button type="button" class="pk-chip active" data-nmap="de_mirage" onclick="selectNadeMap('de_mirage', this)">🏜️ Mirage</button>
-          <button type="button" class="pk-chip" data-nmap="de_dust2" onclick="selectNadeMap('de_dust2', this)">☀️ Dust2</button>
-          <button type="button" class="pk-chip" data-nmap="de_inferno" onclick="selectNadeMap('de_inferno', this)">🔥 Inferno</button>
-          <button type="button" class="pk-chip" data-nmap="de_ancient" onclick="selectNadeMap('de_ancient', this)">🌿 Ancient</button>
-          <button type="button" class="pk-chip" data-nmap="de_nuke" onclick="selectNadeMap('de_nuke', this)">☢️ Nuke</button>
-          <button type="button" class="pk-chip" data-nmap="de_anubis" onclick="selectNadeMap('de_anubis', this)">🏺 Anubis</button>
-        </div>
-        <div class="nades-type-filters" id="nadesTypeFilters">
-          <button type="button" class="cw-btn-outline active" data-ntype="all" onclick="filterNadeType('all', this)">Бүгд</button>
-          <button type="button" class="cw-btn-outline" data-ntype="smoke" onclick="filterNadeType('smoke', this)">☁️ Smoke</button>
-          <button type="button" class="cw-btn-outline" data-ntype="flash" onclick="filterNadeType('flash', this)">⚡ Flash</button>
-          <button type="button" class="cw-btn-outline" data-ntype="molotov" onclick="filterNadeType('molotov', this)">🔥 Molotov</button>
-        </div>
-      </div>
-
-      <div class="nades-layout">
-        <!-- Interactive Map Board with Clickable Pins & Trajectory Line -->
-        <div class="nades-board" id="nadesBoard">
-          <div class="nades-board-bg" id="nadesBoardBg"></div>
-          <svg class="nades-traj-svg" id="nadesTrajSvg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
-          <div class="nades-pins-layer" id="nadesPinsLayer"></div>
-          <div class="nades-board-hint">📍 Мап дээрх аль ч ☁️/⚡/🔥 цэг дээр дарж шидэлтийн зааврыг харна уу</div>
-        </div>
-
-        <!-- Right: Selected Lineup Step-by-Step Guide -->
-        <div class="nades-guide-card" id="nadesGuideCard"></div>
       </div>
     </div>
   </div>
@@ -2160,19 +2126,7 @@
   </div>
 </div>
 
-<!-- ===== NADE PHOTO FULLSCREEN ZOOM LIGHTBOX ===== -->
-<div class="mz-modal-backdrop" id="nadePhotoLightbox" onclick="if(event.target===this)closeNadeLightbox()">
-  <div class="mz-modal-box" style="max-width:780px">
-    <div class="mz-modal-header">
-      <h3 id="nadeLbTitle">🎯 Зураг томруулж харах</h3>
-      <button type="button" class="mz-modal-close" onclick="closeNadeLightbox()">✕</button>
-    </div>
-    <div id="nadeLbBody" class="nade-lb-body"></div>
-    <p id="nadeLbCaption" style="font-size:0.86rem;color:#cbd5e1;margin:12px 0 0;line-height:1.5"></p>
-  </div>
-</div>
-
-<script src="app.js?v=20261204h"></script>
-<script src="mz-upgrade.js?v=20261204h"></script>
+<script src="app.js?v=20261204i"></script>
+<script src="mz-upgrade.js?v=20261204i"></script>
 </body>
 </html>
