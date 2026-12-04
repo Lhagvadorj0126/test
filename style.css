@@ -9068,3 +9068,297 @@ body.owner-hud-visible .cs2-hunt-hud {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ===================== DESKTOP NAVBAR FULL-WIDTH FIT (LOGO + ALL LINKS + STEAM + DISCORD) ===================== */
+
+.nav-link-aim {
+  color: #4ade80 !important;
+}
+
+@media (min-width: 861px) {
+  .nav-inner {
+    max-width: 100% !important;
+    padding: 0 14px 0 24px !important;
+    gap: 8px !important;
+  }
+
+  .nav-logo {
+    flex-shrink: 0 !important;
+    gap: 7px !important;
+  }
+
+  .logo-emblem svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .logo-main {
+    font-size: 0.86rem !important;
+    white-space: nowrap;
+  }
+
+  .logo-sub {
+    font-size: 0.56rem !important;
+  }
+
+  .nav-links {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    gap: 1px !important;
+    justify-content: center !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-link {
+    padding: 6px 7px !important;
+    font-size: 0.77rem !important;
+    white-space: nowrap !important;
+  }
+
+  .nav-actions {
+    flex-shrink: 0 !important;
+    gap: 6px !important;
+  }
+
+  .mz-wallet {
+    padding: 4px 8px !important;
+    gap: 5px !important;
+  }
+
+  .mz-coin-label {
+    font-size: 0.56rem !important;
+  }
+
+  .mz-coin-amount {
+    font-size: 0.8rem !important;
+  }
+
+  .btn-steam-login,
+  .btn-discord-nav {
+    padding: 6px 9px !important;
+    font-size: 0.76rem !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media (min-width: 861px) and (max-width: 1480px) {
+  .user-rank-pill {
+    display: none !important;
+  }
+}
+
+/* ===================== CS2 AIM LAB & REACTION TRAINER ===================== */
+
+.aimlab-section {
+  padding: 110px 0 80px;
+}
+
+.aim-layout {
+  display: grid;
+  grid-template-columns: 1fr 310px;
+  gap: 18px;
+  align-items: start;
+}
+
+.aim-arena-wrap {
+  border-radius: 16px;
+  background: rgba(10, 14, 28, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65);
+}
+
+.aim-hud-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(2, 6, 23, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.aim-stat {
+  text-align: center;
+}
+
+.aim-sl {
+  display: block;
+  font-size: 0.68rem;
+  color: #94a3b8;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.aim-stat strong {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: #fff;
+}
+
+.aim-stage {
+  position: relative;
+  height: 430px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.09), transparent 65%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 42px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 42px),
+    #060a16;
+  cursor: crosshair;
+  user-select: none;
+  overflow: hidden;
+}
+
+.aim-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: rgba(5, 8, 18, 0.86);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.aim-ov-icon {
+  font-size: 2.6rem;
+  margin-bottom: 8px;
+}
+
+.aim-overlay h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: #fde047;
+}
+
+.aim-overlay p {
+  margin: 0;
+  max-width: 460px;
+  font-size: 0.86rem;
+  color: #cbd5e1;
+}
+
+.aim-ov-result {
+  margin-top: 14px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(240, 168, 0, 0.45);
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+.aim-targets-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.aim-target {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fef08a 0%, #f59e0b 45%, #dc2626 100%);
+  border: 2px solid #fff;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.75), inset 0 0 8px rgba(255, 255, 255, 0.7);
+  transform: translate(-50%, -50%);
+  cursor: crosshair;
+  transition: transform 0.08s ease;
+}
+
+.aim-target:active {
+  transform: translate(-50%, -50%) scale(0.86);
+}
+
+.aim-target.is-tracking {
+  background: radial-gradient(circle at 35% 35%, #bae6fd 0%, #38bdf8 50%, #2563eb 100%);
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.7);
+}
+
+.aim-target.is-tracking.locked {
+  background: radial-gradient(circle at 35% 35%, #bbf7d0 0%, #22c55e 50%, #15803d 100%);
+  box-shadow: 0 0 28px rgba(34, 197, 94, 0.95);
+}
+
+.aim-reaction-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: rgba(153, 27, 27, 0.42);
+  transition: background 0.08s ease;
+}
+
+.aim-reaction-layer.go {
+  background: rgba(21, 128, 61, 0.78);
+}
+
+.aim-react-box {
+  text-align: center;
+  padding: 20px;
+}
+
+.aim-react-round {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  color: #fde047;
+  margin-bottom: 8px;
+}
+
+.aim-react-text {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: #fff;
+}
+
+.aim-react-sub {
+  font-size: 0.86rem;
+  color: #e2e8f0;
+  margin-top: 6px;
+}
+
+.aim-lb-card {
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(10, 14, 28, 0.92);
+  border: 1px solid rgba(240, 168, 0, 0.3);
+}
+
+.aim-lb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.aim-lb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(2, 6, 23, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 900px) {
+  .aim-layout {
+    grid-template-columns: 1fr;
+  }
+  .aim-stage {
+    height: 350px;
+  }
+}

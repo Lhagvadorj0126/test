@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261204a" />
+  <link rel="stylesheet" href="style.css?v=20261204b" />
 </head>
 <body>
 
@@ -108,14 +108,15 @@
       <li><a href="#home" class="nav-link active" data-page="home" onclick="navigatePage('home');return false;">🏠 Нүүр</a></li>
       <li><a href="#arena" class="nav-link" data-page="arena" onclick="navigatePage('arena');return false;">📺 Live</a></li>
       <li><a href="#servers" class="nav-link" data-page="servers" onclick="navigatePage('servers');return false;">🖥️ Сервер</a></li>
-      <li><a href="#clanwar" class="nav-link nav-link-cw" data-page="clanwar" onclick="navigatePage('clanwar');return false;">⚔️ Clan War</a></li>
+      <li><a href="#clanwar" class="nav-link nav-link-cw" data-page="clanwar" onclick="navigatePage('clanwar');return false;">⚔️ Clan</a></li>
+      <li><a href="#aimlab" class="nav-link nav-link-aim" data-page="aimlab" onclick="navigatePage('aimlab');return false;">🎯 Aim</a></li>
       <li><a href="#skinchanger" class="nav-link" data-page="skinchanger" onclick="navigatePage('skinchanger');return false;">🎨 Skins</a></li>
       <li><a href="#cases" class="nav-link" data-page="cases" onclick="navigatePage('cases');return false;">📦 Кейс</a></li>
       <li><a href="#shop" class="nav-link nav-link-shop" data-page="shop" onclick="navigatePage('shop');return false;">🛒 Дэлгүүр</a></li>
       <li><a href="#leaderboard" class="nav-link" data-page="leaderboard" onclick="navigatePage('leaderboard');return false;">🏆 Top 15</a></li>
-      <li><a href="#community" class="nav-link" data-page="community" onclick="navigatePage('community');return false;">🗣️ Community</a></li>
+      <li><a href="#community" class="nav-link" data-page="community" onclick="navigatePage('community');return false;">🗣️ Comm</a></li>
       <li><a href="#profile" class="nav-link" data-page="profile" onclick="navigatePage('profile');return false;">👤 Профайл</a></li>
-      <li><a href="#banlist" class="nav-link" data-page="banlist" onclick="navigatePage('banlist');return false;">🛡️ Banlist</a></li>
+      <li><a href="#banlist" class="nav-link" data-page="banlist" onclick="navigatePage('banlist');return false;">🛡️ Ban</a></li>
     </ul>
     <div class="nav-actions">
       <div class="mz-wallet" onclick="openTopupModal()" title="MZ Coin цэнэглэх">
@@ -1674,6 +1675,71 @@
   </div>
 </div>
 
+<!-- ===== CS2 AIM LAB & REACTION TRAINER PAGE ===== -->
+<section class="aimlab-section page-section" id="aimlab" data-page-id="aimlab" style="display:none">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">🎯 CS2 AIM LAB · WARMUP & REACTION TEST</div>
+      <h2 class="section-title">🎯 CS2 Aim & Reaction Trainer</h2>
+      <p class="section-desc">Тоглоом руу орохын өмнө гараа халааж, Headshot Flick, AWP Reaction (`ms`) болон Tracking хурдаа шалгаад Aim Top 10-т ороорой!</p>
+    </div>
+
+    <!-- 3 Mode Selector Tabs -->
+    <div class="cw-tabs" id="aimModeTabs">
+      <button type="button" class="cw-tab active" data-aimmode="gridshot" onclick="switchAimMode('gridshot')">🎯 Headshot Gridshot (30с)</button>
+      <button type="button" class="cw-tab" data-aimmode="reaction" onclick="switchAimMode('reaction')">⚡ AWP Reaction Test (ms)</button>
+      <button type="button" class="cw-tab" data-aimmode="tracking" onclick="switchAimMode('tracking')">🏃 Moving Tracking (20с)</button>
+    </div>
+
+    <div class="aim-layout">
+      <!-- Left: Interactive Aim Arena -->
+      <div class="aim-arena-wrap">
+        <div class="aim-hud-bar">
+          <div class="aim-stat"><span class="aim-sl">⏱️ ЦАГ</span><strong id="aimTimeVal">30.0с</strong></div>
+          <div class="aim-stat"><span class="aim-sl">🎯 ОНОЛТ</span><strong id="aimScoreVal" style="color:#4ade80">0</strong></div>
+          <div class="aim-stat"><span class="aim-sl">📊 НАРИЙВЧЛАЛ</span><strong id="aimAccVal" style="color:#38bdf8">100%</strong></div>
+          <div class="aim-stat"><span class="aim-sl">⚡ ХУРД</span><strong id="aimMsVal" style="color:#fde047">— ms</strong></div>
+        </div>
+
+        <div class="aim-stage" id="aimArenaBox" onmousedown="event.stopPropagation()">
+          <!-- Overlay Start / Result Screen -->
+          <div class="aim-overlay" id="aimOverlay">
+            <div class="aim-ov-icon" id="aimOvIcon">🎯</div>
+            <h3 id="aimOvTitle">Headshot Gridshot (30 секунд)</h3>
+            <p id="aimOvDesc">Гэрэлтсэн байнуудыг аль болох хурдан, алдаагүй оноорой! Онох бүрд CS2 Headshot дуу гарна.</p>
+            <div class="aim-ov-result" id="aimOvResult" style="display:none"></div>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">
+              <button type="button" class="cw-btn-gold" id="aimStartBtn" onclick="startAimGame()">▶ ЭХЛҮҮЛЭХ</button>
+              <button type="button" class="cw-btn-outline" id="aimShareBtn" style="display:none" onclick="shareAimResult()">📋 Үр дүнгээ хуулах</button>
+            </div>
+          </div>
+
+          <!-- Gridshot / Tracking Target Layer -->
+          <div class="aim-targets-layer" id="aimTargetsLayer"></div>
+
+          <!-- AWP Reaction Test Layer -->
+          <div class="aim-reaction-layer" id="aimReactionLayer" style="display:none" onpointerdown="handleReactionClick(event)">
+            <div class="aim-react-box" id="aimReactBox">
+              <div class="aim-react-round" id="aimReactRound">Үе 1 / 5</div>
+              <div class="aim-react-text" id="aimReactText">⏳ Дайсан цухуйхыг хүлээ...</div>
+              <div class="aim-react-sub" id="aimReactSub">Дэлгэц НОГООН болонгуут шууд дар!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Aim Top 10 Leaderboard -->
+      <div class="aim-lb-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <h3 style="margin:0;font-family:var(--font-heading);font-size:1rem;color:#fde047">🏆 AIM LAB TOP 10</h3>
+          <span style="font-size:0.74rem;color:var(--text-muted)" id="aimLbModeLabel">Gridshot</span>
+        </div>
+        <div class="aim-lb-list" id="aimLbList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== MY PROFILE & MONGOL RANK PROGRESSION PAGE ===== -->
 <section class="profile-section page-section" id="profile" data-page-id="profile" style="display:none">
   <div class="container">
@@ -1830,7 +1896,11 @@
     </button>
     <button type="button" class="mob-drawer-item" data-page="clanwar" onclick="mobileDrawerGo('clanwar')">
       <span class="mdi-ico">⚔️</span>
-      <span class="mdi-txt"><strong>Clan War Arena</strong><small>Мапын Эзэд, Map Veto, Цом, LFT</small></span>
+      <span class="mdi-txt"><strong>Clan War Arena</strong><small>Мапын Эзэд, Map Veto, 1 Сарын Цом</small></span>
+    </button>
+    <button type="button" class="mob-drawer-item" data-page="aimlab" onclick="mobileDrawerGo('aimlab')">
+      <span class="mdi-ico">🎯</span>
+      <span class="mdi-txt"><strong>CS2 Aim Lab</strong><small>Gridshot, AWP Reaction (ms), Tracking</small></span>
     </button>
     <button type="button" class="mob-drawer-item" data-page="skinchanger" onclick="mobileDrawerGo('skinchanger')">
       <span class="mdi-ico">🎨</span>
@@ -2056,7 +2126,7 @@
   </div>
 </div>
 
-<script src="app.js?v=20261204a"></script>
-<script src="mz-upgrade.js?v=20261204a"></script>
+<script src="app.js?v=20261204b"></script>
+<script src="mz-upgrade.js?v=20261204b"></script>
 </body>
 </html>

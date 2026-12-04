@@ -16,7 +16,7 @@
 let currentPageId = 'home';
 
 function navigatePage(pageId) {
-  const validPages = ['home', 'arena', 'servers', 'clanwar', 'skinchanger', 'cases', 'shop', 'leaderboard', 'community', 'profile', 'banlist'];
+  const validPages = ['home', 'arena', 'servers', 'clanwar', 'aimlab', 'skinchanger', 'cases', 'shop', 'leaderboard', 'community', 'profile', 'banlist'];
   if (!validPages.includes(pageId)) pageId = 'home';
   currentPageId = pageId;
 
@@ -5053,4 +5053,422 @@ window.navigatePage = function(pageId) {
 window.addEventListener('DOMContentLoaded', () => {
   renderPickemMatches();
   renderMyProfilePage();
+});
+
+
+// ===================== 22. CS2 AIM LAB & REACTION TRAINER ENGINE =====================
+const MZ_AIM_LB_KEY = 'mz_aimlab_top10_v1';
+let aimCurrentMode = 'gridshot'; // 'gridshot' | 'reaction' | 'tracking'
+let aimRunning = false;
+let aimTimerId = null;
+let aimRafId = null;
+let aimTimeLeft = 30;
+let aimHits = 0;
+let aimClicks = 0;
+let aimLastHitTs = 0;
+let aimHitDeltas = [];
+let aimLastSummaryText = '';
+
+// Reaction mode state
+let aimReactRound = 0;
+let aimReactState = 'idle'; // 'wait' | 'go'
+let aimReactGoTs = 0;
+let aimReactTimeout = null;
+let aimReactTimes = [];
+
+// Tracking mode state
+let aimTrackX = 200;
+let aimTrackY = 180;
+let aimTrackVx = 3.2;
+let aimTrackVy = 2.1;
+let aimTrackOnTargetFrames = 0;
+let aimTrackTotalFrames = 0;
+let aimPointerX = -999;
+let aimPointerY = -999;
+
+function playAimDinkSfx() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!window._mzAimAudioCtx) window._mzAimAudioCtx = new AudioCtx();
+    const ctx = window._mzAimAudioCtx;
+    if (ctx.state === 'suspended') ctx.resume();
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(1450, now);
+    osc.frequency.exponentialRampToValueAtTime(520, now + 0.085);
+    gain.gain.setValueAtTime(0.18, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.095);
+  } catch (e) {}
+}
+
+function getAimLeaderboard(mode) {
+  const defaults = {
+    gridshot: [
+      { name: 'Senzu', score: 68, detail: '97% Acc' },
+      { name: '910', score: 64, detail: '95% Acc' },
+      { name: 'bLitz', score: 60, detail: '94% Acc' },
+      { name: 'Techno4K', score: 57, detail: '93% Acc' },
+      { name: 'mzinho', score: 54, detail: '92% Acc' }
+    ],
+    reaction: [
+      { name: '910', score: 158, detail: 'AWP God' },
+      { name: 'Senzu', score: 169, detail: 'Их Хаан' },
+      { name: 'bLitz', score: 178, detail: 'Их Хаан' },
+      { name: 'Techno4K', score: 186, detail: 'Хаан' },
+      { name: 'mzinho', score: 194, detail: 'Ван' }
+    ],
+    tracking: [
+      { name: 'Senzu', score: 89, detail: '89% Lock' },
+      { name: 'bLitz', score: 84, detail: '84% Lock' },
+      { name: '910', score: 81, detail: '81% Lock' },
+      { name: 'Techno4K', score: 78, detail: '78% Lock' },
+      { name: 'mzinho', score: 74, detail: '74% Lock' }
+    ]
+  };
+  try {
+    const saved = JSON.parse(localStorage.getItem(MZ_AIM_LB_KEY) || '{}');
+    if (Array.isArray(saved[mode]) && saved[mode].length) return saved[mode];
+  } catch (e) {}
+  return defaults[mode] || defaults.gridshot;
+}
+
+function saveAimScore(mode, score, detail) {
+  const name = (window.steamUser && window.steamUser.name)
+    ? window.steamUser.name
+    : (typeof linkedDiscordUser !== 'undefined' && linkedDiscordUser ? linkedDiscordUser.username.split('#')[0] : 'Та (Player)');
+  let all = {};
+  try { all = JSON.parse(localStorage.getItem(MZ_AIM_LB_KEY) || '{}'); } catch (e) {}
+  const list = getAimLeaderboard(mode).slice();
+  list.push({ name, score, detail, isUser: true });
+  if (mode === 'reaction') {
+    list.sort((a, b) => a.score - b.score); // Lower ms is better
+  } else {
+    list.sort((a, b) => b.score - a.score); // Higher hits or % is better
+  }
+  all[mode] = list.slice(0, 10);
+  try { localStorage.setItem(MZ_AIM_LB_KEY, JSON.stringify(all)); } catch (e) {}
+  renderAimLeaderboard();
+}
+
+function renderAimLeaderboard() {
+  const listEl = document.getElementById('aimLbList');
+  const lbl = document.getElementById('aimLbModeLabel');
+  if (!listEl) return;
+  const labels = { gridshot: 'Gridshot (Hits)', reaction: 'Reaction (ms)', tracking: 'Tracking (%)' };
+  if (lbl) lbl.textContent = labels[aimCurrentMode] || 'Gridshot';
+
+  const rows = getAimLeaderboard(aimCurrentMode);
+  listEl.innerHTML = rows.map((r, i) => {
+    const valTxt = aimCurrentMode === 'reaction' ? `${r.score} ms` : (aimCurrentMode === 'tracking' ? `${r.score}%` : `${r.score} онолт`);
+    return `
+      <div class="aim-lb-row" style="${r.isUser ? 'border-color:rgba(240,168,0,0.65);background:rgba(240,168,0,0.12)' : ''}">
+        <span><strong>#${i + 1}</strong> ${r.name}</span>
+        <span style="color:#4ade80;font-weight:800">${valTxt}</span>
+      </div>
+    `;
+  }).join('');
+}
+
+function stopAimGame() {
+  aimRunning = false;
+  clearInterval(aimTimerId);
+  clearTimeout(aimReactTimeout);
+  if (aimRafId) cancelAnimationFrame(aimRafId);
+  aimRafId = null;
+}
+
+function switchAimMode(mode) {
+  stopAimGame();
+  aimCurrentMode = mode;
+  document.querySelectorAll('#aimModeTabs .cw-tab').forEach(b => {
+    b.classList.toggle('active', b.dataset.aimmode === mode);
+  });
+
+  const ov = document.getElementById('aimOverlay');
+  const resEl = document.getElementById('aimOvResult');
+  const shareBtn = document.getElementById('aimShareBtn');
+  const targetsEl = document.getElementById('aimTargetsLayer');
+  const reactEl = document.getElementById('aimReactionLayer');
+  if (ov) ov.style.display = 'flex';
+  if (resEl) resEl.style.display = 'none';
+  if (shareBtn) shareBtn.style.display = 'none';
+  if (targetsEl) targetsEl.innerHTML = '';
+  if (reactEl) reactEl.style.display = 'none';
+
+  const meta = {
+    gridshot: { ico: '🎯', title: 'Headshot Gridshot (30 секунд)', desc: 'Гэрэлтсэн 3 байг аль болох хурдан, алдаагүй оноорой! Онох бүрд CS2 Headshot "DINK!" дуу гарна.', time: '30.0с' },
+    reaction: { ico: '⚡', title: 'AWP Mid-Door Reaction Test (5 үе)', desc: 'Дэлгэц улаанаас НОГООН болж дайсан цухуйх агшинд аль болох хурдан (ms) дарна уу!', time: '5 үе' },
+    tracking: { ico: '🏃', title: 'Moving Target Tracking (20 секунд)', desc: 'Хурдан хөдөлж буй бай дээр хулганаа (эсвэл хуруугаа) алдахгүй дагаж бариарай!', time: '20.0с' }
+  }[mode];
+
+  if (document.getElementById('aimOvIcon')) document.getElementById('aimOvIcon').textContent = meta.ico;
+  if (document.getElementById('aimOvTitle')) document.getElementById('aimOvTitle').textContent = meta.title;
+  if (document.getElementById('aimOvDesc')) document.getElementById('aimOvDesc').textContent = meta.desc;
+  if (document.getElementById('aimTimeVal')) document.getElementById('aimTimeVal').textContent = meta.time;
+  if (document.getElementById('aimScoreVal')) document.getElementById('aimScoreVal').textContent = '0';
+  if (document.getElementById('aimAccVal')) document.getElementById('aimAccVal').textContent = '100%';
+  if (document.getElementById('aimMsVal')) document.getElementById('aimMsVal').textContent = '— ms';
+
+  renderAimLeaderboard();
+}
+
+function startAimGame() {
+  stopAimGame();
+  aimRunning = true;
+  aimHits = 0;
+  aimClicks = 0;
+  aimHitDeltas = [];
+  aimLastHitTs = performance.now();
+
+  const ov = document.getElementById('aimOverlay');
+  if (ov) ov.style.display = 'none';
+
+  if (aimCurrentMode === 'gridshot') {
+    startGridshotMode();
+  } else if (aimCurrentMode === 'reaction') {
+    startReactionMode();
+  } else {
+    startTrackingMode();
+  }
+}
+
+function spawnGridshotTarget(layer) {
+  const rect = layer.getBoundingClientRect();
+  const pad = 44;
+  const size = window.innerWidth <= 860 ? 48 : 54;
+  const x = pad + Math.random() * Math.max(60, rect.width - pad * 2);
+  const y = pad + Math.random() * Math.max(60, rect.height - pad * 2);
+
+  const el = document.createElement('div');
+  el.className = 'aim-target';
+  el.style.width = `${size}px`;
+  el.style.height = `${size}px`;
+  el.style.left = `${x}px`;
+  el.style.top = `${y}px`;
+  el.addEventListener('pointerdown', (e) => {
+    e.stopPropagation();
+    if (!aimRunning) return;
+    playAimDinkSfx();
+    const now = performance.now();
+    aimHitDeltas.push(Math.round(now - aimLastHitTs));
+    aimLastHitTs = now;
+    aimHits++;
+    aimClicks++;
+    el.remove();
+    spawnGridshotTarget(layer);
+    updateAimHud();
+  });
+  layer.appendChild(el);
+}
+
+function updateAimHud() {
+  const sc = document.getElementById('aimScoreVal');
+  const ac = document.getElementById('aimAccVal');
+  const ms = document.getElementById('aimMsVal');
+  if (sc) sc.textContent = aimHits;
+  if (ac) ac.textContent = `${aimClicks > 0 ? Math.round((aimHits / aimClicks) * 100) : 100}%`;
+  if (ms && aimHitDeltas.length) {
+    const avg = Math.round(aimHitDeltas.reduce((a, b) => a + b, 0) / aimHitDeltas.length);
+    ms.textContent = `${avg} ms`;
+  }
+}
+
+function startGridshotMode() {
+  const layer = document.getElementById('aimTargetsLayer');
+  const reactEl = document.getElementById('aimReactionLayer');
+  if (reactEl) reactEl.style.display = 'none';
+  if (!layer) return;
+  layer.innerHTML = '';
+  layer.onpointerdown = () => {
+    if (!aimRunning) return;
+    aimClicks++;
+    updateAimHud();
+  };
+
+  for (let i = 0; i < 3; i++) spawnGridshotTarget(layer);
+
+  aimTimeLeft = 30.0;
+  aimTimerId = setInterval(() => {
+    aimTimeLeft = Math.max(0, aimTimeLeft - 0.1);
+    const tEl = document.getElementById('aimTimeVal');
+    if (tEl) tEl.textContent = `${aimTimeLeft.toFixed(1)}с`;
+    if (aimTimeLeft <= 0) {
+      stopAimGame();
+      layer.innerHTML = '';
+      const acc = aimClicks > 0 ? Math.round((aimHits / aimClicks) * 100) : 100;
+      const avgMs = aimHitDeltas.length ? Math.round(aimHitDeltas.reduce((a, b) => a + b, 0) / aimHitDeltas.length) : 0;
+      const rankTitle = aimHits >= 58 ? '👑 Их Хаан (Pro Түвшин!)' : aimHits >= 44 ? '⚔️ Хаан' : aimHits >= 32 ? '🔥 Баатар' : '🛡️ Зуут';
+      saveAimScore('gridshot', aimHits, `${acc}% Acc`);
+      aimLastSummaryText = `🎯 THE MONGOLZ CS2 Aim Lab (Gridshot): ${aimHits} онолт · ${acc}% Accuracy · ${avgMs}ms (${rankTitle})! Чи надаас илүү гарч чадах уу? https://lhagvadorj0126.github.io/test/#aimlab`;
+      showAimResult(`<strong>${rankTitle}</strong><br/>🎯 Онолт: <strong>${aimHits}</strong> · Нарийвчлал: <strong>${acc}%</strong> · Дундаж: <strong>${avgMs} ms</strong>`);
+    }
+  }, 100);
+}
+
+function startReactionMode() {
+  const layer = document.getElementById('aimTargetsLayer');
+  const reactEl = document.getElementById('aimReactionLayer');
+  if (layer) layer.innerHTML = '';
+  if (!reactEl) return;
+  reactEl.style.display = 'flex';
+  aimReactRound = 0;
+  aimReactTimes = [];
+  nextReactionRound();
+}
+
+function nextReactionRound() {
+  aimReactRound++;
+  const reactEl = document.getElementById('aimReactionLayer');
+  if (aimReactRound > 5) {
+    stopAimGame();
+    if (reactEl) reactEl.style.display = 'none';
+    const avg = Math.round(aimReactTimes.reduce((a, b) => a + b, 0) / Math.max(1, aimReactTimes.length));
+    const rankTitle = avg <= 180 ? '👑 Их Хаан · Pro 910 AWP God!' : avg <= 220 ? '⚔️ Хаан' : avg <= 265 ? '🔥 Баатар' : '🛡️ Аравт';
+    saveAimScore('reaction', avg, rankTitle);
+    aimLastSummaryText = `⚡ THE MONGOLZ AWP Reaction Test: Дундаж ${avg}ms (${rankTitle})! Чи надаас хурдан уу? https://lhagvadorj0126.github.io/test/#aimlab`;
+    showAimResult(`<strong>${rankTitle}</strong><br/>⚡ 5 үеийн дундаж хурд: <strong style="color:#4ade80;font-size:1.2rem">${avg} ms</strong>`);
+    return;
+  }
+
+  aimReactState = 'wait';
+  if (reactEl) reactEl.classList.remove('go');
+  if (document.getElementById('aimReactRound')) document.getElementById('aimReactRound').textContent = `Үе ${aimReactRound} / 5`;
+  if (document.getElementById('aimReactText')) document.getElementById('aimReactText').textContent = '⏳ Дайсан цухуйхыг хүлээ...';
+  if (document.getElementById('aimReactSub')) document.getElementById('aimReactSub').textContent = 'Дэлгэц НОГООН болонгуут шууд дар!';
+
+  const delay = 1100 + Math.random() * 2400;
+  aimReactTimeout = setTimeout(() => {
+    if (!aimRunning) return;
+    aimReactState = 'go';
+    aimReactGoTs = performance.now();
+    if (reactEl) reactEl.classList.add('go');
+    if (document.getElementById('aimReactText')) document.getElementById('aimReactText').textContent = '🔫 ОДОО БУУД!!';
+    if (document.getElementById('aimReactSub')) document.getElementById('aimReactSub').textContent = 'ШУУД ДАР!';
+  }, delay);
+}
+
+function handleReactionClick(e) {
+  if (e) e.stopPropagation();
+  if (!aimRunning || aimCurrentMode !== 'reaction') return;
+
+  if (aimReactState === 'wait') {
+    clearTimeout(aimReactTimeout);
+    if (document.getElementById('aimReactText')) document.getElementById('aimReactText').textContent = '❌ Хэт эрт дарлаа! Дахин хүлээ...';
+    aimReactRound--;
+    aimReactTimeout = setTimeout(nextReactionRound, 900);
+    return;
+  }
+
+  if (aimReactState === 'go') {
+    playAimDinkSfx();
+    const ms = Math.max(85, Math.round(performance.now() - aimReactGoTs));
+    aimReactTimes.push(ms);
+    aimReactState = 'pause';
+    if (document.getElementById('aimMsVal')) document.getElementById('aimMsVal').textContent = `${ms} ms`;
+    if (document.getElementById('aimScoreVal')) document.getElementById('aimScoreVal').textContent = `${aimReactRound}/5`;
+    if (document.getElementById('aimReactText')) document.getElementById('aimReactText').textContent = `⚡ ${ms} ms!`;
+    if (document.getElementById('aimReactSub')) document.getElementById('aimReactSub').textContent = 'Дараагийн үе эхэлж байна...';
+    aimReactTimeout = setTimeout(nextReactionRound, 900);
+  }
+}
+
+function startTrackingMode() {
+  const layer = document.getElementById('aimTargetsLayer');
+  const reactEl = document.getElementById('aimReactionLayer');
+  if (reactEl) reactEl.style.display = 'none';
+  if (!layer) return;
+  layer.innerHTML = '';
+
+  const rect = layer.getBoundingClientRect();
+  aimTrackX = rect.width / 2;
+  aimTrackY = rect.height / 2;
+  aimTrackVx = 3.4;
+  aimTrackVy = 2.2;
+  aimTrackOnTargetFrames = 0;
+  aimTrackTotalFrames = 0;
+
+  const target = document.createElement('div');
+  target.className = 'aim-target is-tracking';
+  const radius = 29;
+  target.style.width = `${radius * 2}px`;
+  target.style.height = `${radius * 2}px`;
+  layer.appendChild(target);
+
+  layer.onpointermove = (e) => {
+    const r = layer.getBoundingClientRect();
+    aimPointerX = e.clientX - r.left;
+    aimPointerY = e.clientY - r.top;
+  };
+
+  const stepTrack = () => {
+    if (!aimRunning || aimCurrentMode !== 'tracking') return;
+    const r = layer.getBoundingClientRect();
+    aimTrackX += aimTrackVx;
+    aimTrackY += aimTrackVy;
+    if (aimTrackX < radius + 12 || aimTrackX > r.width - radius - 12) aimTrackVx *= -1;
+    if (aimTrackY < radius + 12 || aimTrackY > r.height - radius - 12) aimTrackVy *= -1;
+    if (Math.random() < 0.025) aimTrackVx = (Math.random() > 0.5 ? 1 : -1) * (2.6 + Math.random() * 2.8);
+
+    target.style.left = `${aimTrackX}px`;
+    target.style.top = `${aimTrackY}px`;
+
+    aimTrackTotalFrames++;
+    const dist = Math.hypot(aimPointerX - aimTrackX, aimPointerY - aimTrackY);
+    const locked = dist <= radius + 8;
+    target.classList.toggle('locked', locked);
+    if (locked) aimTrackOnTargetFrames++;
+
+    const pct = Math.round((aimTrackOnTargetFrames / Math.max(1, aimTrackTotalFrames)) * 100);
+    if (document.getElementById('aimAccVal')) document.getElementById('aimAccVal').textContent = `${pct}%`;
+    if (document.getElementById('aimScoreVal')) document.getElementById('aimScoreVal').textContent = `${pct}%`;
+
+    aimRafId = requestAnimationFrame(stepTrack);
+  };
+  aimRafId = requestAnimationFrame(stepTrack);
+
+  aimTimeLeft = 20.0;
+  aimTimerId = setInterval(() => {
+    aimTimeLeft = Math.max(0, aimTimeLeft - 0.1);
+    const tEl = document.getElementById('aimTimeVal');
+    if (tEl) tEl.textContent = `${aimTimeLeft.toFixed(1)}с`;
+    if (aimTimeLeft <= 0) {
+      stopAimGame();
+      layer.innerHTML = '';
+      const pct = Math.round((aimTrackOnTargetFrames / Math.max(1, aimTrackTotalFrames)) * 100);
+      const rankTitle = pct >= 80 ? '👑 Их Хаан (Laser Aim!)' : pct >= 60 ? '⚔️ Хаан' : pct >= 40 ? '🔥 Баатар' : '🛡️ Зуут';
+      saveAimScore('tracking', pct, `${pct}% Lock`);
+      aimLastSummaryText = `🏃 THE MONGOLZ Tracking Aim: ${pct}% Lock (${rankTitle})! https://lhagvadorj0126.github.io/test/#aimlab`;
+      showAimResult(`<strong>${rankTitle}</strong><br/>🏃 Tracking Нарийвчлал: <strong style="color:#4ade80;font-size:1.2rem">${pct}%</strong>`);
+    }
+  }, 100);
+}
+
+function showAimResult(html) {
+  const ov = document.getElementById('aimOverlay');
+  const resEl = document.getElementById('aimOvResult');
+  const shareBtn = document.getElementById('aimShareBtn');
+  const startBtn = document.getElementById('aimStartBtn');
+  if (ov) ov.style.display = 'flex';
+  if (resEl) { resEl.style.display = 'block'; resEl.innerHTML = html; }
+  if (shareBtn) shareBtn.style.display = 'inline-block';
+  if (startBtn) startBtn.textContent = '🔄 ДАХИН ТОГЛОХ';
+}
+
+function shareAimResult() {
+  if (!aimLastSummaryText) return;
+  navigator.clipboard?.writeText(aimLastSummaryText).catch(() => {});
+  if (typeof showToast === 'function') {
+    showToast('gold', '📋', 'Aim Lab үр дүн хуулагдлаа!', 'Найзууд руугаа Discord/Facebook дээр явуулаад өрсөлдөөрэй!', 3400);
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderAimLeaderboard();
 });
