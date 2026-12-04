@@ -5488,18 +5488,18 @@ window.addEventListener('DOMContentLoaded', () => {
 // ===================== 23. INTERACTIVE CS2 SMOKE, FLASH & MOLOTOV LINEUP MAP (6 MAPS, 24 PRO LINEUPS) =====================
 const CS2_NADE_LINEUPS = {
   de_mirage: [
-    { id: 'm_w1', type: 'smoke', side: 'T', name: 'Window Instant Smoke — Төрөлт #1 (Урд баруун)', throwType: '🦘 W + Jump-Throw', sx: 88, sy: 52, lx: 46, ly: 48, stand: 'T-Spawn #1 төрөлт дээр төрсөн газраасаа ОГТ ХӨДЛӨХГҮЙ зогсоно.', aim: 'Mid дээрх модон хүрээний дээд зүүн булангийн яг ирмэг рүү чиглүүлнэ.', tip: '1-р төрөлтөөс хамгийн хурдан (Instant) Window хаах шидэлт — CT AWP гарахаас өмнө задарна!' },
-    { id: 'm_w2', type: 'smoke', side: 'T', name: 'Window Instant Smoke — Төрөлт #2 (Урд зүүн)', throwType: '🦘 D + Jump-Throw', sx: 86, sy: 60, lx: 46, ly: 48, stand: 'T-Spawn #2 төрөлт дээр хөдлөхгүй зогсоно.', aim: 'Өмнөх байшингийн дээврийн антены дунд үеэс зүүн тийш жижиг хар цэг рүү онилно.', tip: 'D дарж баруун тийш алхам хийнгээ Jump-Throw дарвал яг Window дотор задарна.' },
-    { id: 'm_w3', type: 'smoke', side: 'T', name: 'Window Instant Smoke — Төрөлт #3 (Төв урд)', throwType: '🦘 W + Jump-Throw', sx: 84, sy: 56, lx: 46, ly: 48, stand: 'T-Spawn #3 (гол төрөлт) дээр зогсоно.', aim: 'Дээд хананы бор шугам ба цонхны хүрээний огтлолцол дээр чиглүүлнэ.', tip: 'Төв төрөлтөөс шууд W+Jump-Throw хийгээд Mid авна.' },
-    { id: 'm_w4', type: 'smoke', side: 'T', name: 'Window Instant Smoke — Төрөлт #4 (Арын баруун)', throwType: '🦘 W + D + Jump-Throw', sx: 91, sy: 48, lx: 46, ly: 48, stand: 'T-Spawn #4 (арын баруун төрөлт) дээр зогсоно.', aim: 'Барилгын булангийн дээд тоосгоны ирмэгээс бага зэрэг дээш чиглүүлнэ.', tip: 'W+D зэрэг дарж Jump-Throw хийвэл Window яг битүү задарна.' },
-    { id: 'm_w5', type: 'smoke', side: 'T', name: 'Window Instant Smoke — Төрөлт #5 (Арын зүүн)', throwType: '🦘 W + Jump-Throw', sx: 90, sy: 63, lx: 46, ly: 48, stand: 'T-Spawn #5 (арын зүүн төрөлт) дээр зогсоно.', aim: 'Mid барилгын дээврийн цагаан хүрээний дунд хэсэг рүү онилно.', tip: 'Арын төрөлтөөс цаг алдалгүй Window хаана.' },
-    { id: 'm1', type: 'smoke', side: 'T', name: 'Window Classic Smoke — Хогийн сав (Trashcan)', throwType: '🦘 D + Jump-Throw', sx: 84, sy: 55, lx: 46, ly: 48, stand: 'T-Spawn-ийн хогийн савны булан дээр тулж зогсоно (аль ч төрөлтөөс болно).', aim: 'Mid дээрх модон хүрээний дээд зүүн булангаас бага зэрэг баруун тийш чиглүүлнэ.', tip: 'D+Jump-Throw хийвэл 100% Window-ийн цонхыг битүү хаана (хамгийн найдвартай стандарт).' },
-    { id: 'm_conn', type: 'smoke', side: 'T', name: 'Connector / Top Mid Smoke', throwType: '🦘 Jump-Throw', sx: 82, sy: 58, lx: 50, ly: 58, stand: 'T-Spawn хогийн савны хажуугийн хананд тулж зогсоно.', aim: 'Дээд хивсний булан ба цагаан хананы дунд чиглүүлнэ.', tip: 'Connector-оос Mid харах CT-г хааж Short руу гарах smoke.' },
-    { id: 'm_mkt', type: 'smoke', side: 'T', name: 'Market Window Smoke (B-Site)', throwType: '🦘 Jump-Throw', sx: 26, sy: 68, lx: 18, ly: 32, stand: 'B-Apartments руу орохын өмнөх ТВ-тэй булан дээр зогсоно.', aim: 'Цонхны дээд төмөр торны баруун дээд буланд онилно.', tip: 'Market цонхноос B-Site хамгаалдаг AWP-г бүрэн хаана.' },
-    { id: 'm2', type: 'smoke', side: 'T', name: 'CT Ticket Booth Smoke (A-Site)', throwType: '🦘 Jump-Throw', sx: 76, sy: 76, lx: 28, ly: 74, stand: 'A-Ramp-ийн гадна талын шатны хажуугийн хананд тулж зогсоно.', aim: 'Дээврийн жижиг модны үзүүрийн яг дунд хэсэг рүү чиглүүлнэ.', tip: 'CT-ээс AWP харж буй тоглогчийг бүрэн хааж Plant хийхэд хамгийн чухал!' },
-    { id: 'm3', type: 'smoke', side: 'T', name: 'Stairs + Jungle Smoke (A-Exec)', throwType: '🖱️ Left-Click', sx: 72, sy: 68, lx: 42, ly: 66, stand: 'Tetris дээрээс хойд шатны хоёр дахь гишгүүр дээр зогсоно.', aim: 'Барилгын дээврийн антены суурь ба дээд булангийн дунд онилно.', tip: 'Stairs болон Jungle хоёрыг зэрэг хаах Pro A-Site execute smoke.' },
-    { id: 'm4', type: 'flash', side: 'T', name: 'A-Ramp Pop Flash (Blind Site)', throwType: '🖱️ Left-Click', sx: 78, sy: 80, lx: 56, ly: 76, stand: 'A-Ramp-ийн орох хэсэгт баруун хана дагаж зогсоно.', aim: 'Дээд хананы ирмэг рүү өндөрт чиглүүлж шиднэ.', tip: 'Tetris, Stairs болон Firebox дээрх бүх CT-г 100% сохолно!' },
-    { id: 'm5', type: 'molotov', side: 'T', name: 'Default / Firebox Molotov', throwType: '🏃 Run + Left-Click', sx: 68, sy: 82, lx: 40, ly: 82, stand: 'Palace эсвэл A-Ramp-аас Tetris харагдах цэг дээр зогсоно.', aim: 'A-Site-ийн дунд хайрцгийн дээд булангаар давуулж шиднэ.', tip: 'Firebox ба Ninja буланд нуугдсан CT-г шууд гаргаж ирнэ.' }
+    { id: 'm_w1', type: 'smoke', side: 'T', name: 'Window Instant Smoke — Төрөлт #1 (Урд баруун)', throwType: '🦘 W + Jump-Throw', sx: 86, sy: 33, lx: 39, ly: 45, stand: 'T-Spawn #1 төрөлт дээр төрсөн газраасаа ОГТ ХӨДЛӨХГҮЙ зогсоно.', aim: 'Mid дээрх модон хүрээний дээд зүүн булангийн яг ирмэг рүү чиглүүлнэ.', tip: '1-р төрөлтөөс хамгийн хурдан (Instant) Window хаах шидэлт — CT AWP гарахаас өмнө задарна!' },
+    { id: 'm_w2', type: 'smoke', side: 'T', name: 'Window Instant Smoke — Төрөлт #2 (Урд зүүн)', throwType: '🦘 D + Jump-Throw', sx: 86, sy: 39, lx: 39, ly: 45, stand: 'T-Spawn #2 төрөлт дээр хөдлөхгүй зогсоно.', aim: 'Өмнөх байшингийн дээврийн антены дунд үеэс зүүн тийш жижиг хар цэг рүү онилно.', tip: 'D дарж баруун тийш алхам хийнгээ Jump-Throw дарвал яг Window дотор задарна.' },
+    { id: 'm_w3', type: 'smoke', side: 'T', name: 'Window Instant Smoke — Төрөлт #3 (Төв урд)', throwType: '🦘 W + Jump-Throw', sx: 88, sy: 36, lx: 39, ly: 45, stand: 'T-Spawn #3 (гол төрөлт) дээр зогсоно.', aim: 'Дээд хананы бор шугам ба цонхны хүрээний огтлолцол дээр чиглүүлнэ.', tip: 'Төв төрөлтөөс шууд W+Jump-Throw хийгээд Mid авна.' },
+    { id: 'm_w4', type: 'smoke', side: 'T', name: 'Window Instant Smoke — Төрөлт #4 (Арын баруун)', throwType: '🦘 W + D + Jump-Throw', sx: 90, sy: 33, lx: 39, ly: 45, stand: 'T-Spawn #4 (арын баруун төрөлт) дээр зогсоно.', aim: 'Барилгын булангийн дээд тоосгоны ирмэгээс бага зэрэг дээш чиглүүлнэ.', tip: 'W+D зэрэг дарж Jump-Throw хийвэл Window яг битүү задарна.' },
+    { id: 'm_w5', type: 'smoke', side: 'T', name: 'Window Instant Smoke — Төрөлт #5 (Арын зүүн)', throwType: '🦘 W + Jump-Throw', sx: 90, sy: 40, lx: 39, ly: 45, stand: 'T-Spawn #5 (арын зүүн төрөлт) дээр зогсоно.', aim: 'Mid барилгын дээврийн цагаан хүрээний дунд хэсэг рүү онилно.', tip: 'Арын төрөлтөөс цаг алдалгүй Window хаана.' },
+    { id: 'm1', type: 'smoke', side: 'T', name: 'Window Classic Smoke — Хогийн сав (Trashcan)', throwType: '🦘 D + Jump-Throw', sx: 84, sy: 42, lx: 39, ly: 45, stand: 'T-Spawn-ийн хогийн савны булан дээр тулж зогсоно (аль ч төрөлтөөс болно).', aim: 'Mid дээрх модон хүрээний дээд зүүн булангаас бага зэрэг баруун тийш чиглүүлнэ.', tip: 'D+Jump-Throw хийвэл 100% Window-ийн цонхыг битүү хаана (хамгийн найдвартай стандарт).' },
+    { id: 'm_conn', type: 'smoke', side: 'T', name: 'Connector / Top Mid Smoke', throwType: '🦘 Jump-Throw', sx: 84, sy: 42, lx: 49, ly: 54, stand: 'T-Spawn хогийн савны хажуугийн хананд тулж зогсоно.', aim: 'Дээд хивсний булан ба цагаан хананы дунд чиглүүлнэ.', tip: 'Connector-оос Mid харах CT-г хааж Short руу гарах smoke.' },
+    { id: 'm_mkt', type: 'smoke', side: 'T', name: 'Market Window Smoke (B-Site)', throwType: '🦘 Jump-Throw', sx: 56, sy: 18, lx: 26, ly: 42, stand: 'B-Apartments руу орохын өмнөх ТВ-тэй булан дээр зогсоно.', aim: 'Цонхны дээд төмөр торны баруун дээд буланд онилно.', tip: 'Market цонхноос B-Site хамгаалдаг AWP-г бүрэн хаана.' },
+    { id: 'm2', type: 'smoke', side: 'T', name: 'CT Ticket Booth Smoke (A-Site)', throwType: '🦘 Jump-Throw', sx: 75, sy: 65, lx: 37, ly: 75, stand: 'A-Ramp-ийн гадна талын шатны хажуугийн хананд тулж зогсоно.', aim: 'Дээврийн жижиг модны үзүүрийн яг дунд хэсэг рүү чиглүүлнэ.', tip: 'CT-ээс AWP харж буй тоглогчийг бүрэн хааж Plant хийхэд хамгийн чухал!' },
+    { id: 'm3', type: 'smoke', side: 'T', name: 'Stairs + Jungle Smoke (A-Exec)', throwType: '🖱️ Left-Click', sx: 72, sy: 63, lx: 49, ly: 63, stand: 'Tetris дээрээс хойд шатны хоёр дахь гишгүүр дээр зогсоно.', aim: 'Барилгын дээврийн антены суурь ба дээд булангийн дунд онилно.', tip: 'Stairs болон Jungle хоёрыг зэрэг хаах Pro A-Site execute smoke.' },
+    { id: 'm4', type: 'flash', side: 'T', name: 'A-Ramp Pop Flash (Blind Site)', throwType: '🖱️ Left-Click', sx: 72, sy: 70, lx: 60, ly: 72, stand: 'A-Ramp-ийн орох хэсэгт баруун хана дагаж зогсоно.', aim: 'Дээд хананы ирмэг рүү өндөрт чиглүүлж шиднэ.', tip: 'Tetris, Stairs болон Firebox дээрх бүх CT-г 100% сохолно!' },
+    { id: 'm5', type: 'molotov', side: 'T', name: 'Default / Firebox Molotov', throwType: '🏃 Run + Left-Click', sx: 65, sy: 74, lx: 52, ly: 78, stand: 'Palace эсвэл A-Ramp-аас Tetris харагдах цэг дээр зогсоно.', aim: 'A-Site-ийн дунд хайрцгийн дээд булангаар давуулж шиднэ.', tip: 'Firebox ба Ninja буланд нуугдсан CT-г шууд гаргаж ирнэ.' }
   ],
   de_dust2: [
     { id: 'd1', type: 'smoke', side: 'T', name: 'Xbox Smoke (Mid Control)', throwType: '🦘 Jump-Throw', sx: 54, sy: 86, lx: 48, ly: 48, stand: 'T-Spawn-ийн баруун булангийн хананд тулж зогсоно.', aim: 'Suicide-ийн дээд барилгын цонхны баруун дээд буланд онилно.', tip: 'Short (Catwalk) руу AWP-д буудуулахгүйгээр аюулгүй гарахад заавал хэрэгтэй!' },
@@ -5582,45 +5582,53 @@ function closeNadeLightbox() {
 }
 
 function buildNadeStageSvg(slot, selected, isLarge = false) {
-  const h = isLarge ? 340 : 112;
-  const mapImg = `assets/images/maps/${activeNadeMap}.png`;
-  if (slot === 'stand') {
+  const h = isLarge ? 360 : 112;
+  const radarImg = `assets/images/radars/${activeNadeMap}.png`;
+  // Exact zoomed-in crop on the REAL CS2 Top-Down Radar centered at (sx, sy) for Stand or (lx, ly) for Bloom!
+  if (slot === 'stand' || slot === 'bloom') {
+    const cx = slot === 'stand' ? selected.sx : selected.lx;
+    const cy = slot === 'stand' ? selected.sy : selected.ly;
+    const zoomW = 640; // 2x zoomed square radar centered precisely on the exact coordinate!
+    const imgX = 160 - (cx / 100) * zoomW;
+    const imgY = 90 - (cy / 100) * zoomW;
+    const accent = slot === 'stand'
+      ? '#22c55e'
+      : (selected.type === 'molotov' ? '#f97316' : (selected.type === 'flash' ? '#fde047' : '#e2e8f0'));
+    const label = slot === 'stand'
+      ? '📍 1. ЭНД ЗОГСОНО (RADAR ZOOM)'
+      : (selected.type === 'molotov' ? '🔥 3. ГАЛ ШАТАХ БҮС' : (selected.type === 'flash' ? '⚡ 3. СОХЛОХ БҮС' : '☁️ 3. УТАА ЗАДРАХ БҮС'));
+
     return `
-      <svg viewBox="0 0 320 180" width="100%" height="${h}" style="display:block">
-        <image href="${mapImg}" x="0" y="0" width="320" height="180" preserveAspectRatio="xMidYMid slice" opacity="0.58"/>
-        <rect width="320" height="180" fill="rgba(6,10,22,0.45)"/>
-        <circle cx="160" cy="112" r="24" fill="rgba(34,197,94,0.28)" stroke="#22c55e" stroke-width="2.6"/>
-        <circle cx="160" cy="112" r="7" fill="#4ade80"/>
-        <rect x="82" y="24" width="156" height="28" rx="8" fill="rgba(2,6,23,0.85)" stroke="#22c55e"/>
-        <text x="160" y="42" fill="#86efac" font-size="12" font-weight="800" text-anchor="middle">📍 1. ЭНД ЗОГСОНО</text>
+      <svg viewBox="0 0 320 180" width="100%" height="${h}" style="display:block;background:#070d1a">
+        <image href="${radarImg}" x="${imgX.toFixed(1)}" y="${imgY.toFixed(1)}" width="${zoomW}" height="${zoomW}" preserveAspectRatio="none"/>
+        <rect width="320" height="180" fill="rgba(4,8,18,0.22)"/>
+        ${slot === 'stand'
+          ? `<circle cx="160" cy="90" r="24" fill="rgba(34,197,94,0.28)" stroke="#22c55e" stroke-width="3"/>
+             <circle cx="160" cy="90" r="7" fill="#4ade80" stroke="#fff" stroke-width="1.5"/>`
+          : `<circle cx="160" cy="90" r="34" fill="${accent}" opacity="0.58" stroke="#fff" stroke-width="2" stroke-dasharray="5 3"/>
+             <circle cx="160" cy="90" r="18" fill="${accent}" opacity="0.82"/>`
+        }
+        <rect x="46" y="10" width="228" height="24" rx="7" fill="rgba(2,6,23,0.88)" stroke="${accent}"/>
+        <text x="160" y="26" fill="${accent}" font-size="10.5" font-weight="800" text-anchor="middle">${label}</text>
       </svg>`;
   }
-  if (slot === 'aim') {
-    return `
-      <svg viewBox="0 0 320 180" width="100%" height="${h}" style="display:block">
-        <image href="${mapImg}" x="-40" y="-30" width="400" height="240" preserveAspectRatio="xMidYMid slice" opacity="0.62"/>
-        <rect width="320" height="180" fill="rgba(6,10,22,0.42)"/>
-        <circle cx="160" cy="90" r="26" fill="rgba(0,255,102,0.1)" stroke="#00ff66" stroke-width="1.5" stroke-dasharray="4 3"/>
-        <line x1="160" y1="58" x2="160" y2="80" stroke="#00ff66" stroke-width="3"/>
-        <line x1="160" y1="100" x2="160" y2="122" stroke="#00ff66" stroke-width="3"/>
-        <line x1="128" y1="90" x2="150" y2="90" stroke="#00ff66" stroke-width="3"/>
-        <line x1="170" y1="90" x2="192" y2="90" stroke="#00ff66" stroke-width="3"/>
-        <circle cx="160" cy="90" r="2.2" fill="#00ff66"/>
-        <rect x="78" y="16" width="164" height="26" rx="8" fill="rgba(2,6,23,0.86)" stroke="#00ff66"/>
-        <text x="160" y="33" fill="#00ff66" font-size="11.5" font-weight="800" text-anchor="middle">🎯 2. ЭНД ОНИЛ (+)</text>
-      </svg>`;
-  }
-  const bloomColor = selected.type === 'molotov' ? '#f97316' : (selected.type === 'flash' ? '#fde047' : '#e2e8f0');
-  const bloomText = selected.type === 'molotov' ? '🔥 3. ГАЛ ШАТАХ БҮС' : (selected.type === 'flash' ? '⚡ 3. СОХЛОХ БҮС' : '☁️ 3. УТАА ЗАДРАХ БҮС');
+
+  // Slot 2: Clean Tactical First-Person Crosshair Aim Blueprint (no mismatched map screenshot!)
   return `
-    <svg viewBox="0 0 320 180" width="100%" height="${h}" style="display:block">
-      <image href="${mapImg}" x="0" y="0" width="320" height="180" preserveAspectRatio="xMidYMid slice" opacity="0.58"/>
-      <rect width="320" height="180" fill="rgba(6,10,22,0.42)"/>
-      <circle cx="132" cy="105" r="36" fill="${bloomColor}" opacity="0.72"/>
-      <circle cx="166" cy="92" r="42" fill="${bloomColor}" opacity="0.86"/>
-      <circle cx="198" cy="108" r="34" fill="${bloomColor}" opacity="0.75"/>
-      <rect x="72" y="16" width="176" height="26" rx="8" fill="rgba(2,6,23,0.86)" stroke="#fde047"/>
-      <text x="160" y="33" fill="#fde047" font-size="11.5" font-weight="800" text-anchor="middle">${bloomText}</text>
+    <svg viewBox="0 0 320 180" width="100%" height="${h}" style="display:block;background:linear-gradient(180deg,#0b152a 0%,#111827 100%)">
+      <!-- Clean architectural wall/sky reference grid -->
+      <rect x="0" y="112" width="320" height="68" fill="#172033"/>
+      <rect x="34" y="46" width="252" height="104" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+      <rect x="116" y="64" width="88" height="52" fill="#090e1c" stroke="#475569" stroke-width="1.5"/>
+      <!-- CS2 Green Crosshair (+) -->
+      <circle cx="160" cy="90" r="26" fill="rgba(0,255,102,0.09)" stroke="#00ff66" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="160" y1="58" x2="160" y2="80" stroke="#00ff66" stroke-width="3"/>
+      <line x1="160" y1="100" x2="160" y2="122" stroke="#00ff66" stroke-width="3"/>
+      <line x1="128" y1="90" x2="150" y2="90" stroke="#00ff66" stroke-width="3"/>
+      <line x1="170" y1="90" x2="192" y2="90" stroke="#00ff66" stroke-width="3"/>
+      <circle cx="160" cy="90" r="2.2" fill="#00ff66"/>
+      <rect x="64" y="10" width="192" height="24" rx="7" fill="rgba(2,6,23,0.9)" stroke="#00ff66"/>
+      <text x="160" y="26" fill="#00ff66" font-size="10.5" font-weight="800" text-anchor="middle">🎯 2. ОНИЛОХ ЦЭГ (${selected.throwType.replace(/[^\w\s+-]/g,'').trim()})</text>
     </svg>`;
 }
 
@@ -5668,8 +5676,8 @@ function renderNadesBoard() {
   const boardEl = document.getElementById('nadesBoard');
   if (!bgEl || !pinsEl || !guideEl) return;
 
-  const mapBg = typeof getMapBgInfo === 'function' ? getMapBgInfo(activeNadeMap) : { img: `assets/images/maps/${activeNadeMap}.png` };
-  bgEl.style.backgroundImage = `url('${mapBg.img}')`;
+  // Use the REAL Official CS2 Top-Down Radar PNG (exact Valve radar!)
+  bgEl.style.backgroundImage = `url('assets/images/radars/${activeNadeMap}.png')`;
 
   const list = getFilteredNades();
   const selected = list.find(n => n.id === activeNadeId) || list[0];
@@ -5677,14 +5685,15 @@ function renderNadesBoard() {
 
   const iconMap = { smoke: '☁️', flash: '⚡', molotov: '🔥' };
 
-  // Tactical Callout Zone Labels so user clearly sees A Site / B Site / Mid / T Spawn / CT Spawn
-  const callouts = [
-    { txt: 'A SITE', x: 76, y: 24 },
-    { txt: 'MID', x: 50, y: 48 },
-    { txt: 'B SITE', x: 22, y: 26 },
-    { txt: 'T SPAWN', x: 64, y: 84 },
-    { txt: 'CT SPAWN', x: 34, y: 14 }
-  ];
+  // Map-specific accurate callouts on the real top-down radar
+  const mapCallouts = {
+    de_mirage: [
+      { txt: 'B SITE', x: 23, y: 27 }, { txt: 'WINDOW', x: 39, y: 45 },
+      { txt: 'MID', x: 65, y: 46 }, { txt: 'T SPAWN', x: 88, y: 36 },
+      { txt: 'CT SPAWN', x: 31, y: 70 }, { txt: 'A SITE', x: 54, y: 76 }
+    ]
+  };
+  const callouts = mapCallouts[activeNadeMap] || [];
 
   const calloutHtml = callouts.map(c => `<div class="nade-callout-lbl" style="left:${c.x}%;top:${c.y}%">${c.txt}</div>`).join('');
 

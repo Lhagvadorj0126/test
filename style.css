@@ -9397,20 +9397,25 @@ body.owner-hud-visible .cs2-hunt-hud {
 
 .nades-board {
   position: relative;
-  height: 430px;
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  margin: 0 auto;
   border-radius: 16px;
   overflow: hidden;
-  border: 1.5px solid rgba(240, 168, 0, 0.42);
-  background: #060a16;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.7);
+  border: 1.5px solid rgba(240, 168, 0, 0.45);
+  background: radial-gradient(circle at center, #0e1629 0%, #050812 100%);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72);
 }
 
 .nades-board-bg {
   position: absolute;
   inset: 0;
-  background-size: cover;
+  background-size: 100% 100%;
   background-position: center;
-  filter: brightness(0.58) contrast(1.08);
+  background-repeat: no-repeat;
+  filter: contrast(1.08) brightness(0.95);
   transition: background-image 0.25s ease;
 }
 
