@@ -828,34 +828,109 @@ const COMMUNITY_SERVERS = [
   {
     id: 'pub1', mode: 'public', title: 'PUBLIC #1', badge: '24 SLOT',
     desc: '24 хүнтэй сонгодог Public сервер · Бүх skin, VIP +HP, хөгжилтэй тоглолт.',
-    players: 22, maxPlayers: 24, map: 'de_dust2', tick: '128-tick',
+    players: 22, maxPlayers: 24, map: 'de_dust2', tick: '128-tick', basePing: 15,
     ip: 'connect.mongolz.gg:27015', tags: ['24 Slot', 'Auto-Balance', '!ws !knife']
   },
   {
     id: 'pub2', mode: 'public', title: 'PUBLIC #2', badge: '24 SLOT',
     desc: '24 хүнтэй Public #2 · Mirage / Inferno / Dust2 rotation, шинэ тоглогчдод нээлттэй.',
-    players: 19, maxPlayers: 24, map: 'de_mirage', tick: '128-tick',
+    players: 19, maxPlayers: 24, map: 'de_mirage', tick: '128-tick', basePing: 17,
     ip: 'connect.mongolz.gg:27016', tags: ['24 Slot', 'Map Vote', 'Fun']
   },
   {
     id: 'dm1', mode: 'deathmatch', title: 'DEATHMATCH #1 (FFA)', badge: 'AIM WARMUP',
     desc: '128-tick Free-For-All DM сервер · Шууд respawn, AK/M4/AWP бэлтгэл.',
-    players: 18, maxPlayers: 20, map: 'de_mirage', tick: '128-tick',
+    players: 18, maxPlayers: 20, map: 'de_mirage', tick: '128-tick', basePing: 16,
     ip: 'connect.mongolz.gg:27017', tags: ['FFA', 'Instant Respawn', '128-tick']
   },
   {
     id: 'dm2', mode: 'deathmatch', title: 'DEATHMATCH #2 (HS / PISTOL)', badge: 'HEADSHOT',
     desc: 'Headshot & Pistol aim дасгалжуулалт · Pro тоглогчид шиг буудлагаа сайжруул.',
-    players: 16, maxPlayers: 20, map: 'de_dust2', tick: '128-tick',
+    players: 16, maxPlayers: 20, map: 'de_dust2', tick: '128-tick', basePing: 19,
     ip: 'connect.mongolz.gg:27018', tags: ['HS Only', 'Pistols', '128-tick']
   },
   {
     id: 'kz1', mode: 'kz', title: 'KZ / BHOP #1', badge: '★ RECORDS',
     desc: 'KZ Climb & Bunny Hop сервер · Timer, checkpoint, дэлхийн болон Монголын рекорд.',
-    players: 18, maxPlayers: 32, map: 'kz_neon_bhop', tick: '128-tick',
+    players: 18, maxPlayers: 32, map: 'kz_neon_bhop', tick: '128-tick', basePing: 21,
     ip: 'connect.mongolz.gg:27019', tags: ['Timer', 'KZ + Bhop', 'Top 15 DB']
   }
 ];
+
+window.copyConnectCmd = function(ip, btnEl) {
+  const cmd = `connect ${ip}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(cmd).catch(() => {});
+  }
+  if (btnEl) {
+    const prev = btnEl.dataset.origHtml || btnEl.innerHTML;
+    btnEl.dataset.origHtml = prev;
+    btnEl.innerHTML = '✅ Хуулагдлаа!';
+    btnEl.classList.add('is-copied');
+    clearTimeout(btnEl._copyTimer);
+    btnEl._copyTimer = setTimeout(() => {
+      btnEl.innerHTML = prev;
+      btnEl.classList.remove('is-copied');
+    }, 1600);
+  }
+  if (typeof showToast === 'function') {
+    showToast('success', '📋', 'Connect IP хуулагдлаа!', `CS2 Console дээр paste хийнэ үү: ${cmd}`, 3200);
+  }
+};
+
+window.joinSteamServer = function(ip) {
+  const cmd = `connect ${ip}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(cmd).catch(() => {});
+  }
+  if (typeof showToast === 'function') {
+    showToast('success', '🎮', 'CS2 руу холбогдож байна!', `Steam: ${ip} · Console: ${cmd}`, 3600);
+  }
+  setTimeout(() => {
+    window.location.href = `steam://connect/${ip}`;
+  }, 150);
+};
+
+window.copyWaitingMatchIP = function() {
+  let target = null;
+  if (typeof ALL_MATCHES !== 'undefined' && Array.isArray(ALL_MATCHES)) {
+    target = ALL_MATCHES.find(m => m.status === 'waiting') || ALL_MATCHES[0];
+  }
+  const matchId = target ? target.id : 38;
+  const mapName = target ? target.map : 'de_mirage';
+  const ip = `connect.mongolz.gg:${27050 + matchId}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(`connect ${ip}`).catch(() => {});
+  }
+  if (typeof showToast === 'function') {
+    showToast('gold', '⚡', `Server #${matchId} (${mapName}) — Сул тоглолт олдлоо!`, `Console руу хуулагдлаа: connect ${ip}`, 4000);
+  }
+};
+
+window.refreshAllLivePings = function(showFeedback = false) {
+  document.querySelectorAll('.srv-ping-pill[data-ping-base]').forEach(pill => {
+    const base = parseInt(pill.dataset.pingBase, 10) || 18;
+    const jitter = Math.floor(Math.random() * 5) - 2; // -2ms .. +2ms
+    const ms = Math.max(10, base + jitter);
+    const valEl = pill.querySelector('.srv-ping-val');
+    if (valEl) valEl.textContent = `${ms}ms`;
+    pill.classList.toggle('is-warn', ms >= 35 && ms < 80);
+    pill.classList.toggle('is-high', ms >= 80);
+  });
+  if (showFeedback && typeof showToast === 'function') {
+    const heroMs = document.getElementById('heroPingMs')?.textContent || '16ms';
+    showToast('info', '📶', 'Серверийн Ping шалгагдлаа', `Улаанбаатар Node: ${heroMs} (Тогтвортой · 0% Loss)`, 2600);
+  }
+};
+
+if (!window._mzPingTimerStarted) {
+  window._mzPingTimerStarted = true;
+  setInterval(() => {
+    if (typeof window.refreshAllLivePings === 'function') {
+      window.refreshAllLivePings(false);
+    }
+  }, 3500);
+}
 
 function renderCommunityServers() {
   const grid = document.getElementById('communityServersGrid');
@@ -863,12 +938,16 @@ function renderCommunityServers() {
   grid.innerHTML = COMMUNITY_SERVERS.map(srv => {
     const pct = Math.round((srv.players / srv.maxPlayers) * 100);
     const bg = getMapBgInfo(srv.map);
+    const ping = srv.basePing || 17;
     return `
       <div class="server-card server-card-mapbg" data-mode="${srv.mode}" style="--map-img: url('${bg.img}'), url('${bg.fallback}'); --map-tint: ${bg.tint}">
         <div class="card-map-overlay"></div>
         <div class="card-header">
           <span class="srv-map-pill">🗺️ ${srv.map}</span>
-          <div class="card-status status-online"><span class="status-pulse"></span>${srv.badge}</div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+            <span class="srv-ping-pill" data-ping-base="${ping}" title="Live Ping (УБ Сервер)"><span class="ping-dot"></span><span class="srv-ping-val">${ping}ms</span></span>
+            <div class="card-status status-online"><span class="status-pulse"></span>${srv.badge}</div>
+          </div>
         </div>
         <h3 class="card-title">${srv.title}</h3>
         <p class="card-desc">${srv.desc}</p>
@@ -879,16 +958,25 @@ function renderCommunityServers() {
             <span class="meta-value">${srv.players}/${srv.maxPlayers}</span>
           </div>
           <div class="meta-row">
-            <span class="meta-label">Tick / IP</span>
+            <span class="meta-label">Tick / Rate</span>
             <span class="meta-value blue">${srv.tick}</span>
+          </div>
+          <div class="srv-ip-strip" onclick="copyConnectCmd('${srv.ip}', this.querySelector('.srv-ip-copy-mini'))" title="Дарж Connect IP хуулах">
+            <span class="srv-ip-addr">connect ${srv.ip}</span>
+            <button type="button" class="srv-ip-copy-mini">📋 Хуулах</button>
           </div>
         </div>
         <div class="card-tags">
           ${srv.tags.map(t => `<span class="tag">${t}</span>`).join('')}
         </div>
-        <button class="card-btn" onclick="connectServer('${srv.mode}','${srv.ip}')">
-          ▶ Нэгдэх (${srv.ip.split(':')[1]})
-        </button>
+        <div class="srv-card-actions">
+          <button type="button" class="card-btn" onclick="joinSteamServer('${srv.ip}')">
+            ▶ Steam-ээр орох
+          </button>
+          <button type="button" class="srv-copy-ip-btn" onclick="copyConnectCmd('${srv.ip}', this)">
+            📋 IP Хуулах
+          </button>
+        </div>
       </div>
     `;
   }).join('');
@@ -915,7 +1003,7 @@ function updateHeroOnlineBreakdown() {
   setTxt('heroTotalOnlineNum', total);
 }
 
-// Enhance 5v5 renderMatches so every match card shows its map background image!
+// Enhance 5v5 renderMatches so every match card shows its map background, live ping, and 1-click IP copy!
 const _origRenderMatches = window.renderMatches;
 window.renderMatches = function() {
   if (typeof _origRenderMatches === 'function') {
@@ -924,13 +1012,43 @@ window.renderMatches = function() {
   const cards = document.querySelectorAll('#matchesGrid .match-card');
   cards.forEach((card, idx) => {
     const mapEl = card.querySelector('.match-map');
-    if (!mapEl) return;
-    const mapName = mapEl.textContent.trim();
-    const bg = getMapBgInfo(mapName);
-    card.classList.add('match-card-mapbg');
-    card.style.setProperty('--map-img', `url('${bg.img}'), url('${bg.fallback}')`);
-    card.style.setProperty('--map-tint', bg.tint);
-    card.style.setProperty('--drift-delay', `${-((idx % 7) * 2.1).toFixed(1)}s`);
+    if (mapEl) {
+      const mapName = mapEl.textContent.trim();
+      const bg = getMapBgInfo(mapName);
+      card.classList.add('match-card-mapbg');
+      card.style.setProperty('--map-img', `url('${bg.img}'), url('${bg.fallback}')`);
+      card.style.setProperty('--map-tint', bg.tint);
+      card.style.setProperty('--drift-delay', `${-((idx % 7) * 2.1).toFixed(1)}s`);
+    }
+
+    const numEl = card.querySelector('.match-server-num');
+    const idMatch = numEl ? numEl.textContent.match(/#(\d+)/) : null;
+    const matchId = idMatch ? parseInt(idMatch[1], 10) : (idx + 1);
+    const serverIp = `connect.mongolz.gg:${27050 + matchId}`;
+    const basePing = 14 + (matchId % 9);
+
+    const headerEl = card.querySelector('.match-header');
+    if (headerEl && !headerEl.querySelector('.srv-ping-pill')) {
+      const pingSpan = document.createElement('span');
+      pingSpan.className = 'srv-ping-pill srv-ping-mini';
+      pingSpan.dataset.pingBase = String(basePing);
+      pingSpan.title = 'Live Server Ping';
+      pingSpan.innerHTML = `<span class="ping-dot"></span><span class="srv-ping-val">${basePing}ms</span>`;
+      headerEl.insertBefore(pingSpan, headerEl.lastElementChild);
+    }
+
+    if (!card.querySelector('.match-ip-row')) {
+      const ipRow = document.createElement('div');
+      ipRow.className = 'match-ip-row';
+      ipRow.innerHTML = `
+        <span class="match-ip-code">${serverIp}</span>
+        <div class="match-ip-btns">
+          <button type="button" class="match-mini-btn" onclick="event.stopPropagation();copyConnectCmd('${serverIp}', this)">📋 IP Хуулах</button>
+          <button type="button" class="match-mini-btn is-steam" onclick="event.stopPropagation();joinSteamServer('${serverIp}')">▶ Орох</button>
+        </div>
+      `;
+      card.appendChild(ipRow);
+    }
   });
   bind3DServerCardTilt('#matchesGrid .match-card-mapbg');
 };
