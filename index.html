@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261204i" />
+  <link rel="stylesheet" href="style.css?v=20261205a" />
 </head>
 <body>
 
@@ -1100,6 +1100,14 @@
       </div>
       <div class="mr-ladder-grid" id="mongolRanksGrid"></div>
     </div>
+    <div class="lb-search-bar">
+      <div class="lb-search-input-wrap">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="lbSearchInput" placeholder="Тоглогчийн нэрээр хайх... (Жнь: bLitz, Senzu, 910, DarkMeister)" oninput="searchTop15Players(this.value)" autocomplete="off" />
+        <button type="button" id="lbSearchClearBtn" class="lb-search-clear" onclick="clearTop15Search()" style="display:none" title="Цэвэрлэх">✕</button>
+      </div>
+      <div class="lb-search-status" id="lbSearchStatus" style="display:none"></div>
+    </div>
     <div class="lb-tabs lb-tabs-top15">
       <button class="lb-tab active" onclick="switchLBTab('kills')" data-lbtab="kills">💀 Kill Top 15</button>
       <button class="lb-tab" onclick="switchLBTab('headshot')" data-lbtab="headshot">🎯 Headshot Top 15</button>
@@ -2126,7 +2134,7 @@
   </div>
 </div>
 
-<script src="app.js?v=20261204i"></script>
-<script src="mz-upgrade.js?v=20261204i"></script>
+<script src="app.js?v=20261205a"></script>
+<script src="mz-upgrade.js?v=20261205a"></script>
 </body>
 </html>

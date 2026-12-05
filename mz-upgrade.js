@@ -1380,6 +1380,38 @@ const TOP15_CONFIG = {
 };
 
 let activeTop15Tab = 'kills';
+let activeTop15Search = '';
+
+const EXTENDED_RANKED_PLAYERS = [
+  'DarkMeister', 'Techno', 'tikuak', 'maaRaa', 'Chinggis',
+  'Kublai', 'Temujin', 'ArhanGai', 'Ganbold', 'Mongolchin',
+  'Baatar', 'Sukhbaa', 'kzGod_MN', 'BhopKing', 'TemujinKZ', 'AltaiFlyer'
+];
+
+function escLbText(str) {
+  return String(str || '').replace(/[&<>"']/g, ch => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+  ));
+}
+
+window.searchTop15Players = function(val) {
+  activeTop15Search = (val || '').trim();
+  const clearBtn = document.getElementById('lbSearchClearBtn');
+  if (clearBtn) clearBtn.style.display = activeTop15Search ? 'inline-flex' : 'none';
+  renderTop15Leaderboard();
+};
+
+window.clearTop15Search = function() {
+  activeTop15Search = '';
+  const inp = document.getElementById('lbSearchInput');
+  if (inp) {
+    inp.value = '';
+    inp.focus();
+  }
+  const clearBtn = document.getElementById('lbSearchClearBtn');
+  if (clearBtn) clearBtn.style.display = 'none';
+  renderTop15Leaderboard();
+};
 
 window.switchLBTab = function(tab) {
   activeTop15Tab = TOP15_CONFIG[tab] ? tab : 'kills';
@@ -1389,9 +1421,88 @@ window.switchLBTab = function(tab) {
   renderTop15Leaderboard();
 };
 
+function buildTop15RowHtml(pName, idx, isExtended, cfg, offset, kzMaps) {
+  const rankNum = idx + 1;
+  const medal = rankNum === 1 ? '🥇' : rankNum === 2 ? '🥈' : rankNum === 3 ? '🥉' : `#${rankNum}`;
+  const avatarColor = (typeof AVATAR_COLORS !== 'undefined') ? AVATAR_COLORS[idx % AVATAR_COLORS.length] : '#f0a800';
+  const kd = Math.max(0.85, 2.15 - idx * 0.06).toFixed(2);
+  const hs = Math.max(32, 72 - idx * 2);
+  const elo = Math.max(12000, 62000 - idx * 1150);
+
+  let rankTier = 14;
+  let rankName = 'Хаан';
+  let rankColor = '#f59e0b';
+  if (rankNum <= 10) {
+    rankTier = 15;
+    rankName = 'Их Хаан';
+  } else if (isExtended) {
+    rankTier = Math.max(4, 14 - Math.floor((rankNum - 14) / 2));
+    const mr = (typeof MONGOL_15_RANKS !== 'undefined') ? MONGOL_15_RANKS.find(r => r.tier === rankTier) : null;
+    if (mr) {
+      rankName = mr.name;
+      rankColor = mr.color;
+    }
+  }
+
+  const rankSvg = typeof getMongolRankSvg === 'function' ? getMongolRankSvg(rankTier, 24) : '';
+  const rankBadgeHtml = rankNum <= 10
+    ? `<span class="mr-badge is-ih-haan">${rankSvg}<span class="mr-badge-txt">Их Хаан</span></span>`
+    : `<span class="mr-badge" style="--mr-color:${rankColor}">${rankSvg}<span>${rankName}</span></span>`;
+
+  let col3, col4, col5, col6;
+  if (activeTop15Tab === 'kz') {
+    const sec = (cfg.base + idx * cfg.step).toFixed(2);
+    col3 = `<span style="color:#a855f7;font-weight:800">00:${sec}</span>`;
+    col4 = kzMaps[idx % kzMaps.length];
+    col5 = `${Math.max(220, 282 - idx * 2)} u/s`;
+    col6 = `${Math.max(1200, 15400 - idx * 620).toLocaleString()}`;
+  } else if (activeTop15Tab === 'public') {
+    col3 = `<span style="color:#ffd000;font-weight:800">${Math.max(1500, cfg.base - idx * cfg.step).toLocaleString()}</span>`;
+    col4 = Math.max(400, 6400 - idx * 290).toLocaleString();
+    col5 = kd;
+    col6 = `${Math.max(18, 320 - idx * 14)} цаг`;
+  } else if (activeTop15Tab === 'knife') {
+    col3 = `<span style="color:#ef4444;font-weight:800">🗡️ ${Math.max(18, cfg.base - idx * cfg.step)}</span>`;
+    col4 = `${Math.max(25, 74 - idx)}%`;
+    col5 = idx < 5 ? '+20 HP' : (idx < 15 ? '+10 HP' : '+5 HP');
+    col6 = elo.toLocaleString();
+  } else if (activeTop15Tab === 'zeus') {
+    col3 = `<span style="color:#38bdf8;font-weight:800">⚡ ${Math.max(12, cfg.base - idx * cfg.step)}</span>`;
+    col4 = `${Math.max(30, 88 - idx * 2)}%`;
+    col5 = `${Math.max(2, 9 - Math.floor(idx / 2))}x`;
+    col6 = elo.toLocaleString();
+  } else {
+    col3 = `<span style="color:#ffd000;font-weight:800">${Math.max(180, cfg.base - idx * cfg.step).toLocaleString()}</span>`;
+    col4 = `${hs}%`;
+    col5 = kd;
+    col6 = elo.toLocaleString();
+  }
+
+  const safeNameHtml = escLbText(pName);
+  const safeNameJs = pName.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+  return `
+    <tr class="${activeTop15Search ? 'lb-row-matched' : ''}" onclick="if(typeof openPlayerProfile==='function')openPlayerProfile('${safeNameJs}')" style="cursor:pointer">
+      <td class="lb-rank">${medal}</td>
+      <td>
+        <div class="lb-player">
+          <div class="lb-avatar" style="background:${avatarColor}">${safeNameHtml.slice(0, 2).toUpperCase()}</div>
+          <span class="lb-name">${safeNameHtml}</span>
+        </div>
+      </td>
+      <td>${rankBadgeHtml}</td>
+      <td>${col3}</td>
+      <td>${col4}</td>
+      <td>${col5}</td>
+      <td>${col6}</td>
+    </tr>
+  `;
+}
+
 function renderTop15Leaderboard() {
   const headRow = document.getElementById('lbHeadRow');
   const tbody = document.getElementById('lbBody');
+  const statusEl = document.getElementById('lbSearchStatus');
   const cfg = TOP15_CONFIG[activeTop15Tab];
   if (!tbody || !cfg) return;
 
@@ -1401,72 +1512,72 @@ function renderTop15Leaderboard() {
 
   const kzMaps = ['kz_neon_bhop', 'kz_quantum', 'kz_colors_v2', 'bhop_mongol', 'kz_synergy'];
   const offset = Object.keys(TOP15_CONFIG).indexOf(activeTop15Tab);
+  const q = activeTop15Search.toLowerCase();
 
-  tbody.innerHTML = Array.from({ length: 15 }, (_, i) => {
-    const pName = TOP15_PLAYERS[(i + offset * 2) % TOP15_PLAYERS.length];
-    const rankNum = i + 1;
-    const medal = rankNum === 1 ? '🥇' : rankNum === 2 ? '🥈' : rankNum === 3 ? '🥉' : `#${rankNum}`;
-    const avatarColor = (typeof AVATAR_COLORS !== 'undefined') ? AVATAR_COLORS[i % AVATAR_COLORS.length] : '#f0a800';
-    const kd = (2.15 - i * 0.06).toFixed(2);
-    const hs = Math.max(38, 72 - i * 2);
-    const elo = 62000 - i * 1150;
+  const top15Entries = Array.from({ length: 15 }, (_, i) => ({
+    name: TOP15_PLAYERS[(i + offset * 2) % TOP15_PLAYERS.length],
+    idx: i,
+    isExtended: false
+  }));
 
-    // Top 1-10 -> 👑 Их Хаан (Tier 15 SVG) | Top 11+ -> ⚔️ Хаан (Tier 14 SVG)
-    const rankSvg = typeof getMongolRankSvg === 'function' ? getMongolRankSvg(rankNum <= 10 ? 15 : 14, 24) : '';
-    const rankBadgeHtml = rankNum <= 10
-      ? `<span class="mr-badge is-ih-haan">${rankSvg}<span class="mr-badge-txt">Их Хаан</span></span>`
-      : `<span class="mr-badge" style="--mr-color:#f59e0b">${rankSvg}<span>Хаан</span></span>`;
-
-    let col3, col4, col5, col6;
-    if (activeTop15Tab === 'kz') {
-      const sec = (cfg.base + i * cfg.step).toFixed(2);
-      col3 = `<span style="color:#a855f7;font-weight:800">00:${sec}</span>`;
-      col4 = kzMaps[i % kzMaps.length];
-      col5 = `${282 - i * 2} u/s`;
-      col6 = `${(15400 - i * 620).toLocaleString()}`;
-    } else if (activeTop15Tab === 'public') {
-      col3 = `<span style="color:#ffd000;font-weight:800">${(cfg.base - i * cfg.step).toLocaleString()}</span>`;
-      col4 = (6400 - i * 290).toLocaleString();
-      col5 = kd;
-      col6 = `${(320 - i * 14)} цаг`;
-    } else if (activeTop15Tab === 'knife') {
-      col3 = `<span style="color:#ef4444;font-weight:800">🗡️ ${cfg.base - i * cfg.step}</span>`;
-      col4 = `${74 - i}%`;
-      col5 = i < 5 ? '+20 HP' : '+10 HP';
-      col6 = elo.toLocaleString();
-    } else if (activeTop15Tab === 'zeus') {
-      col3 = `<span style="color:#38bdf8;font-weight:800">⚡ ${cfg.base - i * cfg.step}</span>`;
-      col4 = `${88 - i * 2}%`;
-      col5 = `${Math.max(2, 9 - Math.floor(i / 2))}x`;
-      col6 = elo.toLocaleString();
-    } else {
-      col3 = `<span style="color:#ffd000;font-weight:800">${(cfg.base - i * cfg.step).toLocaleString()}</span>`;
-      col4 = `${hs}%`;
-      col5 = kd;
-      col6 = elo.toLocaleString();
+  if (!q) {
+    if (statusEl) {
+      statusEl.style.display = 'none';
+      statusEl.innerHTML = '';
     }
+    tbody.innerHTML = top15Entries.map(entry => {
+      const cutoffDivider = entry.idx === 10
+        ? `<tr class="lb-cutoff-row"><td colspan="7">▲ TOP 1–10: 👑 ИХ ХААН ЦОЛНЫ БҮС · ▼ #11 БОЛОН ТҮҮНЭЭС ДООШ: ⚔️ ХААН</td></tr>`
+        : '';
+      return cutoffDivider + buildTop15RowHtml(entry.name, entry.idx, false, cfg, offset, kzMaps);
+    }).join('');
+    return;
+  }
 
-    const cutoffDivider = rankNum === 11
-      ? `<tr class="lb-cutoff-row"><td colspan="7">▲ TOP 1–10: 👑 ИХ ХААН ЦОЛНЫ БҮС · ▼ #11 БОЛОН ТҮҮНЭЭС ДООШ: ⚔️ ХААН</td></tr>`
-      : '';
+  // Search both Top 15 (#1-#15) and extended ranked server players (#16+)
+  const top15Matches = top15Entries.filter(e => e.name.toLowerCase().includes(q));
 
-    return cutoffDivider + `
-      <tr onclick="if(typeof openPlayerProfile==='function')openPlayerProfile('${pName}')" style="cursor:pointer">
-        <td class="lb-rank">${medal}</td>
-        <td>
-          <div class="lb-player">
-            <div class="lb-avatar" style="background:${avatarColor}">${pName.slice(0, 2).toUpperCase()}</div>
-            <span class="lb-name">${pName}</span>
-          </div>
+  const extNames = [...EXTENDED_RANKED_PLAYERS];
+  if (window.steamUser && window.steamUser.name) {
+    const myName = window.steamUser.name;
+    const inTop15 = top15Entries.some(e => e.name.toLowerCase() === myName.toLowerCase());
+    const inExt = extNames.some(n => n.toLowerCase() === myName.toLowerCase());
+    if (!inTop15 && !inExt) extNames.unshift(myName);
+  }
+
+  const extEntries = extNames
+    .map((name, i) => ({ name, idx: 15 + ((i + offset) % extNames.length), isExtended: true }))
+    .filter(e => e.name.toLowerCase().includes(q));
+
+  const totalMatches = top15Matches.length + extEntries.length;
+
+  if (statusEl) {
+    statusEl.style.display = 'flex';
+    statusEl.innerHTML = totalMatches > 0
+      ? `<span>🔍 <strong>"${escLbText(activeTop15Search)}"</strong> — Нийт <strong>${totalMatches}</strong> тоглогч олдлоо</span>`
+      : `<span>❌ <strong>"${escLbText(activeTop15Search)}"</strong> нэртэй тоглогч олдсонгүй</span>`;
+  }
+
+  if (totalMatches === 0) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="7" class="lb-search-empty">
+          <div style="font-size:1.5rem;margin-bottom:6px">🔎</div>
+          <div style="font-weight:700;color:#fff;margin-bottom:4px">"${escLbText(activeTop15Search)}" нэртэй тоглогч TOP 15 болон серверийн чансаанд олдсонгүй.</div>
+          <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px">Нэрээ зөв бичсэн эсэхээ шалгаад дахин хайна уу.</div>
+          <button type="button" class="cw-btn-outline" onclick="clearTop15Search()">↺ Бүх TOP 15-ийг харах</button>
         </td>
-        <td>${rankBadgeHtml}</td>
-        <td>${col3}</td>
-        <td>${col4}</td>
-        <td>${col5}</td>
-        <td>${col6}</td>
       </tr>
     `;
-  }).join('');
+    return;
+  }
+
+  let html = top15Matches.map(e => buildTop15RowHtml(e.name, e.idx, false, cfg, offset, kzMaps)).join('');
+  if (extEntries.length > 0) {
+    html += `<tr class="lb-cutoff-row"><td colspan="7">▼ TOP 15-ААС ГАДНА (#16+ СЕРВЕРИЙН НИЙТ ЧАНСАА)</td></tr>`;
+    html += extEntries.map(e => buildTop15RowHtml(e.name, e.idx, true, cfg, offset, kzMaps)).join('');
+  }
+  tbody.innerHTML = html;
 }
 window.renderLeaderboard = renderTop15Leaderboard;
 

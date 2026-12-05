@@ -9362,3 +9362,103 @@ body.owner-hud-visible .cs2-hunt-hud {
     height: 350px;
   }
 }
+
+
+/* ===================== TOP 15 PLAYER SEARCH BAR ===================== */
+
+.lb-search-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.lb-search-input-wrap {
+  position: relative;
+  flex: 1 1 320px;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(240, 168, 0, 0.34);
+  color: #facc15;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.lb-search-input-wrap:focus-within {
+  border-color: #fde047;
+  box-shadow: 0 0 0 3px rgba(240, 168, 0, 0.16), 0 8px 24px rgba(0, 0, 0, 0.42);
+}
+
+.lb-search-input-wrap input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f8fafc;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.lb-search-input-wrap input::placeholder {
+  color: rgba(148, 163, 184, 0.78);
+  font-weight: 500;
+}
+
+.lb-search-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.lb-search-clear:hover {
+  background: rgba(239, 68, 68, 0.28);
+  border-color: rgba(239, 68, 68, 0.55);
+  color: #fecaca;
+}
+
+.lb-search-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(240, 168, 0, 0.12);
+  border: 1px solid rgba(240, 168, 0, 0.35);
+  color: #fde047;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.lb-row-matched td {
+  background: rgba(240, 168, 0, 0.06);
+}
+
+.lb-search-empty {
+  text-align: center !important;
+  padding: 32px 16px !important;
+}
+
+@media (max-width: 640px) {
+  .lb-search-input-wrap {
+    max-width: 100%;
+    flex: 1 1 100%;
+  }
+}
