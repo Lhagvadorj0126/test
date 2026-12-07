@@ -42,6 +42,13 @@ function navigatePage(pageId) {
   if (history.replaceState) {
     history.replaceState(null, '', '#' + pageId);
   }
+  if (pageId === 'servers' && window._matchesDirty && typeof renderMatches === 'function') {
+    window._matchesDirty = false;
+    renderMatches();
+  }
+  if ((pageId === 'skinchanger' || pageId === 'cases' || pageId === 'profile') && typeof ensureRealCS2SkinsLoaded === 'function') {
+    ensureRealCS2SkinsLoaded();
+  }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -266,25 +273,30 @@ async function fetchUlaanbaatarWeather() {
   }
 }
 
-function setManualWeather(mode, btn) {
+function setManualWeather(mode, btn, silent = false) {
   ubWeatherMode = mode;
   document.querySelectorAll('.hw-btn').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
 
   if (mode === 'auto') {
     fetchUlaanbaatarWeather();
-    showToast('info', '🇲🇳', 'Улаанбаатар Цаг Агаар', 'Автомат горим идэвхжлээ (Live Ulaanbaatar)', 2500);
+    if (!silent) {
+      showToast('info', '🇲🇳', 'Улаанбаатар Цаг Агаар', 'Автомат горим идэвхжлээ (Live Ulaanbaatar)', 2500);
+    }
   } else {
     ubActiveWeather = mode;
     applySkyTheme(ubActiveWeather);
-    const names = {
-      winter: '❄️ Өвөл · Цас орж байна',
-      rain: '🌧️ Бороо & Солонго',
-      spring: '🌸 Хаврын улирал',
-      summer: '☀️ Зуны нартай өдөр',
-      autumn: '🍂 Намрын навчис'
-    };
-    showToast('info', '🌦️', 'Цаг агаар солигдлоо', names[mode] || mode, 2200);
+    if (!silent) {
+      const names = {
+        winter: '❄️ Өвөл · Цас орж байна',
+        christmas: '🎄 Шинэ Жил · Гацуур & Санта',
+        rain: '🌧️ Бороо & Солонго',
+        spring: '🌸 Хаврын улирал',
+        summer: '☀️ Зуны нартай өдөр',
+        autumn: '🍂 Намрын навчис'
+      };
+      showToast('info', '🌦️', 'Цаг агаар солигдлоо', names[mode] || mode, 2200);
+    }
   }
 }
 
@@ -926,7 +938,7 @@ window.refreshAllLivePings = function(showFeedback = false) {
 if (!window._mzPingTimerStarted) {
   window._mzPingTimerStarted = true;
   setInterval(() => {
-    if (typeof window.refreshAllLivePings === 'function') {
+    if (!document.hidden && typeof window.refreshAllLivePings === 'function') {
       window.refreshAllLivePings(false);
     }
   }, 3500);
@@ -2762,10 +2774,23 @@ function copyServerSkinExport() {
   showToast('success', '📋', 'Скиний код амжилттай хуулагдлаа!', 'CS2 сервер эсвэл WeaponPaints database руу хуулж тавина уу.', 3500);
 }
 
+let realSkinsFetchPromise = null;
+function ensureRealCS2SkinsLoaded() {
+  if (!realSkinsFetchPromise) {
+    realSkinsFetchPromise = loadRealCS2SkinImagesFromAPI();
+  }
+  return realSkinsFetchPromise;
+}
+
 window.addEventListener('DOMContentLoaded', () => {
   loadCustomSavedSkins();
   init3DSkinViewer();
-  loadRealCS2SkinImagesFromAPI();
+  // Lazy-load large ByMykel skins/agents JSON on idle so initial #home load is instant
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(() => ensureRealCS2SkinsLoaded(), { timeout: 3500 });
+  } else {
+    setTimeout(() => ensureRealCS2SkinsLoaded(), 2500);
+  }
 });
 
 
@@ -3655,7 +3680,7 @@ window.addEventListener('DOMContentLoaded', () => {
   const cfg = getOwnerConfig();
   // Apply Owner saved weather & HUD visibility
   if (cfg.weather && typeof setManualWeather === 'function') {
-    setManualWeather(cfg.weather, null);
+    setManualWeather(cfg.weather, null, true);
   }
   document.body.classList.toggle('owner-hud-visible', !!cfg.showHud && window.innerWidth > 860);
   updateArenaAccessGateUI();
@@ -4004,8 +4029,8 @@ async function fetchGlobalSiteConfig() {
     saveOwnerConfig(merged);
 
     // Apply weather, banner, arena lock & approved sponsor ads globally
-    if (merged.weather && typeof setManualWeather === 'function') {
-      setManualWeather(merged.weather, null);
+    if (merged.weather && typeof setManualWeather === 'function' && merged.weather !== ubWeatherMode) {
+      setManualWeather(merged.weather, null, true);
     }
     if (typeof renderGlobalOwnerBanner === 'function') renderGlobalOwnerBanner();
     if (typeof updateArenaAccessGateUI === 'function') updateArenaAccessGateUI();
@@ -4591,7 +4616,6 @@ function renderMongol15RanksShowcase() {
 
 window.addEventListener('DOMContentLoaded', () => {
   renderMongol15RanksShowcase();
-  if (typeof renderTop15Leaderboard === 'function') renderTop15Leaderboard();
 });
 
 

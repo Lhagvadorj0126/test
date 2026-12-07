@@ -54,11 +54,7 @@ window.addEventListener('scroll', () => {
   else navbar.classList.remove('scrolled');
 });
 
-// ===================== NAV TOGGLE (Mobile) =====================
-function toggleNav() {
-  const links = document.querySelector('.nav-links');
-  links.classList.toggle('open');
-}
+// Mobile nav toggle handled in mz-upgrade.js (Right Slide-In Drawer)
 
 // ===================== PARTICLES =====================
 (function initParticles() {
@@ -301,6 +297,7 @@ function changePage(dir) {
 }
 
 // ===================== LEADERBOARD =====================
+// Leaderboard rendering & tabs handled by mz-upgrade.js (8 categories + 15 Mongol Ranks)
 const LB_DATA = {
   rating: [
     { name: 'DarkMeister', elo: 2847, wl: '89/32', kd: '1.84', hs: '48%' },
@@ -325,29 +322,8 @@ const LB_DATA = {
     { name: 'Baatar', elo: '9,854', wl: '58/40', kd: '1.38', hs: '31%' },
     { name: 'Sukhbaa', elo: '9,601', wl: '54/37', kd: '1.34', hs: '37%' },
     { name: 'maaRaa', elo: '9,312', wl: '65/35', kd: '1.49', hs: '37%' },
-  ],
-  kz: [
-    { name: 'kzGod_MN', elo: '12:34.21', wl: 'kz_quantum', kd: '—', hs: 'PRO' },
-    { name: 'BhopKing', elo: '13:02.88', wl: 'kz_quantum', kd: '—', hs: 'PRO' },
-    { name: '910', elo: '14:11.44', wl: 'kz_quantum', kd: '—', hs: 'PRO' },
-    { name: 'TemujinKZ', elo: '15:22.09', wl: 'kz_tankers', kd: '—', hs: 'VIP' },
-    { name: 'AltaiFlyer', elo: '16:05.33', wl: 'kz_tankers', kd: '—', hs: 'VIP' },
-    { name: 'SteppeRunner', elo: '16:44.12', wl: 'kz_zenith', kd: '—', hs: 'VIP' },
-    { name: 'UlaanJump', elo: '17:12.55', wl: 'kz_zenith', kd: '—', hs: 'REG' },
-    { name: 'GobiHopper', elo: '17:48.90', wl: 'kz_zenith', kd: '—', hs: 'REG' },
-    { name: 'KhangaiClimb', elo: '18:22.14', wl: 'kz_protraining', kd: '—', hs: 'REG' },
-    { name: 'MongolBhop', elo: '19:01.77', wl: 'kz_protraining', kd: '—', hs: 'REG' },
-  ],
+  ]
 };
-
-let currentLBTab = 'rating';
-
-function switchLBTab(tab) {
-  currentLBTab = tab;
-  document.querySelectorAll('.lb-tab').forEach(t => t.classList.remove('active'));
-  event.target.classList.add('active');
-  renderLeaderboard();
-}
 
 function getInitials(name) {
   return name.slice(0, 2).toUpperCase();
@@ -357,33 +333,6 @@ const AVATAR_COLORS = [
   ['#3b82f6','#8b5cf6'], ['#f0a800','#ef4444'], ['#22c55e','#06b6d4'],
   ['#ec4899','#8b5cf6'], ['#f97316','#eab308'], ['#06b6d4','#3b82f6']
 ];
-
-function renderLeaderboard() {
-  const tbody = document.getElementById('lbBody');
-  const data = LB_DATA[currentLBTab];
-  const isKZ = currentLBTab === 'kz';
-
-  tbody.innerHTML = data.map((row, i) => {
-    const colors = AVATAR_COLORS[i % AVATAR_COLORS.length];
-    const rankClass = i === 0 ? 'rank-1' : i === 1 ? 'rank-2' : i === 2 ? 'rank-3' : '';
-    const rankIcon = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1;
-    return `
-      <tr onclick="openPlayerProfile('${row.name}')" style="cursor:pointer">
-        <td><span class="lb-rank ${rankClass}">${rankIcon}</span></td>
-        <td>
-          <div class="lb-player">
-            <div class="lb-avatar" style="background:linear-gradient(135deg,${colors[0]},${colors[1]})">${getInitials(row.name)}</div>
-            <span class="lb-name clickable-player">${row.name}</span>
-          </div>
-        </td>
-        <td><span class="lb-elo">${row.elo}</span></td>
-        <td><span class="lb-wl">${row.wl}</span></td>
-        <td><span class="lb-kd">${row.kd}</span></td>
-        <td><span class="lb-hs">${row.hs}</span></td>
-      </tr>
-    `;
-  }).join('');
-}
 
 // ===================== REVEAL SCROLL =====================
 const revealObserver = new IntersectionObserver((entries) => {
@@ -412,7 +361,14 @@ function updateLiveMatches() {
 
 setInterval(() => {
   updateLiveMatches();
-  if (currentFilter !== 'waiting') renderMatches();
+  if (currentFilter !== 'waiting') {
+    if (typeof currentPageId === 'undefined' || currentPageId === 'servers') {
+      renderMatches();
+      window._matchesDirty = false;
+    } else {
+      window._matchesDirty = true;
+    }
+  }
 }, 10000);
 
 // ===================== ACTIVE MATCH COUNT =====================
@@ -425,7 +381,6 @@ function updateActiveMatchCount() {
 // ===================== INIT =====================
 document.addEventListener('DOMContentLoaded', () => {
   renderMatches();
-  renderLeaderboard();
   updateActiveMatchCount();
 
   // Add reveal to section headers
@@ -751,7 +706,8 @@ function getAllWeaponsFlat() {
     ...WEAPONS.smgs,
     ...WEAPONS.heavy,
     ...WEAPONS.knives,
-    ...WEAPONS.gloves
+    ...WEAPONS.gloves,
+    ...(WEAPONS.agents || [])
   ];
 }
 
@@ -1042,19 +998,7 @@ function equipFullProLoadout() {
   showToast('gold', '⚡', `Бүх ${allWeps.length} зэвсэгт Pro Skin суулаа!`, 'Буу, Гар буу, SMG, Хүнд буу, Хутга, Бээлий бүгд тохируулагдлаа.', 4000);
 }
 
-// ---- INSPECT ----
-function inspectSkin() {
-  const filteredSkins = getFilteredSkinsForCurrentWeapon();
-  const allSkins = getSkinsForWeapon(sc_weaponId);
-  const skin = filteredSkins[sc_skinIdx] || allSkins[0];
-  if (!skin) return;
-  const rc = getRarityKey(skin.rarity);
-  const f = sc_customFloat !== null ? sc_customFloat : skin.float;
-  const wearInfo = getWearFromFloat(f);
-  showToast('info', skin.emoji,
-    `${sc_statTrak ? 'StatTrak™ ' : ''}${sc_weaponData.name} | ${skin.name}`,
-    `${rc.label} · Float: ${f.toFixed(4)} · ${wearInfo.label}`, 4500);
-}
+// 3D Inspect handled by mz-upgrade.js (window.inspectSkin)
 
 // ---- EQUIPPED STRIP ----
 function renderEquippedStrip() {
@@ -1301,43 +1245,7 @@ function updateMzWalletUI() {
   }
 }
 
-function renderRanksShop() {
-  const grid = document.getElementById('ranksGrid');
-  if (!grid) return;
-  const dur = DURATION_CONFIG[selectedDuration];
-
-  grid.innerHTML = SHOP_RANKS.map(r => {
-    const finalPrice = Math.round((r.basePrice * dur.mult) / 100) * 100;
-    const isOwned = currentRank && currentRank.id === r.id;
-    return `
-      <div class="rank-card ${r.isOverlord ? 'rank-overlord' : ''}" style="--rc-color:${r.color}">
-        ${r.popular ? `<div class="rank-popular-ribbon">★ ХАМГИЙН ЭРЭЛТТЭЙ</div>` : ''}
-        ${r.isOverlord ? `<div class="rank-popular-ribbon" style="background:rgba(255,42,133,0.22);color:#ff7ab8;border-color:#ff2a85">⚡ ТОМ АДМИН</div>` : ''}
-        <div class="rank-icon-wrap" style="border-color:${r.color}44;background:${r.color}15">${r.emoji}</div>
-        <div class="rank-chat-preview">
-          <span style="color:${r.color};font-weight:800">${r.chatTag}</span>
-          <span style="color:#fff">bLitz:</span>
-          <span style="color:var(--text-secondary)">gg wp!</span>
-        </div>
-        <div class="rank-name" style="color:${r.color}">${r.name}</div>
-        <div class="rank-tagline">${r.tagline}</div>
-
-        <div class="rank-price-box">
-          <div class="rank-price-val">${formatNum(finalPrice)} <small>MZ</small></div>
-          <div class="rank-price-duration">/ ${dur.label}</div>
-        </div>
-
-        <ul class="rank-perks-list">
-          ${r.perks.map(p => `<li><span class="perk-check">✓</span><span>${p}</span></li>`).join('')}
-        </ul>
-
-        <button class="rank-buy-btn ${isOwned ? 'owned' : ''}" onclick="buyRank('${r.id}')">
-          ${isOwned ? '✓ Идэвхжсэн байна (Сунгах)' : `⚡ ${r.name} Авах`}
-        </button>
-      </div>
-    `;
-  }).join('');
-}
+// Ranks shop rendering handled by mz-upgrade.js (renderExactRanksShop)
 
 function renderPerksShop() {
   const grid = document.getElementById('perksGrid');
@@ -1547,11 +1455,10 @@ function confirmTopup() {
     `Төлбөрийн хэлбэр: ${selectedPaymentMethod} · Таны үлдэгдэл: ${formatNum(mzBalance)} MZ`, 4500);
 }
 
-// Init Shop on load
+// Init Shop on load (Ranks rendered by mz-upgrade.js)
 document.addEventListener('DOMContentLoaded', () => {
   setTimeout(() => {
     updateMzWalletUI();
-    renderRanksShop();
     renderPerksShop();
     renderCoinsShop();
     renderOwnedStrip();
@@ -2231,9 +2138,7 @@ function updateAndDrawSnowflakes(ctx, w, h) {
 
     ctx.save();
     ctx.globalAlpha = sf.alpha;
-    ctx.fillStyle = '#ffffff';
-    ctx.shadowColor = 'rgba(224, 242, 254, 0.85)';
-    ctx.shadowBlur = sf.r * 2;
+    ctx.fillStyle = '#e0f2fe';
     ctx.beginPath();
     ctx.arc(sx, sy, sf.r, 0, Math.PI * 2);
     ctx.fill();
@@ -2262,24 +2167,26 @@ function initCs2ChickenEngine() {
     initWinterScene();
   });
 
-  // Initial flock of chickens in 3D space
+  // Initial flock of chickens in 3D space (pre-sorted by Z depth)
   for (let i = 0; i < 14; i++) {
     cs2Chickens.push(createChicken(true));
   }
+  cs2Chickens.sort((a, b) => a.z - b.z);
 
-  // Mouse move: update CS2 crosshair + 3D camera tilt
+  // Mouse move: update CS2 crosshair via GPU transform + 3D camera tilt
   window.addEventListener('mousemove', (e) => {
     mouseX = e.clientX;
     mouseY = e.clientY;
 
     if (cs2CrosshairEnabled) {
-      crosshair.style.left = `${mouseX}px`;
-      crosshair.style.top = `${mouseY}px`;
+      crosshair.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
     }
 
     // Normalized -1 to +1
     targetParallaxX = (mouseX / window.innerWidth - 0.5) * 2;
     targetParallaxY = (mouseY / window.innerHeight - 0.5) * 2;
+
+    if (!cs2CrosshairEnabled || window.innerWidth <= 860) return;
 
     // Check if aiming over a chicken
     let aimingAtChicken = false;
@@ -2293,7 +2200,7 @@ function initCs2ChickenEngine() {
       }
     }
     crosshair.classList.toggle('target-lock', aimingAtChicken);
-  });
+  }, { passive: true });
 
   // Shoot AK-47 on mousedown
   window.addEventListener('mousedown', (e) => {
@@ -2386,7 +2293,10 @@ function initCs2ChickenEngine() {
         const idx = cs2Chickens.indexOf(hitChicken);
         if (idx !== -1) cs2Chickens.splice(idx, 1);
         setTimeout(() => {
-          if (cs2Chickens.length < 16) cs2Chickens.push(createChicken(false));
+          if (cs2Chickens.length < 16) {
+            cs2Chickens.push(createChicken(false));
+            cs2Chickens.sort((a, b) => a.z - b.z);
+          }
         }, 1100);
       }
     } else {
@@ -2407,17 +2317,25 @@ function initCs2ChickenEngine() {
     }
   });
 
-  // Main 60fps render loop
+  // Main 60fps render loop (pauses cleanly when browser tab is hidden)
   function animate() {
+    if (document.hidden) {
+      setTimeout(() => requestAnimationFrame(animate), 350);
+      return;
+    }
+
     const w = canvas.width;
     const h = canvas.height;
     ctx.clearRect(0, 0, w, h);
 
-    // Smooth 3D camera parallax
-    currentParallaxX += (targetParallaxX - currentParallaxX) * 0.08;
-    currentParallaxY += (targetParallaxY - currentParallaxY) * 0.08;
+    // Smooth 3D camera parallax (skip DOM style write when settled)
+    const dxPar = targetParallaxX - currentParallaxX;
+    const dyPar = targetParallaxY - currentParallaxY;
+    const parallaxMoving = Math.abs(dxPar) > 0.0004 || Math.abs(dyPar) > 0.0004;
+    currentParallaxX += dxPar * 0.08;
+    currentParallaxY += dyPar * 0.08;
 
-    if (world) {
+    if (world && parallaxMoving) {
       const rotY = currentParallaxX * 6;
       const rotX = -currentParallaxY * 5;
       world.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translate3d(${(-currentParallaxX * 18).toFixed(1)}px, ${(-currentParallaxY * 14).toFixed(1)}px, 0)`;
@@ -2443,9 +2361,7 @@ function initCs2ChickenEngine() {
       if (b.alpha <= 0) cs2BulletHoles.splice(i, 1);
     }
 
-    // 5. Sort chickens by Z depth so closer chickens render in front
-    cs2Chickens.sort((a, b) => a.z - b.z);
-
+    // 5. Chickens (already pre-sorted by Z depth)
     for (const c of cs2Chickens) {
       c.phase += (c.scaredTimer > 0 ? 0.38 : 0.18) * c.speed;
       if (c.scaredTimer > 0) {
@@ -2513,10 +2429,11 @@ function initCs2ChickenEngine() {
 
       ctx.save();
       ctx.font = '800 13px Orbitron, sans-serif';
-      ctx.fillStyle = ft.color;
       ctx.globalAlpha = Math.max(0, ft.alpha);
-      ctx.shadowColor = 'rgba(0,0,0,0.9)';
-      ctx.shadowBlur = 6;
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(0,0,0,0.85)';
+      ctx.strokeText(ft.text, ft.x - 55, ft.y);
+      ctx.fillStyle = ft.color;
       ctx.fillText(ft.text, ft.x - 55, ft.y);
       ctx.restore();
 
@@ -2972,12 +2889,7 @@ function toggleLiveChat() {
   if (btn) btn.textContent = widget.classList.contains('minimized') ? '+' : '−';
 }
 
-function switchChatTab(tab, btn) {
-  document.querySelectorAll('.lc-tab').forEach(t => t.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  document.getElementById('lcFeedChat')?.classList.toggle('active', tab === 'chat');
-  document.getElementById('lcFeedDrops')?.classList.toggle('active', tab === 'drops');
-}
+// Chat tabs handled by mz-upgrade.js (window.switchChatTab)
 
 function initLiveChatAndDrops() {
   INITIAL_CHAT_MESSAGES.forEach(m => appendChatMessage(m.tag, m.tagColor, m.author, m.text));
@@ -3455,46 +3367,7 @@ function closeAdBookingModal() {
   document.getElementById('adBookingModal')?.classList.remove('open');
 }
 
-function submitCustomAd() {
-  const brand = (document.getElementById('adBrandInput')?.value || '').trim() || 'CUSTOM PARTNER';
-  const title = (document.getElementById('adTitleInput')?.value || '').trim() || 'Манай серверт нэгдээрэй!';
-  const desc = (document.getElementById('adDescInput')?.value || '').trim() || 'GDG Arena дэлгэц дээрх тусгай сурталчилгаа';
-  const mediaUrl = (document.getElementById('adMediaUrlInput')?.value || '').trim();
-
-  if (mzBalance < 2000) {
-    showToast('info', '🪙', 'MZ Coin хүрэлцэхгүй байна!', 'Сурталчилгаа байршуулахад 2,000 MZ шаардлагатай.', 3500);
-    closeAdBookingModal();
-    openTopupModal();
-    return;
-  }
-
-  mzBalance -= 2000;
-  updateMzWalletUI();
-
-  ARENA_SPONSORS.unshift({
-    badge: mediaUrl ? 'VIDEO / MEDIA SPONSOR' : 'VERIFIED COMMUNITY AD',
-    brand: brand.toUpperCase(),
-    title: title,
-    desc: desc,
-    mediaUrl: mediaUrl,
-    ctaText: '🔥 Дэлгэрэнгүй үзэх',
-    ctaAction: `showToast('gold','📢','${brand.replace(/'/g, '')}','${desc.replace(/'/g, '')}',4000)`
-  });
-
-  if (mediaUrl) {
-    arenaAutoRotate = false;
-    const autoBtn = document.getElementById('arenaAutoBtn');
-    if (autoBtn) {
-      autoBtn.classList.remove('active');
-      autoBtn.textContent = '🔄 Auto: OFF';
-    }
-  }
-
-  activeSponsorIdx = 0;
-  closeAdBookingModal();
-  setArenaMode('sponsor');
-  showToast('gold', '📺', 'Таны сурталчилгаа Дэлгэц дээр байршлаа!', `${brand} — ${mediaUrl ? 'Видео тоглож эхэллээ!' : 'Бүх үзэгчдэд харагдаж эхэллээ.'}`, 4500);
-}
+// Ad booking submission handled by mz-upgrade.js (Owner Approval Queue)
 
 // ---- GOTV 2D TACTICAL RADAR & 3D FIRST-PERSON POV SPECTATING ENGINE ----
 function initArenaCanvases() {
@@ -3899,7 +3772,12 @@ function initArenaCanvases() {
     }
   }
 
+  const arenaEl = document.getElementById('arena');
   function loopArena() {
+    if (document.hidden || (arenaEl && !arenaEl.classList.contains('active'))) {
+      setTimeout(() => requestAnimationFrame(loopArena), 400);
+      return;
+    }
     radarTick++;
     if (currentArenaMode === 'gotv') {
       drawGotvRadar();
