@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261207a" />
+  <link rel="stylesheet" href="style.css?v=20261207b" />
 </head>
 <body>
 
@@ -523,9 +523,80 @@
         <button type="button" class="card-btn btn-gold" style="width:auto;padding:10px 16px" onclick="copyWaitingMatchIP()">
           ⚡ Сул тоглолт (IP Хуулах)
         </button>
+        <button type="button" class="card-btn" style="width:auto;padding:10px 16px;background:rgba(168,85,247,0.22);border:1px solid rgba(192,132,252,0.55);color:#e9d5ff" onclick="openCustom5v5LobbyTool()">
+          ⚖️ 5v5 Баг Хуваагч & Veto
+        </button>
         <a href="#matches" class="card-btn btn-blue" style="width:auto;padding:10px 18px" onclick="document.getElementById('matches').scrollIntoView({behavior:'smooth'});return false;">
           ⬇️ 40 Match Харах
         </a>
+      </div>
+    </div>
+
+    <!-- 5v5 Custom Lobby: Fair Team Balancer & BO1/BO3 Map Veto -->
+    <div class="lobby-5v5-card" id="custom5v5LobbyBox">
+      <div class="l5-header" onclick="toggleCustom5v5LobbyTool()">
+        <div class="l5-title-wrap">
+          <span class="l5-badge">⚖️ CUSTOM 5v5 TOOL</span>
+          <div>
+            <div class="l5-title">5v5 Баг Хуваагч (Team Balancer) & Map Veto</div>
+            <div class="l5-sub">10 найзынхаа нэр (+ ELO) бичээд шударга 2 багт хуваан, Map Ban/Pick хийгээд шууд Connect IP авна уу</div>
+          </div>
+        </div>
+        <button type="button" class="cw-btn-outline" id="l5ToggleBtn" onclick="event.stopPropagation();toggleCustom5v5LobbyTool()">▼ Нээх</button>
+      </div>
+
+      <div class="l5-body" id="l5Body" style="display:none">
+        <div class="l5-grid">
+          <!-- Left: 10 Player Input -->
+          <div class="l5-col">
+            <div class="l5-col-head">
+              <span>1️⃣ 10 Тоглогчийн Нэр (Мөр бүрт 1 хүн · `Нэр, ELO`)</span>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="match-mini-btn" onclick="fillDemo5v5Players()">📋 10 Жишээ</button>
+                <button type="button" class="match-mini-btn" onclick="clearDemo5v5Players()">🗑️ Цэвэрлэх</button>
+              </div>
+            </div>
+            <textarea id="l5PlayersInput" class="steam-input l5-textarea" rows="10" placeholder="bLitz, 2850&#10;Senzu, 2790&#10;910, 2740&#10;Techno4K, 2690&#10;mzinho, 2640&#10;Zolboo_MN, 2410&#10;Khaan_AWP, 2380&#10;TemkaCS, 2290&#10;Tuguldur99, 2180&#10;Anand_Aim, 2120"></textarea>
+            <div class="l5-action-row">
+              <button type="button" class="cw-btn-gold" style="flex:1" onclick="balance5v5Teams(false)">⚖️ Тэнцүү 2 Баг Хуваах</button>
+              <button type="button" class="cw-btn-outline" onclick="balance5v5Teams(true)">🎲 Санамсаргүй</button>
+            </div>
+          </div>
+
+          <!-- Right: Balanced Teams + Map Veto -->
+          <div class="l5-col">
+            <div class="l5-col-head">
+              <span>2️⃣ Хуваагдсан Багууд (Team CT vs Team T)</span>
+              <span class="l5-diff-pill" id="l5EloDiffPill">⚖️ ELO зөрүү: —</span>
+            </div>
+            <div class="l5-teams-grid" id="l5TeamsResult">
+              <div class="l5-team-box is-ct">
+                <div class="l5-team-head"><span>🛡️ TEAM CT</span><span id="l5CtAvg">Avg: —</span></div>
+                <ul class="l5-team-list" id="l5CtList"><li class="l5-empty">Баг хуваах товч дарна уу</li></ul>
+              </div>
+              <div class="l5-team-box is-t">
+                <div class="l5-team-head"><span>🔥 TEAM T</span><span id="l5TAvg">Avg: —</span></div>
+                <ul class="l5-team-list" id="l5TList"><li class="l5-empty">Баг хуваах товч дарна уу</li></ul>
+              </div>
+            </div>
+
+            <div class="l5-veto-box">
+              <div class="l5-col-head" style="margin-bottom:8px">
+                <span>3️⃣ Map Veto (<strong id="l5VetoTurnText" style="color:#fde047">🛡️ Team CT ээлж — BAN хийх мапаа дарна уу</strong>)</span>
+                <div style="display:flex;gap:6px;align-items:center">
+                  <button type="button" class="match-mini-btn active" id="l5Bo1Btn" onclick="set5v5VetoFormat('bo1')">BO1</button>
+                  <button type="button" class="match-mini-btn" id="l5Bo3Btn" onclick="set5v5VetoFormat('bo3')">BO3</button>
+                  <button type="button" class="match-mini-btn" onclick="reset5v5Veto()">↺ Шинэчлэх</button>
+                </div>
+              </div>
+              <div class="l5-veto-grid" id="l5VetoGrid"></div>
+              <div class="l5-veto-footer">
+                <div class="l5-selected-map" id="l5VetoSummary">🗺️ Мап сонгогдоогүй байна (6 мап хасахад BO1 Decider гарна)</div>
+                <button type="button" class="cw-btn-gold" style="padding:8px 14px;font-size:0.78rem" onclick="copy5v5LobbySummary()">📋 Discord / IP Хуулах</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1113,7 +1184,29 @@
         <input type="text" id="lbSearchInput" placeholder="Тоглогчийн нэрээр хайх... (Жнь: bLitz, Senzu, 910, DarkMeister)" oninput="searchTop15Players(this.value)" autocomplete="off" />
         <button type="button" id="lbSearchClearBtn" class="lb-search-clear" onclick="clearTop15Search()" style="display:none" title="Цэвэрлэх">✕</button>
       </div>
-      <div class="lb-search-status" id="lbSearchStatus" style="display:none"></div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <div class="lb-search-status" id="lbSearchStatus" style="display:none"></div>
+        <button type="button" class="lb-compare-toggle-btn" id="lbCompareToggleBtn" onclick="togglePlayerComparePanel()">
+          📊 2 Тоглогч Харьцуулах
+        </button>
+      </div>
+    </div>
+
+    <!-- 2-Player Head-to-Head Compare Panel -->
+    <div class="lb-compare-panel" id="lbComparePanel" style="display:none">
+      <div class="lbc-top">
+        <div class="lbc-pick">
+          <label for="cmpPlayerA">🔵 Тоглогч #1</label>
+          <select id="cmpPlayerA" class="steam-input" onchange="renderPlayerCompare()"></select>
+        </div>
+        <button type="button" class="lbc-swap-btn" onclick="swapComparePlayers()" title="Солих">⇄</button>
+        <div class="lbc-pick">
+          <label for="cmpPlayerB">🟠 Тоглогч #2</label>
+          <select id="cmpPlayerB" class="steam-input" onchange="renderPlayerCompare()"></select>
+        </div>
+        <button type="button" class="lb-search-clear" onclick="togglePlayerComparePanel()" title="Хаах">✕</button>
+      </div>
+      <div class="lbc-body" id="lbCompareBody"></div>
     </div>
     <div class="lb-tabs lb-tabs-top15">
       <button class="lb-tab active" onclick="switchLBTab('kills')" data-lbtab="kills">💀 Kill Top 15</button>
@@ -2141,7 +2234,7 @@
   </div>
 </div>
 
-<script src="app.js?v=20261207a"></script>
-<script src="mz-upgrade.js?v=20261207a"></script>
+<script src="app.js?v=20261207b"></script>
+<script src="mz-upgrade.js?v=20261207b"></script>
 </body>
 </html>

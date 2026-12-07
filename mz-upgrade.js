@@ -5724,4 +5724,460 @@ function shareAimResult() {
 
 window.addEventListener('DOMContentLoaded', () => {
   renderAimLeaderboard();
+  initPlayerCompareSelects();
+  render5v5VetoGrid();
 });
+
+
+// ===================== 23. TOP 15 PLAYER COMPARE (HEAD-TO-HEAD) =====================
+function getComparePlayerPool() {
+  const pool = [];
+  const seen = new Set();
+  const maps = ['de_mirage', 'de_inferno', 'de_dust2', 'de_anubis', 'de_ancient', 'de_nuke'];
+
+  const addPlayer = (name, idx, isExt) => {
+    const key = name.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    const rankNum = idx + 1;
+    const hash = name.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+    const kills = Math.max(950, 18420 - idx * 740);
+    const hs = Math.max(34, 72 - idx * 2);
+    const kd = +(Math.max(0.88, 2.15 - idx * 0.06)).toFixed(2);
+    const elo = Math.max(12000, 62000 - idx * 1150);
+    const winrate = Math.max(46, Math.min(78, 69 - Math.floor(idx * 0.85) + (hash % 5)));
+    const bestMap = maps[hash % maps.length];
+
+    let rankTier = rankNum <= 10 ? 15 : 14;
+    let rankName = rankNum <= 10 ? 'Их Хаан' : 'Хаан';
+    let rankColor = rankNum <= 10 ? '#ffd700' : '#f59e0b';
+    if (isExt) {
+      rankTier = Math.max(4, 14 - Math.floor((rankNum - 14) / 2));
+      const mr = (typeof MONGOL_15_RANKS !== 'undefined') ? MONGOL_15_RANKS.find(r => r.tier === rankTier) : null;
+      if (mr) { rankName = mr.name; rankColor = mr.color; }
+    }
+    pool.push({ name, rankNum, kills, hs, kd, elo, winrate, bestMap, rankTier, rankName, rankColor });
+  };
+
+  if (typeof TOP15_PLAYERS !== 'undefined') {
+    TOP15_PLAYERS.forEach((n, i) => addPlayer(n, i, false));
+  }
+  if (typeof EXTENDED_RANKED_PLAYERS !== 'undefined') {
+    EXTENDED_RANKED_PLAYERS.forEach((n, i) => addPlayer(n, 15 + i, true));
+  }
+  if (window.steamUser && window.steamUser.name) {
+    addPlayer(window.steamUser.name, pool.length, true);
+  }
+  return pool;
+}
+
+function initPlayerCompareSelects() {
+  const selA = document.getElementById('cmpPlayerA');
+  const selB = document.getElementById('cmpPlayerB');
+  if (!selA || !selB) return;
+  const pool = getComparePlayerPool();
+  const prevA = selA.value;
+  const prevB = selB.value;
+  const opts = pool.map(p => `<option value="${escLbText(p.name)}">#${p.rankNum} · ${escLbText(p.name)} (${p.rankName})</option>`).join('');
+  selA.innerHTML = opts;
+  selB.innerHTML = opts;
+  selA.value = pool.some(p => p.name === prevA) ? prevA : (pool[0]?.name || '');
+  selB.value = pool.some(p => p.name === prevB) ? prevB : (pool[1]?.name || pool[0]?.name || '');
+}
+
+window.togglePlayerComparePanel = function() {
+  const panel = document.getElementById('lbComparePanel');
+  const btn = document.getElementById('lbCompareToggleBtn');
+  if (!panel) return;
+  const isOpen = panel.style.display !== 'none';
+  if (isOpen) {
+    panel.style.display = 'none';
+    if (btn) btn.classList.remove('active');
+  } else {
+    initPlayerCompareSelects();
+    panel.style.display = 'block';
+    if (btn) btn.classList.add('active');
+    renderPlayerCompare();
+  }
+};
+
+window.swapComparePlayers = function() {
+  const selA = document.getElementById('cmpPlayerA');
+  const selB = document.getElementById('cmpPlayerB');
+  if (!selA || !selB) return;
+  const tmp = selA.value;
+  selA.value = selB.value;
+  selB.value = tmp;
+  renderPlayerCompare();
+};
+
+window.renderPlayerCompare = function() {
+  const body = document.getElementById('lbCompareBody');
+  const selA = document.getElementById('cmpPlayerA');
+  const selB = document.getElementById('cmpPlayerB');
+  if (!body || !selA || !selB) return;
+  const pool = getComparePlayerPool();
+  const a = pool.find(p => p.name === selA.value) || pool[0];
+  const b = pool.find(p => p.name === selB.value) || pool[1] || pool[0];
+  if (!a || !b) return;
+
+  const metrics = [
+    { label: '💀 Нийт Алалт', va: a.kills, vb: b.kills, fmt: v => v.toLocaleString() },
+    { label: '🎯 Headshot %', va: a.hs, vb: b.hs, fmt: v => `${v}%` },
+    { label: '⚔️ K/D Ratio', va: a.kd, vb: b.kd, fmt: v => v.toFixed(2) },
+    { label: '🏆 GDG ELO', va: a.elo, vb: b.elo, fmt: v => v.toLocaleString() },
+    { label: '📈 Winrate %', va: a.winrate, vb: b.winrate, fmt: v => `${v}%` }
+  ];
+
+  let scoreA = 0;
+  let scoreB = 0;
+  const rowsHtml = metrics.map(m => {
+    const winA = m.va > m.vb;
+    const winB = m.vb > m.va;
+    if (winA) scoreA++;
+    if (winB) scoreB++;
+    const maxV = Math.max(m.va, m.vb, 1);
+    const pctA = Math.round((m.va / maxV) * 100);
+    const pctB = Math.round((m.vb / maxV) * 100);
+    return `
+      <div class="lbc-metric">
+        <div class="lbc-val ${winA ? 'is-win' : ''}">${m.fmt(m.va)}</div>
+        <div class="lbc-bars">
+          <div class="lbc-bar-track is-left"><div class="lbc-bar-fill is-a ${winA ? 'is-win' : ''}" style="width:${pctA}%"></div></div>
+          <span class="lbc-metric-lbl">${m.label}</span>
+          <div class="lbc-bar-track is-right"><div class="lbc-bar-fill is-b ${winB ? 'is-win' : ''}" style="width:${pctB}%"></div></div>
+        </div>
+        <div class="lbc-val ${winB ? 'is-win' : ''}">${m.fmt(m.vb)}</div>
+      </div>
+    `;
+  }).join('');
+
+  const svgA = typeof getMongolRankSvg === 'function' ? getMongolRankSvg(a.rankTier, 34) : '';
+  const svgB = typeof getMongolRankSvg === 'function' ? getMongolRankSvg(b.rankTier, 34) : '';
+  const verdict = scoreA === scoreB
+    ? `🤝 Тэнцүү үзүүлэлттэй байна (${scoreA} – ${scoreB})`
+    : scoreA > scoreB
+      ? `🏆 Нийт үзүүлэлтээр <strong>${escLbText(a.name)}</strong> давамгайлж байна (${scoreA} – ${scoreB})`
+      : `🏆 Нийт үзүүлэлтээр <strong>${escLbText(b.name)}</strong> давамгайлж байна (${scoreB} – ${scoreA})`;
+
+  body.innerHTML = `
+    <div class="lbc-heads">
+      <div class="lbc-player-card is-a" onclick="if(typeof openPlayerProfile==='function')openPlayerProfile('${a.name.replace(/'/g, "\\'")}')">
+        <div class="lbc-svg">${svgA}</div>
+        <div>
+          <div class="lbc-pname">${escLbText(a.name)} <span class="lbc-rank-tag">#${a.rankNum}</span></div>
+          <div class="lbc-psub" style="color:${a.rankColor}">${a.rankName} · 🗺️ ${a.bestMap}</div>
+        </div>
+      </div>
+      <div class="lbc-vs-badge">VS</div>
+      <div class="lbc-player-card is-b" onclick="if(typeof openPlayerProfile==='function')openPlayerProfile('${b.name.replace(/'/g, "\\'")}')">
+        <div>
+          <div class="lbc-pname"><span class="lbc-rank-tag">#${b.rankNum}</span> ${escLbText(b.name)}</div>
+          <div class="lbc-psub" style="color:${b.rankColor}">${b.rankName} · 🗺️ ${b.bestMap}</div>
+        </div>
+        <div class="lbc-svg">${svgB}</div>
+      </div>
+    </div>
+    <div class="lbc-metrics-wrap">${rowsHtml}</div>
+    <div class="lbc-verdict">${verdict}</div>
+  `;
+};
+
+
+// ===================== 24. 5v5 CUSTOM LOBBY — TEAM BALANCER & BO1/BO3 MAP VETO =====================
+const L5_VETO_MAPS = [
+  { key: 'de_mirage',   name: 'Mirage',   img: 'assets/images/maps/de_mirage.png' },
+  { key: 'de_dust2',    name: 'Dust2',    img: 'assets/images/maps/de_dust2.png' },
+  { key: 'de_inferno',  name: 'Inferno',  img: 'assets/images/maps/de_inferno.png' },
+  { key: 'de_nuke',     name: 'Nuke',     img: 'assets/images/maps/de_nuke.png' },
+  { key: 'de_ancient',  name: 'Ancient',  img: 'assets/images/maps/de_ancient.png' },
+  { key: 'de_anubis',   name: 'Anubis',   img: 'assets/images/maps/de_anubis.png' },
+  { key: 'de_overpass', name: 'Overpass', img: 'assets/images/maps/de_overpass.png' }
+];
+
+let l5TeamCT = [];
+let l5TeamT = [];
+let l5VetoFormat = 'bo1'; // 'bo1' | 'bo3'
+let l5VetoActions = [];   // [{ key, action: 'ban'|'pick'|'decider', team: 'CT'|'T'|'DECIDER' }]
+
+window.toggleCustom5v5LobbyTool = function() {
+  const body = document.getElementById('l5Body');
+  const btn = document.getElementById('l5ToggleBtn');
+  if (!body) return;
+  const open = body.style.display === 'none';
+  body.style.display = open ? 'block' : 'none';
+  if (btn) btn.textContent = open ? '▲ Хураах' : '▼ Нээх';
+  if (open) {
+    const ta = document.getElementById('l5PlayersInput');
+    if (ta && !ta.value.trim()) fillDemo5v5Players();
+    render5v5VetoGrid();
+  }
+};
+
+window.openCustom5v5LobbyTool = function() {
+  const box = document.getElementById('custom5v5LobbyBox');
+  const body = document.getElementById('l5Body');
+  const btn = document.getElementById('l5ToggleBtn');
+  if (body && body.style.display === 'none') {
+    body.style.display = 'block';
+    if (btn) btn.textContent = '▲ Хураах';
+    const ta = document.getElementById('l5PlayersInput');
+    if (ta && !ta.value.trim()) fillDemo5v5Players();
+    render5v5VetoGrid();
+  }
+  if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+};
+
+window.fillDemo5v5Players = function() {
+  const ta = document.getElementById('l5PlayersInput');
+  if (!ta) return;
+  ta.value = [
+    'bLitz, 2850',
+    'Senzu, 2790',
+    '910, 2740',
+    'Techno4K, 2690',
+    'mzinho, 2640',
+    'Zolboo_MN, 2410',
+    'Khaan_AWP, 2380',
+    'TemkaCS, 2290',
+    'Tuguldur99, 2180',
+    'Anand_Aim, 2120'
+  ].join('\n');
+  balance5v5Teams(false);
+};
+
+window.clearDemo5v5Players = function() {
+  const ta = document.getElementById('l5PlayersInput');
+  if (ta) { ta.value = ''; ta.focus(); }
+  l5TeamCT = [];
+  l5TeamT = [];
+  render5v5TeamsUI();
+};
+
+function parse5v5PlayersInput() {
+  const ta = document.getElementById('l5PlayersInput');
+  if (!ta) return [];
+  return ta.value
+    .split(/\r?\n/)
+    .map(l => l.trim())
+    .filter(Boolean)
+    .slice(0, 12)
+    .map(line => {
+      const parts = line.split(/[,:\-|]+/).map(s => s.trim()).filter(Boolean);
+      let name = parts[0] || line;
+      let elo = 2000;
+      if (parts.length >= 2 && /^\d{3,5}$/.test(parts[1])) {
+        elo = parseInt(parts[1], 10);
+      } else {
+        const m = line.match(/^(.+?)\s+(\d{3,5})$/);
+        if (m) { name = m[1].trim(); elo = parseInt(m[2], 10); }
+      }
+      return { name, elo };
+    });
+}
+
+window.balance5v5Teams = function(randomMode = false) {
+  const players = parse5v5PlayersInput();
+  if (players.length < 2) {
+    if (typeof showToast === 'function') {
+      showToast('info', '⚠️', 'Хамгийн багадаа 2 тоглогчийн нэр бичнэ үү!', 'Жишээ нь "📋 10 Жишээ" товч дээр дарж туршиж болно.', 3000);
+    }
+    return;
+  }
+
+  const ctSize = Math.ceil(players.length / 2);
+  if (randomMode) {
+    const shuffled = [...players].sort(() => Math.random() - 0.5);
+    l5TeamCT = shuffled.slice(0, ctSize);
+    l5TeamT = shuffled.slice(ctSize);
+  } else {
+    // Exact optimal minimum-ELO-difference split (fast for n <= 12)
+    const totalElo = players.reduce((s, p) => s + p.elo, 0);
+    let bestDiff = Infinity;
+    let bestMask = 0;
+    const n = players.length;
+
+    const search = (idx, chosen, sum, mask) => {
+      if (chosen === ctSize) {
+        const diff = Math.abs((totalElo - sum) - sum);
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          bestMask = mask;
+        }
+        return;
+      }
+      if (idx >= n || chosen + (n - idx) < ctSize) return;
+      search(idx + 1, chosen + 1, sum + players[idx].elo, mask | (1 << idx));
+      search(idx + 1, chosen, sum, mask);
+    };
+    search(0, 0, 0, 0);
+
+    l5TeamCT = [];
+    l5TeamT = [];
+    for (let i = 0; i < n; i++) {
+      if (bestMask & (1 << i)) l5TeamCT.push(players[i]);
+      else l5TeamT.push(players[i]);
+    }
+    l5TeamCT.sort((a, b) => b.elo - a.elo);
+    l5TeamT.sort((a, b) => b.elo - a.elo);
+  }
+
+  render5v5TeamsUI();
+};
+
+function render5v5TeamsUI() {
+  const ctList = document.getElementById('l5CtList');
+  const tList = document.getElementById('l5TList');
+  const ctAvgEl = document.getElementById('l5CtAvg');
+  const tAvgEl = document.getElementById('l5TAvg');
+  const diffPill = document.getElementById('l5EloDiffPill');
+  if (!ctList || !tList) return;
+
+  if (!l5TeamCT.length && !l5TeamT.length) {
+    ctList.innerHTML = `<li class="l5-empty">Баг хуваах товч дарна уу</li>`;
+    tList.innerHTML = `<li class="l5-empty">Баг хуваах товч дарна уу</li>`;
+    if (ctAvgEl) ctAvgEl.textContent = 'Avg: —';
+    if (tAvgEl) tAvgEl.textContent = 'Avg: —';
+    if (diffPill) diffPill.textContent = '⚖️ ELO зөрүү: —';
+    return;
+  }
+
+  const avg = arr => arr.length ? Math.round(arr.reduce((s, p) => s + p.elo, 0) / arr.length) : 0;
+  const ctAvg = avg(l5TeamCT);
+  const tAvg = avg(l5TeamT);
+  const diff = Math.abs(ctAvg - tAvg);
+
+  ctList.innerHTML = l5TeamCT.map((p, i) => `<li><span>${i + 1}. ${escLbText(p.name)}</span><span class="l5-p-elo">${p.elo}</span></li>`).join('');
+  tList.innerHTML = l5TeamT.map((p, i) => `<li><span>${i + 1}. ${escLbText(p.name)}</span><span class="l5-p-elo">${p.elo}</span></li>`).join('');
+  if (ctAvgEl) ctAvgEl.textContent = `Avg: ${ctAvg} ELO`;
+  if (tAvgEl) tAvgEl.textContent = `Avg: ${tAvg} ELO`;
+  if (diffPill) {
+    const label = diff <= 25 ? 'Маш тэнцүү!' : diff <= 80 ? 'Тэнцүү' : 'Зөрүүтэй';
+    diffPill.textContent = `⚖️ Δ ${diff} ELO · ${label}`;
+    diffPill.style.color = diff <= 25 ? '#4ade80' : diff <= 80 ? '#fde047' : '#f87171';
+  }
+}
+
+function get5v5VetoStepInfo() {
+  const step = l5VetoActions.filter(a => a.action !== 'decider').length;
+  if (l5VetoFormat === 'bo1') {
+    if (step >= 6) return null;
+    return { team: step % 2 === 0 ? 'CT' : 'T', action: 'ban' };
+  }
+  const bo3Seq = [
+    { team: 'CT', action: 'ban' },
+    { team: 'T',  action: 'ban' },
+    { team: 'CT', action: 'pick' },
+    { team: 'T',  action: 'pick' },
+    { team: 'CT', action: 'ban' },
+    { team: 'T',  action: 'ban' }
+  ];
+  return bo3Seq[step] || null;
+}
+
+window.set5v5VetoFormat = function(fmt) {
+  l5VetoFormat = fmt === 'bo3' ? 'bo3' : 'bo1';
+  document.getElementById('l5Bo1Btn')?.classList.toggle('active', l5VetoFormat === 'bo1');
+  document.getElementById('l5Bo3Btn')?.classList.toggle('active', l5VetoFormat === 'bo3');
+  reset5v5Veto();
+};
+
+window.reset5v5Veto = function() {
+  l5VetoActions = [];
+  render5v5VetoGrid();
+};
+
+window.click5v5VetoMap = function(mapKey) {
+  if (l5VetoActions.some(a => a.key === mapKey)) return;
+  const step = get5v5VetoStepInfo();
+  if (!step) return;
+  l5VetoActions.push({ key: mapKey, action: step.action, team: step.team });
+
+  // If 6 actions done, last remaining map becomes Decider!
+  if (l5VetoActions.length === 6) {
+    const remaining = L5_VETO_MAPS.find(m => !l5VetoActions.some(a => a.key === m.key));
+    if (remaining) {
+      l5VetoActions.push({ key: remaining.key, action: 'decider', team: 'DECIDER' });
+    }
+  }
+  render5v5VetoGrid();
+};
+
+function render5v5VetoGrid() {
+  const grid = document.getElementById('l5VetoGrid');
+  const turnEl = document.getElementById('l5VetoTurnText');
+  const sumEl = document.getElementById('l5VetoSummary');
+  if (!grid) return;
+
+  grid.innerHTML = L5_VETO_MAPS.map(m => {
+    const act = l5VetoActions.find(a => a.key === m.key);
+    const cls = act ? (act.action === 'ban' ? 'is-banned' : act.action === 'pick' ? 'is-picked' : 'is-decider') : '';
+    const badge = act
+      ? (act.action === 'ban' ? `❌ ${act.team} BAN` : act.action === 'pick' ? `✅ ${act.team} PICK` : `🏆 DECIDER`)
+      : 'Сонгох';
+    return `
+      <button type="button" class="l5-map-card ${cls}" style="--l5-map-bg:url('${m.img}')" onclick="click5v5VetoMap('${m.key}')">
+        <span class="l5-map-name">${m.name}</span>
+        <span class="l5-map-badge">${badge}</span>
+      </button>
+    `;
+  }).join('');
+
+  const next = get5v5VetoStepInfo();
+  if (turnEl) {
+    if (next) {
+      const teamTxt = next.team === 'CT' ? '🛡️ Team CT' : '🔥 Team T';
+      const actTxt = next.action === 'ban' ? 'BAN хийх мапаа дарна уу' : 'PICK хийх мапаа сонгоно уу';
+      turnEl.textContent = `${teamTxt} ээлж — ${actTxt}`;
+      turnEl.style.color = next.action === 'pick' ? '#4ade80' : '#fde047';
+    } else {
+      turnEl.textContent = '✅ Map Veto дууслаа!';
+      turnEl.style.color = '#4ade80';
+    }
+  }
+
+  if (sumEl) {
+    const chosen = l5VetoActions
+      .filter(a => a.action === 'pick' || a.action === 'decider')
+      .map(a => {
+        const m = L5_VETO_MAPS.find(x => x.key === a.key);
+        return m ? `${m.name} (${a.action === 'decider' ? 'Decider' : a.team + ' Pick'})` : a.key;
+      });
+    if (chosen.length > 0) {
+      sumEl.innerHTML = `🏆 <strong>Тоглох мап (${l5VetoFormat.toUpperCase()}):</strong> ${chosen.join(' ➜ ')}`;
+    } else {
+      const left = 6 - l5VetoActions.length;
+      sumEl.textContent = `🗺️ Мап сонгогдоогүй байна (${left} үйлдэл үлдлээ)`;
+    }
+  }
+}
+
+window.copy5v5LobbySummary = function() {
+  const chosen = l5VetoActions
+    .filter(a => a.action === 'pick' || a.action === 'decider')
+    .map(a => L5_VETO_MAPS.find(x => x.key === a.key)?.name || a.key);
+  const targetMatch = (typeof ALL_MATCHES !== 'undefined' && Array.isArray(ALL_MATCHES))
+    ? (ALL_MATCHES.find(m => m.status === 'waiting') || ALL_MATCHES[0])
+    : null;
+  const serverPort = 27050 + (targetMatch ? targetMatch.id : 38);
+  const ipCmd = `connect connect.mongolz.gg:${serverPort}`;
+
+  const ctTxt = l5TeamCT.length ? l5TeamCT.map(p => `${p.name} (${p.elo})`).join(', ') : 'Тохируулаагүй';
+  const tTxt = l5TeamT.length ? l5TeamT.map(p => `${p.name} (${p.elo})`).join(', ') : 'Тохируулаагүй';
+  const mapTxt = chosen.length ? chosen.join(' / ') : 'Сонгоогүй';
+
+  const summary = [
+    `⚔️ THE MONGOLZ 5v5 CUSTOM LOBBY (${l5VetoFormat.toUpperCase()})`,
+    `🛡️ TEAM CT: ${ctTxt}`,
+    `🔥 TEAM T: ${tTxt}`,
+    `🗺️ MAP: ${mapTxt}`,
+    `🎮 SERVER: ${ipCmd}`
+  ].join('\n');
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(summary).catch(() => {});
+  }
+  if (typeof showToast === 'function') {
+    showToast('gold', '📋', '5v5 Lobby мэдээлэл хуулагдлаа!', `Discord / чат дээр paste хийгээд орно уу · ${ipCmd}`, 4000);
+  }
+};
