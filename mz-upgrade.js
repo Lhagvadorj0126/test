@@ -788,16 +788,16 @@ window.renderUBWeatherScene = function(ctx, w, h, px = 0, py = 0) {
 
 // ===================== 3. SERVERS (2 PUBLIC 24-SLOT, 2 DM, 1 KZ) + EXACT LOCAL CS2 HD MAP BACKGROUNDS =====================
 const MAP_BG_CONFIG = {
-  de_dust2:    { img: 'assets/images/maps/de_dust2.png',    fallback: 'assets/images/map_dust2.jpg',  tint: 'rgba(245, 158, 11, 0.16)' },
-  de_mirage:   { img: 'assets/images/maps/de_mirage.png',   fallback: 'assets/images/map_mirage.jpg', tint: 'rgba(234, 88, 12, 0.16)' },
-  de_inferno:  { img: 'assets/images/maps/de_inferno.png',  fallback: 'assets/images/map_mirage.jpg', tint: 'rgba(220, 38, 38, 0.18)' },
-  de_ancient:  { img: 'assets/images/maps/de_ancient.png',  fallback: 'assets/images/hero_bg.jpg',    tint: 'rgba(22, 163, 74, 0.18)' },
-  de_nuke:     { img: 'assets/images/maps/de_nuke.png',     fallback: 'assets/images/hero_bg.jpg',    tint: 'rgba(59, 130, 246, 0.18)' },
-  de_anubis:   { img: 'assets/images/maps/de_anubis.png',   fallback: 'assets/images/map_dust2.jpg',  tint: 'rgba(234, 179, 8, 0.18)' },
-  de_overpass: { img: 'assets/images/maps/de_overpass.png', fallback: 'assets/images/map_surf.jpg',   tint: 'rgba(16, 185, 129, 0.18)' },
-  de_vertigo:  { img: 'assets/images/maps/de_vertigo.png',  fallback: 'assets/images/map_surf.jpg',   tint: 'rgba(14, 165, 233, 0.18)' },
-  de_train:    { img: 'assets/images/maps/de_train.png',    fallback: 'assets/images/hero_bg.jpg',    tint: 'rgba(148, 163, 184, 0.18)' },
-  kz_neon_bhop:{ img: 'assets/images/map_surf.jpg',         fallback: 'assets/images/map_surf.jpg',   tint: 'rgba(168, 85, 247, 0.2)' }
+  de_dust2:    { img: 'assets/images/maps/de_dust2.webp',    fallback: 'assets/images/map_dust2.webp',  tint: 'rgba(245, 158, 11, 0.16)' },
+  de_mirage:   { img: 'assets/images/maps/de_mirage.webp',   fallback: 'assets/images/map_mirage.webp', tint: 'rgba(234, 88, 12, 0.16)' },
+  de_inferno:  { img: 'assets/images/maps/de_inferno.webp',  fallback: 'assets/images/map_mirage.webp', tint: 'rgba(220, 38, 38, 0.18)' },
+  de_ancient:  { img: 'assets/images/maps/de_ancient.webp',  fallback: 'assets/images/hero_bg.webp',    tint: 'rgba(22, 163, 74, 0.18)' },
+  de_nuke:     { img: 'assets/images/maps/de_nuke.webp',     fallback: 'assets/images/hero_bg.webp',    tint: 'rgba(59, 130, 246, 0.18)' },
+  de_anubis:   { img: 'assets/images/maps/de_anubis.webp',   fallback: 'assets/images/map_dust2.webp',  tint: 'rgba(234, 179, 8, 0.18)' },
+  de_overpass: { img: 'assets/images/maps/de_overpass.webp', fallback: 'assets/images/map_surf.webp',   tint: 'rgba(16, 185, 129, 0.18)' },
+  de_vertigo:  { img: 'assets/images/maps/de_vertigo.webp',  fallback: 'assets/images/map_surf.webp',   tint: 'rgba(14, 165, 233, 0.18)' },
+  de_train:    { img: 'assets/images/maps/de_train.webp',    fallback: 'assets/images/hero_bg.webp',    tint: 'rgba(148, 163, 184, 0.18)' },
+  kz_neon_bhop:{ img: 'assets/images/map_surf.webp',         fallback: 'assets/images/map_surf.webp',   tint: 'rgba(168, 85, 247, 0.2)' }
 };
 
 function getMapBgInfo(mapName) {
@@ -2797,13 +2797,13 @@ window.addEventListener('DOMContentLoaded', () => {
 // ===================== 12. CLAN WAR ARENA ENGINE (KING OF THE MAP, BOUNTY, VETO, BRACKET, LFT) =====================
 
 const CW_CS2_MAPS = [
-  { key: 'de_mirage',   name: 'Mirage',   emoji: '🏜️', kingTag: 'KHAN', daysHeld: 6, record: '9W - 1L', tax: 2000, img: 'assets/images/maps/de_mirage.png',   fallback: 'assets/images/map_mirage.jpg', tint: 'rgba(245, 158, 11, 0.22)' },
-  { key: 'de_dust2',    name: 'Dust2',    emoji: '☀️', kingTag: 'MGL',  daysHeld: 4, record: '7W - 2L', tax: 2000, img: 'assets/images/maps/de_dust2.png',    fallback: 'assets/images/map_dust2.jpg',  tint: 'rgba(234, 179, 8, 0.22)' },
-  { key: 'de_inferno',  name: 'Inferno',  emoji: '🔥', kingTag: 'GDG',  daysHeld: 3, record: '6W - 1L', tax: 2000, img: 'assets/images/maps/de_inferno.png',  fallback: 'assets/images/map_mirage.jpg', tint: 'rgba(239, 68, 68, 0.24)' },
-  { key: 'de_nuke',     name: 'Nuke',     emoji: '☢️', kingTag: 'UBX',  daysHeld: 2, record: '5W - 2L', tax: 2000, img: 'assets/images/maps/de_nuke.png',     fallback: 'assets/images/hero_bg.jpg',    tint: 'rgba(59, 130, 246, 0.24)' },
-  { key: 'de_ancient',  name: 'Ancient',  emoji: '🌿', kingTag: 'WOLF', daysHeld: 5, record: '6W - 0L', tax: 2000, img: 'assets/images/maps/de_ancient.png',  fallback: 'assets/images/hero_bg.jpg',    tint: 'rgba(34, 197, 94, 0.24)' },
-  { key: 'de_anubis',   name: 'Anubis',   emoji: '🏺', kingTag: 'KHAN', daysHeld: 3, record: '4W - 1L', tax: 2000, img: 'assets/images/maps/de_anubis.png',   fallback: 'assets/images/map_dust2.jpg',  tint: 'rgba(245, 158, 11, 0.24)' },
-  { key: 'de_overpass', name: 'Overpass', emoji: '🌉', kingTag: 'NOIR', daysHeld: 1, record: '3W - 1L', tax: 2000, img: 'assets/images/maps/de_overpass.png', fallback: 'assets/images/map_surf.jpg',   tint: 'rgba(16, 185, 129, 0.24)' }
+  { key: 'de_mirage',   name: 'Mirage',   emoji: '🏜️', kingTag: 'KHAN', daysHeld: 6, record: '9W - 1L', tax: 2000, img: 'assets/images/maps/de_mirage.webp',   fallback: 'assets/images/map_mirage.webp', tint: 'rgba(245, 158, 11, 0.22)' },
+  { key: 'de_dust2',    name: 'Dust2',    emoji: '☀️', kingTag: 'MGL',  daysHeld: 4, record: '7W - 2L', tax: 2000, img: 'assets/images/maps/de_dust2.webp',    fallback: 'assets/images/map_dust2.webp',  tint: 'rgba(234, 179, 8, 0.22)' },
+  { key: 'de_inferno',  name: 'Inferno',  emoji: '🔥', kingTag: 'GDG',  daysHeld: 3, record: '6W - 1L', tax: 2000, img: 'assets/images/maps/de_inferno.webp',  fallback: 'assets/images/map_mirage.webp', tint: 'rgba(239, 68, 68, 0.24)' },
+  { key: 'de_nuke',     name: 'Nuke',     emoji: '☢️', kingTag: 'UBX',  daysHeld: 2, record: '5W - 2L', tax: 2000, img: 'assets/images/maps/de_nuke.webp',     fallback: 'assets/images/hero_bg.webp',    tint: 'rgba(59, 130, 246, 0.24)' },
+  { key: 'de_ancient',  name: 'Ancient',  emoji: '🌿', kingTag: 'WOLF', daysHeld: 5, record: '6W - 0L', tax: 2000, img: 'assets/images/maps/de_ancient.webp',  fallback: 'assets/images/hero_bg.webp',    tint: 'rgba(34, 197, 94, 0.24)' },
+  { key: 'de_anubis',   name: 'Anubis',   emoji: '🏺', kingTag: 'KHAN', daysHeld: 3, record: '4W - 1L', tax: 2000, img: 'assets/images/maps/de_anubis.webp',   fallback: 'assets/images/map_dust2.webp',  tint: 'rgba(245, 158, 11, 0.24)' },
+  { key: 'de_overpass', name: 'Overpass', emoji: '🌉', kingTag: 'NOIR', daysHeld: 1, record: '3W - 1L', tax: 2000, img: 'assets/images/maps/de_overpass.webp', fallback: 'assets/images/map_surf.webp',   tint: 'rgba(16, 185, 129, 0.24)' }
 ];
 
 function bind3DMapTilt(container) {
@@ -5886,13 +5886,13 @@ window.renderPlayerCompare = function() {
 
 // ===================== 24. 5v5 CUSTOM LOBBY — TEAM BALANCER & BO1/BO3 MAP VETO =====================
 const L5_VETO_MAPS = [
-  { key: 'de_mirage',   name: 'Mirage',   img: 'assets/images/maps/de_mirage.png' },
-  { key: 'de_dust2',    name: 'Dust2',    img: 'assets/images/maps/de_dust2.png' },
-  { key: 'de_inferno',  name: 'Inferno',  img: 'assets/images/maps/de_inferno.png' },
-  { key: 'de_nuke',     name: 'Nuke',     img: 'assets/images/maps/de_nuke.png' },
-  { key: 'de_ancient',  name: 'Ancient',  img: 'assets/images/maps/de_ancient.png' },
-  { key: 'de_anubis',   name: 'Anubis',   img: 'assets/images/maps/de_anubis.png' },
-  { key: 'de_overpass', name: 'Overpass', img: 'assets/images/maps/de_overpass.png' }
+  { key: 'de_mirage',   name: 'Mirage',   img: 'assets/images/maps/de_mirage.webp' },
+  { key: 'de_dust2',    name: 'Dust2',    img: 'assets/images/maps/de_dust2.webp' },
+  { key: 'de_inferno',  name: 'Inferno',  img: 'assets/images/maps/de_inferno.webp' },
+  { key: 'de_nuke',     name: 'Nuke',     img: 'assets/images/maps/de_nuke.webp' },
+  { key: 'de_ancient',  name: 'Ancient',  img: 'assets/images/maps/de_ancient.webp' },
+  { key: 'de_anubis',   name: 'Anubis',   img: 'assets/images/maps/de_anubis.webp' },
+  { key: 'de_overpass', name: 'Overpass', img: 'assets/images/maps/de_overpass.webp' }
 ];
 
 let l5TeamCT = [];
