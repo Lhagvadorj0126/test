@@ -1610,6 +1610,8 @@ function buildTop15RowHtml(pName, idx, isExtended, cfg, offset, kzMaps) {
 
   const safeNameHtml = escLbText(pName);
   const safeNameJs = pName.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  const cardBtnCls = rankNum <= 3 ? 'is-gold' : (rankNum <= 15 ? 'is-silver' : (rankNum <= 50 ? 'is-bronze' : 'is-std'));
+  const cardBtnLbl = rankNum <= 3 ? '🥇 Алтан' : (rankNum <= 15 ? '🥈 Мөнгөн' : (rankNum <= 50 ? '🥉 Хүрэл' : '🃏 Карт'));
 
   return `
     <tr class="${activeTop15Search ? 'lb-row-matched' : ''}" onclick="if(typeof openPlayerProfile==='function')openPlayerProfile('${safeNameJs}')" style="cursor:pointer">
@@ -1625,6 +1627,9 @@ function buildTop15RowHtml(pName, idx, isExtended, cfg, offset, kzMaps) {
       <td>${col4}</td>
       <td>${col5}</td>
       <td>${col6}</td>
+      <td>
+        <button type="button" class="lb-card-pill ${cardBtnCls}" onclick="event.stopPropagation();if(typeof openHoloCardModal==='function')openHoloCardModal('${safeNameJs}', ${rankNum})">${cardBtnLbl}</button>
+      </td>
     </tr>
   `;
 }
@@ -1637,7 +1642,7 @@ function renderTop15Leaderboard() {
   if (!tbody || !cfg) return;
 
   if (headRow) {
-    headRow.innerHTML = [...cfg.cols.slice(0, 2), '🇲🇳 Цол', ...cfg.cols.slice(2)].map(c => `<th>${c}</th>`).join('');
+    headRow.innerHTML = [...cfg.cols.slice(0, 2), '🇲🇳 Цол', ...cfg.cols.slice(2), '🃏 Карт'].map(c => `<th>${c}</th>`).join('');
   }
 
   const kzMaps = ['kz_neon_bhop', 'kz_quantum', 'kz_colors_v2', 'bhop_mongol', 'kz_synergy'];
@@ -1657,7 +1662,7 @@ function renderTop15Leaderboard() {
     }
     tbody.innerHTML = top15Entries.map(entry => {
       const cutoffDivider = entry.idx === 10
-        ? `<tr class="lb-cutoff-row"><td colspan="7">▲ TOP 1–10: 👑 ИХ ХААН ЦОЛНЫ БҮС · ▼ #11 БОЛОН ТҮҮНЭЭС ДООШ: ⚔️ ХААН</td></tr>`
+        ? `<tr class="lb-cutoff-row"><td colspan="8">▲ TOP 1–10: 👑 ИХ ХААН ЦОЛНЫ БҮС · ▼ #11 БОЛОН ТҮҮНЭЭС ДООШ: ⚔️ ХААН</td></tr>`
         : '';
       return cutoffDivider + buildTop15RowHtml(entry.name, entry.idx, false, cfg, offset, kzMaps);
     }).join('');
@@ -1691,7 +1696,7 @@ function renderTop15Leaderboard() {
   if (totalMatches === 0) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="7" class="lb-search-empty">
+        <td colspan="8" class="lb-search-empty">
           <div style="font-size:1.5rem;margin-bottom:6px">🔎</div>
           <div style="font-weight:700;color:#fff;margin-bottom:4px">"${escLbText(activeTop15Search)}" нэртэй тоглогч TOP 15 болон серверийн чансаанд олдсонгүй.</div>
           <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px">Нэрээ зөв бичсэн эсэхээ шалгаад дахин хайна уу.</div>
@@ -1704,7 +1709,7 @@ function renderTop15Leaderboard() {
 
   let html = top15Matches.map(e => buildTop15RowHtml(e.name, e.idx, false, cfg, offset, kzMaps)).join('');
   if (extEntries.length > 0) {
-    html += `<tr class="lb-cutoff-row"><td colspan="7">▼ TOP 15-ААС ГАДНА (#16+ СЕРВЕРИЙН НИЙТ ЧАНСАА)</td></tr>`;
+    html += `<tr class="lb-cutoff-row"><td colspan="8">▼ TOP 15-ААС ГАДНА (#16–#50 ХҮРЭЛ КАРТ · СЕРВЕРИЙН НИЙТ ЧАНСАА)</td></tr>`;
     html += extEntries.map(e => buildTop15RowHtml(e.name, e.idx, true, cfg, offset, kzMaps)).join('');
   }
   tbody.innerHTML = html;
@@ -6244,14 +6249,65 @@ document.addEventListener('click', (e) => {
 // --- 25B. 3D Holographic Esports Trading Card + HD PNG Exporter ---
 let currentProfileHoloData = null;
 
-function buildHoloPlayerData(playerName) {
+function getHoloCardTier(rankNum) {
+  if (rankNum <= 3) {
+    return {
+      key: 'gold',
+      cls: 'is-gold-card',
+      badge: '🥇 АЛТАН КАРТ',
+      footer: '★ TOP 1–3 GOLD EDITION ★',
+      c1: '#fde047',
+      c2: '#f59e0b',
+      c3: '#fbbf24',
+      bgMid: '#241806'
+    };
+  }
+  if (rankNum <= 15) {
+    return {
+      key: 'silver',
+      cls: 'is-silver-card',
+      badge: '🥈 МӨНГӨН КАРТ',
+      footer: '★ TOP 4–15 SILVER EDITION ★',
+      c1: '#f8fafc',
+      c2: '#cbd5e1',
+      c3: '#93c5fd',
+      bgMid: '#131d31'
+    };
+  }
+  if (rankNum <= 50) {
+    return {
+      key: 'bronze',
+      cls: 'is-bronze-card',
+      badge: '🥉 ХҮРЭЛ КАРТ',
+      footer: '★ TOP 16–50 BRONZE EDITION ★',
+      c1: '#fdba74',
+      c2: '#cd7f32',
+      c3: '#b45309',
+      bgMid: '#21120a'
+    };
+  }
+  return {
+    key: 'standard',
+    cls: 'is-standard-card',
+    badge: '⚔️ ТОГЛОГЧ',
+    footer: '★ TOP 50-Д ОРЖ ХҮРЭЛ КАРТ НЭЭГЭЭРЭЙ ★',
+    c1: '#94a3b8',
+    c2: '#64748b',
+    c3: '#475569',
+    bgMid: '#0d1324'
+  };
+}
+
+function buildHoloPlayerData(playerName, forcedRankNum) {
   const pool = typeof getComparePlayerPool === 'function' ? getComparePlayerPool() : [];
   const found = pool.find(p => p.name.toLowerCase() === String(playerName || '').toLowerCase());
   const isSelf = !found && window.steamUser && window.steamUser.name && window.steamUser.name.toLowerCase() === String(playerName || '').toLowerCase();
 
   const name = found ? found.name : (playerName || (window.steamUser && window.steamUser.name) || 'bLitz');
   const hash = name.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
-  const rankNum = found ? found.rankNum : (isSelf ? 12 : 16 + (hash % 40));
+  const rankNum = (typeof forcedRankNum === 'number' && forcedRankNum > 0)
+    ? forcedRankNum
+    : (found ? found.rankNum : (isSelf ? 18 : 16 + (hash % 35)));
   const elo = found ? found.elo : (isSelf ? (window.steamUser.elo || 38400) : 24000 + (hash % 24000));
   const hs = found ? found.hs : (48 + (hash % 24));
   const kd = found ? found.kd : +(1.15 + (hash % 85) / 100).toFixed(2);
@@ -6266,18 +6322,20 @@ function buildHoloPlayerData(playerName) {
   const awp = Math.min(99, Math.round(70 + ((hash * 7) % 27)));
   const clutch = Math.min(99, Math.round(72 + (winrate - 45) * 0.85));
   const ovr = Math.min(99, Math.max(76, Math.round((aim + hs + awp + clutch + Math.min(99, Math.round(elo / 640))) / 5)));
-  const tierTheme = rankNum <= 3 ? 'is-imperial' : (rankNum <= 10 ? 'is-gold' : 'is-neon');
+  const cardTier = getHoloCardTier(rankNum);
 
-  return { name, rankNum, elo, hs, kd, winrate, bestMap, rankTier, rankName, rankColor, aim, awp, clutch, ovr, tierTheme };
+  return { name, rankNum, elo, hs, kd, winrate, bestMap, rankTier, rankName, rankColor, aim, awp, clutch, ovr, cardTier };
 }
 
 function renderHoloCardHtml(d) {
   const rankSvg = typeof getMongolRankSvg === 'function' ? getMongolRankSvg(d.rankTier, 74) : '';
+  const ct = d.cardTier || getHoloCardTier(d.rankNum);
   return `
-    <div class="holo-card ${d.tierTheme}" data-holo-name="${escLbText(d.name)}">
+    <div class="holo-card ${ct.cls}" data-holo-name="${escLbText(d.name)}">
       <div class="holo-foil"></div>
       <div class="holo-glare"></div>
       <div class="holo-inner">
+        <div class="holo-edition-pill">${ct.badge}</div>
         <div class="holo-top-row">
           <div class="holo-ovr-box">
             <div class="holo-ovr-num">${d.ovr}</div>
@@ -6307,7 +6365,7 @@ function renderHoloCardHtml(d) {
 
         <div class="holo-footer">
           <span>SEASON 2026</span>
-          <span>★ VERIFIED PRO CARD ★</span>
+          <span>${ct.footer}</span>
         </div>
       </div>
     </div>
@@ -6337,13 +6395,13 @@ function bindHoloCardTilt(rootEl) {
   });
 }
 
-window.openHoloCardModal = function(playerName) {
+window.openHoloCardModal = function(playerName, forcedRankNum) {
   const modal = document.getElementById('holoCardModal');
   const stage = document.getElementById('holoModalStage');
   const dlBtn = document.getElementById('holoModalDownloadBtn');
   const profBtn = document.getElementById('holoModalProfileBtn');
   if (!modal || !stage) return;
-  const data = buildHoloPlayerData(playerName);
+  const data = buildHoloPlayerData(playerName, forcedRankNum);
   stage.innerHTML = renderHoloCardHtml(data);
   bindHoloCardTilt(stage);
   if (dlBtn) dlBtn.onclick = () => downloadHoloCardPng(data);
@@ -6362,68 +6420,75 @@ window.closeHoloCardModal = function() {
 };
 
 window.downloadHoloCardPng = function(dataObj) {
-  const d = dataObj || currentProfileHoloData || buildHoloPlayerData('bLitz');
+  const d = dataObj || currentProfileHoloData || buildHoloPlayerData('bLitz', 1);
+  const ct = d.cardTier || getHoloCardTier(d.rankNum);
   const canvas = document.createElement('canvas');
   canvas.width = 720;
   canvas.height = 1040;
   const ctx = canvas.getContext('2d');
 
-  // Luxury dark obsidian + gold-magenta foil backdrop
+  // Metallic tier-matched backdrop (Gold / Silver / Bronze)
   const bg = ctx.createLinearGradient(0, 0, 720, 1040);
   bg.addColorStop(0, '#070b18');
-  bg.addColorStop(0.5, '#131029');
+  bg.addColorStop(0.5, ct.bgMid);
   bg.addColorStop(1, '#05070f');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 720, 1040);
 
   // Diagonal holographic sheen beams
   const sheen = ctx.createLinearGradient(0, 120, 720, 820);
-  sheen.addColorStop(0, 'rgba(255, 215, 0, 0.04)');
-  sheen.addColorStop(0.35, 'rgba(255, 215, 0, 0.22)');
-  sheen.addColorStop(0.55, 'rgba(217, 70, 239, 0.20)');
-  sheen.addColorStop(0.75, 'rgba(56, 189, 248, 0.16)');
-  sheen.addColorStop(1, 'rgba(255, 215, 0, 0.04)');
+  sheen.addColorStop(0, 'rgba(255, 255, 255, 0.03)');
+  sheen.addColorStop(0.42, `${ct.c1}36`);
+  sheen.addColorStop(0.62, `${ct.c3}2e`);
+  sheen.addColorStop(1, 'rgba(255, 255, 255, 0.02)');
   ctx.fillStyle = sheen;
   ctx.fillRect(28, 28, 664, 984);
 
-  // Outer & inner golden borders
+  // Outer & inner metallic tier borders
   const borderGrad = ctx.createLinearGradient(0, 0, 720, 1040);
-  borderGrad.addColorStop(0, '#fde047');
-  borderGrad.addColorStop(0.5, '#d946ef');
-  borderGrad.addColorStop(1, '#f59e0b');
+  borderGrad.addColorStop(0, ct.c1);
+  borderGrad.addColorStop(0.5, ct.c2);
+  borderGrad.addColorStop(1, ct.c3);
   ctx.strokeStyle = borderGrad;
-  ctx.lineWidth = 8;
+  ctx.lineWidth = 9;
   ctx.strokeRect(24, 24, 672, 992);
   ctx.lineWidth = 2;
   ctx.strokeStyle = 'rgba(255,255,255,0.22)';
   ctx.strokeRect(42, 42, 636, 956);
 
+  // Top Edition Banner
+  ctx.textAlign = 'center';
+  ctx.fillStyle = ct.c1;
+  ctx.font = '900 22px Orbitron, sans-serif';
+  ctx.fillText(ct.badge, 360, 82);
+
   // OVR & Rank
-  ctx.fillStyle = '#fde047';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = ct.c1;
   ctx.font = '900 116px Orbitron, Arial Black, sans-serif';
-  ctx.fillText(String(d.ovr), 72, 180);
+  ctx.fillText(String(d.ovr), 72, 198);
   ctx.fillStyle = '#cbd5e1';
   ctx.font = '800 28px Orbitron, sans-serif';
-  ctx.fillText(`OVR · RANK #${d.rankNum}`, 76, 224);
+  ctx.fillText(`OVR · RANK #${d.rankNum}`, 76, 240);
 
-  // Imperial Crown emblem on right
+  // Emblem on right
   ctx.textAlign = 'center';
-  ctx.fillStyle = d.rankColor || '#ffd700';
+  ctx.fillStyle = ct.c1;
   ctx.font = '900 72px sans-serif';
-  ctx.fillText(d.rankTier >= 14 ? '👑' : '⚔️', 555, 165);
+  ctx.fillText(d.rankNum <= 3 ? '👑' : (d.rankNum <= 15 ? '⚔️' : '🛡️'), 555, 182);
   ctx.font = '900 26px Orbitron, sans-serif';
-  ctx.fillText(d.rankName.toUpperCase(), 555, 218);
+  ctx.fillText(d.rankName.toUpperCase(), 555, 232);
 
   // Divider glow
   const divG = ctx.createLinearGradient(70, 0, 650, 0);
   divG.addColorStop(0, 'transparent');
-  divG.addColorStop(0.5, '#fde047');
+  divG.addColorStop(0.5, ct.c1);
   divG.addColorStop(1, 'transparent');
   ctx.fillStyle = divG;
-  ctx.fillRect(70, 290, 580, 3);
+  ctx.fillRect(70, 296, 580, 3);
 
   // Player Name & Org
-  ctx.fillStyle = '#f0abfc';
+  ctx.fillStyle = ct.c2;
   ctx.font = '800 24px Orbitron, sans-serif';
   ctx.fillText('THE MONGOLZ · GDG CS2 SERVER', 360, 365);
 
@@ -6431,7 +6496,7 @@ window.downloadHoloCardPng = function(dataObj) {
   ctx.font = '900 66px Orbitron, Arial Black, sans-serif';
   ctx.fillText(d.name.slice(0, 16), 360, 448);
 
-  ctx.fillStyle = '#fde047';
+  ctx.fillStyle = ct.c1;
   ctx.font = '800 30px Orbitron, sans-serif';
   ctx.fillText(`${d.elo.toLocaleString()} ELO  ·  ${d.bestMap}`, 360, 502);
 
@@ -6451,7 +6516,7 @@ window.downloadHoloCardPng = function(dataObj) {
     const ty = 556 + row * 124;
     ctx.fillStyle = 'rgba(15, 23, 42, 0.84)';
     ctx.fillRect(tx, ty, 276, 102);
-    ctx.strokeStyle = 'rgba(240, 168, 0, 0.35)';
+    ctx.strokeStyle = `${ct.c1}66`;
     ctx.lineWidth = 2;
     ctx.strokeRect(tx, ty, 276, 102);
 
@@ -6466,9 +6531,9 @@ window.downloadHoloCardPng = function(dataObj) {
 
   // Footer
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#fde047';
+  ctx.fillStyle = ct.c1;
   ctx.font = '800 22px Orbitron, sans-serif';
-  ctx.fillText('★ OFFICIAL 3D HOLOGRAPHIC CARD · SEASON 2026 ★', 360, 968);
+  ctx.fillText(ct.footer, 360, 968);
 
   const link = document.createElement('a');
   link.download = `themongolz-card-${d.name.replace(/[^a-zA-Z0-9_-]/g, '_')}.png`;
@@ -6518,13 +6583,13 @@ function renderTop3PodiumStage() {
   stage.innerHTML = `
     <div class="hof-head">
       <span>🏛️ ИХ ХААДЫН АЛТАН ТАНХИМ — TOP 3 PODIUM</span>
-      <span class="hof-hint">🃏 Карт дээр дарж 3D Holo Карт нээнэ үү</span>
+      <span class="hof-hint">🥇 #1–3 Алтан · 🥈 #4–15 Мөнгөн · 🥉 #16–50 Хүрэл 3D Карт</span>
     </div>
     <div class="hof-podium-grid">
       ${order.map(p => {
         const safeJs = p.name.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         return `
-          <div class="hof-podium-card is-pos-${p.pos}" onclick="openHoloCardModal('${safeJs}')">
+          <div class="hof-podium-card is-pos-${p.pos}" onclick="openHoloCardModal('${safeJs}', ${p.pos})">
             ${p.pos === 1 ? '<div class="hof-spotlight"></div><div class="hof-float-crown">👑</div>' : ''}
             <div class="hof-pos-pill">${medals[p.pos]}</div>
             <div class="hof-svg">${rankSvg}</div>

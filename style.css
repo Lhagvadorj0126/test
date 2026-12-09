@@ -10639,3 +10639,134 @@ body.owner-hud-visible .cs2-hunt-hud {
     padding: 6px 8px;
   }
 }
+
+/* Tiered 3D Holo Cards: Gold (#1-#3), Silver (#4-#15), Bronze (#16-#50), Standard (#51+) */
+.holo-edition-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fde047;
+}
+
+/* 🥇 GOLD (#1-#3) */
+.holo-card.is-gold-card {
+  background: linear-gradient(135deg, #fffbeb, #fde047 28%, #f59e0b 65%, #fbbf24);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.72), 0 0 36px rgba(253, 224, 71, 0.42);
+}
+.holo-card.is-gold-card .holo-inner {
+  background: linear-gradient(160deg, #1b1304 0%, #2a1c06 50%, #090703 100%);
+}
+.holo-card.is-gold-card .holo-edition-pill {
+  background: rgba(253, 224, 71, 0.18);
+  border-color: rgba(253, 224, 71, 0.65);
+  color: #fde047;
+}
+
+/* 🥈 SILVER (#4-#15) */
+.holo-card.is-silver-card {
+  background: linear-gradient(135deg, #ffffff, #cbd5e1 35%, #94a3b8 68%, #e2e8f0);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.68), 0 0 28px rgba(203, 213, 225, 0.34);
+}
+.holo-card.is-silver-card .holo-inner {
+  background: linear-gradient(160deg, #0d1526 0%, #19243b 52%, #070b14 100%);
+}
+.holo-card.is-silver-card .holo-ovr-num {
+  background: linear-gradient(180deg, #ffffff, #e2e8f0 62%, #94a3b8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.holo-card.is-silver-card .holo-edition-pill,
+.holo-card.is-silver-card .holo-rank-pill,
+.holo-card.is-silver-card .holo-elo-line,
+.holo-card.is-silver-card .holo-footer {
+  color: #e2e8f0;
+  border-color: rgba(226, 232, 240, 0.45);
+}
+.holo-card.is-silver-card .holo-org {
+  color: #93c5fd;
+}
+
+/* 🥉 BRONZE (#16-#50) */
+.holo-card.is-bronze-card {
+  background: linear-gradient(135deg, #fed7aa, #cd7f32 42%, #9a3412 75%, #fdba74);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.68), 0 0 26px rgba(205, 127, 50, 0.36);
+}
+.holo-card.is-bronze-card .holo-inner {
+  background: linear-gradient(160deg, #1b0f08 0%, #2a170c 52%, #0a0604 100%);
+}
+.holo-card.is-bronze-card .holo-ovr-num {
+  background: linear-gradient(180deg, #ffedd5, #fdba74 58%, #cd7f32);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.holo-card.is-bronze-card .holo-edition-pill,
+.holo-card.is-bronze-card .holo-rank-pill,
+.holo-card.is-bronze-card .holo-elo-line,
+.holo-card.is-bronze-card .holo-footer {
+  color: #fdba74;
+  border-color: rgba(253, 186, 116, 0.48);
+}
+.holo-card.is-bronze-card .holo-org {
+  color: #fb923c;
+}
+
+/* ⚔️ STANDARD (#51+) */
+.holo-card.is-standard-card {
+  background: linear-gradient(135deg, #64748b, #334155 55%, #475569);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+}
+.holo-card.is-standard-card .holo-inner {
+  background: linear-gradient(160deg, #0b101d 0%, #111827 52%, #060911 100%);
+}
+.holo-card.is-standard-card .holo-ovr-num {
+  background: linear-gradient(180deg, #e2e8f0, #94a3b8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.holo-card.is-standard-card .holo-edition-pill,
+.holo-card.is-standard-card .holo-rank-pill,
+.holo-card.is-standard-card .holo-elo-line,
+.holo-card.is-standard-card .holo-footer {
+  color: #94a3b8;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+/* Top 15 Table Card Buttons */
+.lb-card-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(15, 23, 42, 0.85);
+  color: #e2e8f0;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+.lb-card-pill:hover {
+  transform: scale(1.06);
+  filter: brightness(1.15);
+}
+.lb-card-pill.is-gold {
+  background: rgba(253, 224, 71, 0.18);
+  border-color: rgba(253, 224, 71, 0.65);
+  color: #fde047;
+}
+.lb-card-pill.is-silver {
+  background: rgba(226, 232, 240, 0.14);
+  border-color: rgba(203, 213, 225, 0.55);
+  color: #f1f5f9;
+}
+.lb-card-pill.is-bronze {
+  background: rgba(205, 127, 50, 0.2);
+  border-color: rgba(253, 186, 116, 0.55);
+  color: #fdba74;
+}
