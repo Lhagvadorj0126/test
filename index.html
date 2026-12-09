@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261207c" />
+  <link rel="stylesheet" href="style.css?v=20261209a" />
 </head>
 <body>
 
@@ -177,6 +177,25 @@
 
 <!-- ===== HERO (HOME PAGE) ===== -->
 <section class="hero page-section active" id="hero" data-page-id="home">
+  <!-- BLAST / Major Broadcast Live Esports Ticker -->
+  <div class="esports-live-ticker" id="esportsLiveTicker">
+    <div class="elt-badge"><span class="elt-dot"></span>MAJOR LIVE</div>
+    <div class="elt-track-wrap">
+      <div class="elt-track">
+        <span>🔥 LIVE 5v5: <strong>Team bLitz 11–9 Team Senzu</strong> (de_mirage)</span>
+        <span>👑 TOP 1 ИХ ХААН: <strong>bLitz</strong> · 62,000 ELO · 72% HS</span>
+        <span>🏆 1 САРЫН ЦОМ: <strong>8 Клан Playoff</strong> · Шагналын сан 500,000 MZ</span>
+        <span>⚡ 45 СЕРВЕР ОНЛАЙН: <strong>16ms УБ Node</strong> · 128-Tick · Skin Changer</span>
+        <span>🃏 ШИНЭ: <strong>3D Holographic Тоглогчийн Картаа</strong> PNG зургаар татаж ав!</span>
+        <span>🔥 LIVE 5v5: <strong>Team bLitz 11–9 Team Senzu</strong> (de_mirage)</span>
+        <span>👑 TOP 1 ИХ ХААН: <strong>bLitz</strong> · 62,000 ELO · 72% HS</span>
+        <span>🏆 1 САРЫН ЦОМ: <strong>8 Клан Playoff</strong> · Шагналын сан 500,000 MZ</span>
+        <span>⚡ 45 СЕРВЕР ОНЛАЙН: <strong>16ms УБ Node</strong> · 128-Tick · Skin Changer</span>
+        <span>🃏 ШИНЭ: <strong>3D Holographic Тоглогчийн Картаа</strong> PNG зургаар татаж ав!</span>
+      </div>
+    </div>
+    <button type="button" class="elt-sfx-btn active" id="uiSfxToggleBtn" onclick="toggleUiSfx()" title="CS2 UI дуу асаах/унтраах">🔊 UI Дуу</button>
+  </div>
   <div class="hero-bg">
     <div class="hero-grid"></div>
     <div class="hero-particles" id="particles"></div>
@@ -1178,6 +1197,10 @@
       </div>
       <div class="mr-ladder-grid" id="mongolRanksGrid"></div>
     </div>
+
+    <!-- 🏆 Hall of Fame — 3D TOP 3 Imperial Podium Stage -->
+    <div class="hof-podium-section" id="top3PodiumStage"></div>
+
     <div class="lb-search-bar">
       <div class="lb-search-input-wrap">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
@@ -1860,6 +1883,20 @@
     <!-- Top Player Identity + Mongol Rank Progress Card -->
     <div class="prof-hero-card" id="profHeroCard"></div>
 
+    <!-- 🃏 3D Holographic Player Trading Card Showcase -->
+    <div class="prof-holo-showcase" id="profHoloShowcase">
+      <div class="phs-left">
+        <div class="phs-tag">🃏 3D HOLOGRAPHIC ESPORTS CARD</div>
+        <h3 class="phs-title">Таны Алтан Тоглогчийн Карт</h3>
+        <p class="phs-desc">Хулганаар дээгүүр нь гүйлгэж <strong>3D Holo туяаг</strong> хараад, өөрийн картаа өндөр чанартай <strong>PNG зургаар татаж</strong> Instagram Story эсвэл Discord дээр хуваалцаарай!</p>
+        <div class="phs-actions">
+          <button type="button" class="cw-btn-gold" onclick="downloadHoloCardPng(currentProfileHoloData)">📸 PNG Зургаар Татах (HD)</button>
+          <button type="button" class="cw-btn-outline" onclick="openHoloCardModal(currentProfileHoloData.name)">🔍 Бүтэн Дэлгэцээр Харах</button>
+        </div>
+      </div>
+      <div class="phs-card-wrap" id="profHoloCardMount"></div>
+    </div>
+
     <!-- 4-Card Personal Dashboard -->
     <div class="prof-grid">
       <div class="prof-card">
@@ -2234,7 +2271,20 @@
   </div>
 </div>
 
-<script src="app.js?v=20261207c"></script>
-<script src="mz-upgrade.js?v=20261207c"></script>
+<!-- ===== 3D HOLOGRAPHIC PLAYER CARD MODAL ===== -->
+<div class="mz-modal" id="holoCardModal" onclick="if(event.target===this)closeHoloCardModal()">
+  <div class="mz-modal-box holo-modal-box">
+    <button type="button" class="mz-modal-close" onclick="closeHoloCardModal()">✕</button>
+    <div class="mz-modal-title"><span>🃏 3D HOLOGRAPHIC ESPORTS CARD</span></div>
+    <div class="holo-modal-stage" id="holoModalStage"></div>
+    <div class="holo-modal-actions">
+      <button type="button" class="cw-btn-gold" id="holoModalDownloadBtn">📸 PNG Зургаар Татах (HD)</button>
+      <button type="button" class="cw-btn-outline" id="holoModalProfileBtn">📊 Дэлгэрэнгүй Профайл</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js?v=20261209a"></script>
+<script src="mz-upgrade.js?v=20261209a"></script>
 </body>
 </html>

@@ -10149,3 +10149,493 @@ body.owner-hud-visible .cs2-hunt-hud {
     grid-template-columns: 60px 1fr 60px;
   }
 }
+
+
+/* ===================== LUXURY PACK: ESPORTS TICKER, TOP 3 PODIUM & 3D HOLO CARD ===================== */
+
+/* 1. BLAST / Major Live Esports Broadcast Ticker */
+.esports-live-ticker {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(8, 12, 26, 0.86);
+  border: 1px solid rgba(240, 168, 0, 0.34);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+}
+
+.elt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.25), rgba(240, 168, 0, 0.22));
+  border: 1px solid rgba(248, 113, 113, 0.55);
+  color: #fecaca;
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  flex-shrink: 0;
+}
+
+.elt-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+  animation: pulse 1.3s ease-in-out infinite;
+}
+
+.elt-track-wrap {
+  flex: 1;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.elt-track {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  width: max-content;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  white-space: nowrap;
+  animation: mzTickerScroll 34s linear infinite;
+}
+
+.esports-live-ticker:hover .elt-track {
+  animation-play-state: paused;
+}
+
+.elt-track strong {
+  color: #fde047;
+  font-weight: 800;
+}
+
+@keyframes mzTickerScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.elt-sfx-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 23, 42, 0.85);
+  color: #94a3b8;
+  font-size: 0.68rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.elt-sfx-btn.active {
+  border-color: rgba(74, 222, 128, 0.5);
+  background: rgba(34, 197, 94, 0.14);
+  color: #86efac;
+}
+
+/* 2. Hall of Fame — 3D TOP 3 Imperial Podium Stage */
+.hof-podium-section {
+  margin-bottom: 22px;
+  padding: 18px 20px 22px;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(240, 168, 0, 0.14), rgba(10, 14, 28, 0.92) 68%);
+  border: 1px solid rgba(240, 168, 0, 0.34);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+}
+
+.hof-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #fde047;
+}
+
+.hof-hint {
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.hof-podium-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.14fr 1fr;
+  align-items: end;
+  gap: 14px;
+}
+
+.hof-podium-card {
+  position: relative;
+  padding: 18px 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(7, 10, 22, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.hof-podium-card:hover {
+  transform: translateY(-6px);
+}
+
+.hof-podium-card.is-pos-1 {
+  padding-top: 28px;
+  padding-bottom: 22px;
+  border-color: rgba(255, 215, 0, 0.78);
+  background: linear-gradient(160deg, rgba(240, 168, 0, 0.16), rgba(217, 70, 239, 0.12) 48%, rgba(7, 10, 22, 0.96));
+  box-shadow: 0 0 34px rgba(240, 168, 0, 0.25), 0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+.hof-podium-card.is-pos-2 {
+  border-color: rgba(203, 213, 225, 0.5);
+}
+
+.hof-podium-card.is-pos-3 {
+  border-color: rgba(205, 127, 50, 0.55);
+}
+
+.hof-spotlight {
+  position: absolute;
+  inset: -40% 10% auto;
+  height: 140px;
+  background: radial-gradient(ellipse at center, rgba(253, 224, 71, 0.35), transparent 72%);
+  pointer-events: none;
+}
+
+.hof-float-crown {
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+  animation: hofCrownFloat 2.4s ease-in-out infinite;
+}
+
+@keyframes hofCrownFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.hof-pos-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 900;
+  color: #fde047;
+  margin-bottom: 8px;
+}
+
+.hof-svg {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.hof-name {
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: #fff;
+}
+
+.hof-main-stat {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 900;
+  color: #fde047;
+  margin: 4px 0 10px;
+}
+
+.hof-sub-stats {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+  color: #94a3b8;
+  margin-bottom: 10px;
+}
+
+.hof-sub-stats strong {
+  color: #e2e8f0;
+}
+
+.hof-card-cta {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 8px;
+  background: rgba(240, 168, 0, 0.14);
+  border: 1px solid rgba(240, 168, 0, 0.35);
+  color: #fde047;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+/* 3. 3D Holographic Esports Player Trading Card */
+.prof-holo-showcase {
+  display: grid;
+  grid-template-columns: 1.15fr auto;
+  align-items: center;
+  gap: 24px;
+  margin: 22px 0;
+  padding: 22px 24px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(88, 28, 135, 0.24));
+  border: 1px solid rgba(240, 168, 0, 0.35);
+}
+
+.phs-tag {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(240, 168, 0, 0.16);
+  border: 1px solid rgba(240, 168, 0, 0.45);
+  color: #fde047;
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.phs-title {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+  color: #fff;
+}
+
+.phs-desc {
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  line-height: 1.55;
+}
+
+.phs-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.holo-card {
+  --hx: 50%;
+  --hy: 50%;
+  position: relative;
+  width: 280px;
+  border-radius: 20px;
+  padding: 3px;
+  background: linear-gradient(135deg, #fde047, #d946ef 48%, #38bdf8 82%, #f59e0b);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65), 0 0 28px rgba(240, 168, 0, 0.25);
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out;
+  overflow: hidden;
+  user-select: none;
+}
+
+.holo-foil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--hx) var(--hy), rgba(255, 255, 255, 0.32), rgba(217, 70, 239, 0.18) 28%, rgba(56, 189, 248, 0.14) 52%, transparent 72%);
+  mix-blend-mode: color-dodge;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.holo-glare {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(115deg, transparent 36%, rgba(255, 255, 255, 0.24) 48%, rgba(253, 224, 71, 0.18) 52%, transparent 64%);
+  transform: translate3d(calc((var(--hx) - 50%) * 0.4), calc((var(--hy) - 50%) * 0.4), 0);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.holo-inner {
+  position: relative;
+  z-index: 2;
+  border-radius: 17px;
+  padding: 16px 16px 14px;
+  background: linear-gradient(160deg, #0b1024 0%, #16102f 52%, #070a14 100%);
+  color: #fff;
+}
+
+.holo-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.holo-ovr-num {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(180deg, #fffbeb, #fde047 65%, #f59e0b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.holo-ovr-lbl {
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: #94a3b8;
+  font-weight: 800;
+}
+
+.holo-rank-pill {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(240, 168, 0, 0.2);
+  border: 1px solid rgba(253, 224, 71, 0.5);
+  color: #fde047;
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 900;
+}
+
+.holo-emblem-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.holo-tier-lbl {
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.holo-identity {
+  text-align: center;
+  padding: 10px 0;
+  border-top: 1px solid rgba(253, 224, 71, 0.22);
+  border-bottom: 1px solid rgba(253, 224, 71, 0.22);
+  margin-bottom: 12px;
+}
+
+.holo-org {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #f0abfc;
+}
+
+.holo-name {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 900;
+  color: #fff;
+  margin: 2px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.holo-elo-line {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fde047;
+}
+
+.holo-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.holo-stat {
+  padding: 7px 4px;
+  border-radius: 9px;
+  background: rgba(2, 6, 23, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.holo-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  color: #4ade80;
+}
+
+.holo-stat span {
+  font-size: 0.58rem;
+  font-weight: 800;
+  color: #94a3b8;
+  letter-spacing: 0.06em;
+}
+
+.holo-footer {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 0.56rem;
+  font-weight: 800;
+  color: rgba(253, 224, 71, 0.78);
+  letter-spacing: 0.06em;
+}
+
+.holo-modal-box {
+  max-width: 420px !important;
+  text-align: center;
+}
+
+.holo-modal-stage {
+  display: flex;
+  justify-content: center;
+  padding: 14px 0 18px;
+}
+
+.holo-modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 820px) {
+  .hof-podium-grid,
+  .prof-holo-showcase {
+    grid-template-columns: 1fr;
+  }
+  .hof-podium-card.is-pos-1 {
+    order: -1;
+  }
+  .phs-card-wrap {
+    display: flex;
+    justify-content: center;
+  }
+  .esports-live-ticker {
+    border-radius: 12px;
+    padding: 6px 8px;
+  }
+}
