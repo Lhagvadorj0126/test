@@ -10770,3 +10770,198 @@ body.owner-hud-visible .cs2-hunt-hud {
   border-color: rgba(253, 186, 116, 0.55);
   color: #fdba74;
 }
+
+
+/* ===================== TIERED CARD REWARDS SHOWCASE & CLAIM ===================== */
+
+.card-rewards-section {
+  margin-bottom: 22px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(10, 14, 28, 0.94), rgba(30, 20, 48, 0.72));
+  border: 1px solid rgba(253, 224, 71, 0.28);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.crs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.crs-title {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: #fde047;
+}
+
+.crs-sub {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  margin-top: 3px;
+}
+
+.crs-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(240, 168, 0, 0.45);
+  font-size: 0.76rem;
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+
+.crs-timer-pill strong {
+  font-family: var(--font-display);
+  color: #4ade80;
+  font-size: 0.82rem;
+}
+
+.crs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.crs-card {
+  display: flex;
+  flex-direction: column;
+  padding: 15px 16px;
+  border-radius: 14px;
+  background: rgba(8, 12, 24, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.crs-card:hover {
+  transform: translateY(-3px);
+}
+
+.crs-card.is-gold {
+  border-color: rgba(253, 224, 71, 0.65);
+  background: linear-gradient(155deg, rgba(253, 224, 71, 0.12), rgba(15, 11, 4, 0.94));
+  box-shadow: 0 0 22px rgba(253, 224, 71, 0.14);
+}
+
+.crs-card.is-silver {
+  border-color: rgba(203, 213, 225, 0.55);
+  background: linear-gradient(155deg, rgba(226, 232, 240, 0.1), rgba(10, 15, 28, 0.94));
+}
+
+.crs-card.is-bronze {
+  border-color: rgba(205, 127, 50, 0.6);
+  background: linear-gradient(155deg, rgba(205, 127, 50, 0.14), rgba(18, 10, 6, 0.94));
+}
+
+.crs-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.crs-badge {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: #fff;
+}
+
+.crs-card.is-gold .crs-badge { color: #fde047; }
+.crs-card.is-silver .crs-badge { color: #e2e8f0; }
+.crs-card.is-bronze .crs-badge { color: #fdba74; }
+
+.crs-range {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: #cbd5e1;
+}
+
+.crs-main-prize {
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.crs-perks {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.76rem;
+  color: #cbd5e1;
+  flex: 1;
+}
+
+.crs-claim-btn {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: none;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.crs-claim-btn.is-gold {
+  background: linear-gradient(135deg, #fde047, #f59e0b);
+  color: #09090b;
+}
+
+.crs-claim-btn.is-silver {
+  background: linear-gradient(135deg, #f8fafc, #94a3b8);
+  color: #09090b;
+}
+
+.crs-claim-btn.is-bronze {
+  background: linear-gradient(135deg, #fdba74, #cd7f32);
+  color: #09090b;
+}
+
+.crs-claim-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.crs-claim-btn:disabled {
+  background: rgba(30, 41, 59, 0.85);
+  color: #94a3b8;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: not-allowed;
+}
+
+.holo-modal-reward-bar {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(240, 168, 0, 0.12);
+  border: 1px solid rgba(240, 168, 0, 0.35);
+  color: #fef08a;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+@media (max-width: 820px) {
+  .crs-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -4029,9 +4029,13 @@ async function fetchGlobalSiteConfig() {
       arenaLocked: typeof remote.arenaLocked === 'boolean' ? remote.arenaLocked : localCfg.arenaLocked,
       arenaMode: remote.arenaMode || localCfg.arenaMode,
       arenaKey: remote.arenaKey || localCfg.arenaKey,
-      whitelist: Array.isArray(remote.whitelist) ? remote.whitelist : localCfg.whitelist
+      whitelist: Array.isArray(remote.whitelist) ? remote.whitelist : localCfg.whitelist,
+      rankSeason: typeof remote.rankSeason === 'number' ? remote.rankSeason : (localCfg.rankSeason || 1)
     };
     saveOwnerConfig(merged);
+
+    if (typeof renderCardRewardsShowcase === 'function') renderCardRewardsShowcase();
+    if (typeof syncOwnerSeasonBadge === 'function') syncOwnerSeasonBadge();
 
     // Apply weather, banner, arena lock & approved sponsor ads globally
     if (merged.weather && typeof setManualWeather === 'function' && merged.weather !== ubWeatherMode) {
@@ -4073,6 +4077,7 @@ async function pushGlobalSiteConfigToGitHub(showSuccessToast = false) {
     arenaMode: cfg.arenaMode || 'vip_or_key',
     arenaKey: cfg.arenaKey || 'MZPOV2026',
     whitelist: Array.isArray(cfg.whitelist) ? cfg.whitelist : [],
+    rankSeason: cfg.rankSeason || 1,
     approvedAds: approvedAds.slice(0, 8),
     updatedAt: new Date().toISOString()
   };
@@ -6398,12 +6403,44 @@ function bindHoloCardTilt(rootEl) {
 window.openHoloCardModal = function(playerName, forcedRankNum) {
   const modal = document.getElementById('holoCardModal');
   const stage = document.getElementById('holoModalStage');
+  const rewardBar = document.getElementById('holoModalRewardBar');
+  const claimBtn = document.getElementById('holoModalClaimBtn');
   const dlBtn = document.getElementById('holoModalDownloadBtn');
   const profBtn = document.getElementById('holoModalProfileBtn');
   if (!modal || !stage) return;
   const data = buildHoloPlayerData(playerName, forcedRankNum);
   stage.innerHTML = renderHoloCardHtml(data);
   bindHoloCardTilt(stage);
+
+  const tierKey = data.cardTier?.key || 'standard';
+  const reward = typeof CARD_TIER_REWARDS !== 'undefined' ? CARD_TIER_REWARDS[tierKey] : null;
+  const seasonNum = typeof getCurrentRankSeason === 'function' ? getCurrentRankSeason() : 1;
+  const alreadyClaimed = typeof isCardRewardClaimedThisSeason === 'function' ? isCardRewardClaimedThisSeason() : false;
+
+  if (rewardBar) {
+    if (reward) {
+      rewardBar.style.display = 'block';
+      rewardBar.innerHTML = `🎁 <strong>${data.cardTier.badge} БЭЛЭГ (Улирал #${seasonNum}):</strong> ${reward.summary} <small style="display:block;color:#94a3b8;margin-top:2px">Улиралд зөвхөн 1 удаа · Rank Reset хийхэд дахин байр эзлээд авна</small>`;
+    } else {
+      rewardBar.style.display = 'block';
+      rewardBar.innerHTML = `⚔️ TOP 50-д орж <strong>🥉 Хүрэл (5,000 MZ)</strong>, TOP 15-д <strong>🥈 Мөнгөн (7 хоног VIP + 10,000 MZ)</strong>, TOP 3-т <strong>🥇 Алтан (1 сар VIP+ + 15,000 MZ)</strong> бэлэг нээгээрэй!`;
+    }
+  }
+  if (claimBtn) {
+    if (!reward) {
+      claimBtn.style.display = 'none';
+    } else {
+      claimBtn.style.display = 'inline-flex';
+      claimBtn.disabled = alreadyClaimed;
+      claimBtn.textContent = alreadyClaimed ? '✅ Энэ улирлын бэлгээ авсан' : `🎁 Бэлгээ Авах (${reward.shortLabel})`;
+      claimBtn.onclick = () => {
+        if (claimCardTierReward(tierKey, data.name)) {
+          openHoloCardModal(data.name, data.rankNum);
+        }
+      };
+    }
+  }
+
   if (dlBtn) dlBtn.onclick = () => downloadHoloCardPng(data);
   if (profBtn) {
     profBtn.onclick = () => {
@@ -6635,4 +6672,282 @@ window.addEventListener('DOMContentLoaded', () => {
   }
   renderTop3PodiumStage();
   renderProfileHoloCard();
+  renderCardRewardsShowcase();
+  syncOwnerSeasonBadge();
+  startCardRewardCountdown();
 });
+
+
+// ===================== 26. TIERED CARD REWARDS (1x PER RANK RESET SEASON) + COUNTDOWN =====================
+const MZ_CARD_REWARDS_KEY = 'mz_card_rewards_claimed_v1';
+
+const CARD_TIER_REWARDS = {
+  gold: {
+    key: 'gold',
+    rankRange: '#1 – #3',
+    badge: '🥇 АЛТАН КАРТ',
+    shortLabel: '1 сар VIP+ & 15k MZ',
+    coins: 15000,
+    vipId: 'vip_plus',
+    vipName: 'VIP+',
+    vipEmoji: '💎',
+    vipColor: '#a855f7',
+    vipDuration: '1 сар (30 хоног)',
+    summary: '💎 1 сарын VIP+ эрх + 🪙 15,000 MZ Coin',
+    perks: ['💎 1 сарын VIP+ эрх (Бүх сервер)', '🪙 +15,000 MZ Coin бэлэг', '👑 Алтан 3D Holo Карт & PNG']
+  },
+  silver: {
+    key: 'silver',
+    rankRange: '#4 – #15',
+    badge: '🥈 МӨНГӨН КАРТ',
+    shortLabel: '7 хоног VIP & 10k MZ',
+    coins: 10000,
+    vipId: 'vip',
+    vipName: 'VIP',
+    vipEmoji: '⭐',
+    vipColor: '#38bdf8',
+    vipDuration: '7 хоног',
+    summary: '⭐ 7 хоногийн VIP эрх + 🪙 10,000 MZ Coin',
+    perks: ['⭐ 7 хоногийн VIP эрх', '🪙 +10,000 MZ Coin бэлэг', '🥈 Мөнгөн 3D Holo Карт & PNG']
+  },
+  bronze: {
+    key: 'bronze',
+    rankRange: '#16 – #50',
+    badge: '🥉 ХҮРЭЛ КАРТ',
+    shortLabel: '5,000 MZ Coin',
+    coins: 5000,
+    vipId: null,
+    vipName: null,
+    vipEmoji: null,
+    vipColor: null,
+    vipDuration: null,
+    summary: '🪙 5,000 MZ Coin бэлэг',
+    perks: ['🪙 +5,000 MZ Coin бэлэг', '🥉 Хүрэл 3D Holo Карт & PNG', '⚔️ TOP 15 руу ахиж VIP нээх']
+  }
+};
+
+function getCurrentRankSeason() {
+  try {
+    if (typeof getOwnerConfig === 'function') {
+      const cfg = getOwnerConfig();
+      return Math.max(1, parseInt(cfg.rankSeason, 10) || 1);
+    }
+  } catch (e) {}
+  return 1;
+}
+
+function getClaimedCardRewardsMap() {
+  try {
+    return JSON.parse(localStorage.getItem(MZ_CARD_REWARDS_KEY) || '{}') || {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function isCardRewardClaimedThisSeason() {
+  const season = getCurrentRankSeason();
+  const map = getClaimedCardRewardsMap();
+  return !!map[`season_${season}`];
+}
+
+function getClaimedRecordThisSeason() {
+  const season = getCurrentRankSeason();
+  const map = getClaimedCardRewardsMap();
+  return map[`season_${season}`] || null;
+}
+
+window.claimCardTierReward = function(tierKey, playerName) {
+  const reward = CARD_TIER_REWARDS[tierKey];
+  if (!reward) return false;
+  const season = getCurrentRankSeason();
+  const map = getClaimedCardRewardsMap();
+  const sKey = `season_${season}`;
+
+  if (map[sKey]) {
+    if (typeof showToast === 'function') {
+      showToast('info', '✅', `Улирал #${season}-ийн картын бэлгээ авсан байна!`, 'Зөвхөн 1 удаа авна — Rank Reset хийгдэхэд дахин байр эзлээд шинээр бэлгээ аваарай.', 4200);
+    }
+    return false;
+  }
+
+  // Grant MZ Coins
+  if (typeof mzBalance !== 'undefined') {
+    mzBalance += reward.coins;
+    if (typeof updateMzWalletUI === 'function') updateMzWalletUI();
+  }
+
+  // Grant VIP / VIP+ Rank if Gold or Silver
+  if (reward.vipId) {
+    if (typeof activeRankId !== 'undefined') activeRankId = reward.vipId;
+    if (typeof currentRank !== 'undefined') {
+      currentRank = {
+        id: reward.vipId,
+        name: reward.vipName,
+        emoji: reward.vipEmoji,
+        color: reward.vipColor,
+        durationText: reward.vipDuration
+      };
+    }
+    const rankText = document.getElementById('userRankText');
+    if (rankText) rankText.textContent = `${reward.vipName} (${reward.vipDuration})`;
+    const shopRankEl = document.getElementById('shopCurrentRank');
+    if (shopRankEl) shopRankEl.innerHTML = `<span style="color:${reward.vipColor};font-weight:800">${reward.vipEmoji} ${reward.vipName}</span> · ${reward.vipDuration} (Картын бэлэг)`;
+    if (typeof updateVipColorLockUI === 'function') updateVipColorLockUI();
+    if (typeof renderExactRanksShop === 'function') renderExactRanksShop();
+  }
+
+  if (typeof ownedItems !== 'undefined' && Array.isArray(ownedItems)) {
+    ownedItems.unshift(`${reward.badge} Бэлэг (Улирал #${season}): ${reward.summary}`);
+    if (typeof renderOwnedStrip === 'function') renderOwnedStrip();
+  }
+
+  map[sKey] = {
+    tier: tierKey,
+    badge: reward.badge,
+    summary: reward.summary,
+    player: playerName || (window.steamUser && window.steamUser.name) || 'Тоглогч',
+    claimedAt: new Date().toISOString()
+  };
+  try { localStorage.setItem(MZ_CARD_REWARDS_KEY, JSON.stringify(map)); } catch (e) {}
+
+  playCs2UiTone(1046, 0.11, 0.055, 'triangle');
+  setTimeout(() => playCs2UiTone(1318, 0.14, 0.05, 'triangle'), 90);
+
+  if (typeof showToast === 'function') {
+    showToast('gold', '🎁', `${reward.badge} бэлэг амжилттай авлаа!`, `${reward.summary} · Улирал #${season} (Дараагийн Rank Reset хүртэл 1 удаа)`, 5000);
+  }
+  if (typeof pushLiveDrop === 'function') {
+    const who = playerName || (window.steamUser && window.steamUser.name) || 'Тоглогч';
+    pushLiveDrop(`🎁 <strong>${escLbText(who)}</strong> ${reward.badge}-ийн бэлэг (${reward.shortLabel}) авлаа!`);
+  }
+
+  renderCardRewardsShowcase();
+  updateProfileClaimButtonUI();
+  return true;
+};
+
+window.claimCurrentHoloCardReward = function() {
+  const d = currentProfileHoloData || buildHoloPlayerData((window.steamUser && window.steamUser.name) || 'bLitz');
+  const tierKey = d.cardTier?.key;
+  if (!tierKey || !CARD_TIER_REWARDS[tierKey]) {
+    if (typeof showToast === 'function') {
+      showToast('info', '⚔️', 'TOP 50-д орж бэлгээ нээгээрэй!', 'Хүрэл (#16–50), Мөнгөн (#4–15), Алтан (#1–3) карттай тоглогчид бэлэг авна.', 3600);
+    }
+    return;
+  }
+  claimCardTierReward(tierKey, d.name);
+};
+
+function updateProfileClaimButtonUI() {
+  const btn = document.getElementById('profClaimCardRewardBtn');
+  if (!btn) return;
+  const d = currentProfileHoloData;
+  const tierKey = d?.cardTier?.key;
+  const reward = tierKey ? CARD_TIER_REWARDS[tierKey] : null;
+  const claimed = isCardRewardClaimedThisSeason();
+  if (!reward) {
+    btn.textContent = '⚔️ TOP 50-д орж бэлэг нээх';
+    btn.disabled = true;
+  } else if (claimed) {
+    btn.textContent = '✅ Энэ улирлын бэлгээ авсан';
+    btn.disabled = true;
+  } else {
+    btn.textContent = `🎁 Бэлгээ Авах (${reward.shortLabel})`;
+    btn.disabled = false;
+  }
+}
+
+function renderCardRewardsShowcase() {
+  const box = document.getElementById('cardRewardsShowcase');
+  if (!box) return;
+  const season = getCurrentRankSeason();
+  const claimedRec = getClaimedRecordThisSeason();
+  const myData = currentProfileHoloData || buildHoloPlayerData((window.steamUser && window.steamUser.name) || 'bLitz');
+  const myTierKey = myData.cardTier?.key || 'bronze';
+
+  box.innerHTML = `
+    <div class="crs-header">
+      <div>
+        <div class="crs-title">🎁 КАРТЫН ШАГНАЛЫН САН · УЛИРАЛ #${season}</div>
+        <div class="crs-sub">Улирал бүрд <strong>зөвхөн 1 удаа</strong> авна · <strong>Rank Reset</strong> хийгдэхэд дахин байр эзлээд шинээр бэлгээ авна!</div>
+      </div>
+      <div class="crs-timer-pill">
+        <span>⏳ Rank Reset хүртэл:</span>
+        <strong id="cardRewardCountdown">--ө --ц --м --с</strong>
+      </div>
+    </div>
+
+    <div class="crs-grid">
+      ${['gold', 'silver', 'bronze'].map(k => {
+        const r = CARD_TIER_REWARDS[k];
+        const isMyTier = myTierKey === k;
+        const isClaimedThis = claimedRec && claimedRec.tier === k;
+        const disabled = !!claimedRec;
+        const btnTxt = isClaimedThis
+          ? '✅ Бэлгээ авсан (Rank Reset хүлээнэ)'
+          : (claimedRec ? '🔒 Энэ улиралд 1 удаа авсан' : `🎁 ${r.shortLabel} Авах`);
+        return `
+          <div class="crs-card is-${k} ${isMyTier ? 'is-my-tier' : ''}">
+            <div class="crs-card-top">
+              <span class="crs-badge">${r.badge}</span>
+              <span class="crs-range">${r.rankRange}</span>
+            </div>
+            <div class="crs-main-prize">${r.summary}</div>
+            <ul class="crs-perks">
+              ${r.perks.map(p => `<li>✓ ${p}</li>`).join('')}
+            </ul>
+            <button type="button" class="crs-claim-btn is-${k}" ${disabled ? 'disabled' : ''} onclick="claimCardTierReward('${k}')">
+              ${btnTxt}
+            </button>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+  updateProfileClaimButtonUI();
+}
+
+function startCardRewardCountdown() {
+  if (window._mzSeasonCountdownStarted) return;
+  window._mzSeasonCountdownStarted = true;
+  const tick = () => {
+    if (document.hidden) return;
+    const el = document.getElementById('cardRewardCountdown');
+    if (!el) return;
+    const now = new Date();
+    const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1, 0, 0, 0);
+    const diff = Math.max(0, nextMonth.getTime() - now.getTime());
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    el.textContent = `${d}ө ${String(h).padStart(2, '0')}ц ${String(m).padStart(2, '0')}м ${String(s).padStart(2, '0')}с`;
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+
+function syncOwnerSeasonBadge() {
+  const el = document.getElementById('ownerSeasonBadge');
+  if (el) el.textContent = `Улирал #${getCurrentRankSeason()}`;
+}
+
+window.ownerTriggerRankReset = function() {
+  if (typeof getOwnerConfig !== 'function' || typeof saveOwnerConfig !== 'function') return;
+  const curSeason = getCurrentRankSeason();
+  const nextSeason = curSeason + 1;
+  if (!confirm(`Улирал #${curSeason}-ийг хааж, Rank Reset хийн Улирал #${nextSeason}-ийг эхлүүлэх үү?\nБүх Алтан / Мөнгөн / Хүрэл карт эзэмшигчид шинэ улирлын бэлгээ дахин 1 удаа авах боломжтой болно.`)) {
+    return;
+  }
+  const cfg = getOwnerConfig();
+  cfg.rankSeason = nextSeason;
+  saveOwnerConfig(cfg);
+  syncOwnerSeasonBadge();
+  renderCardRewardsShowcase();
+  if (typeof pushGlobalSiteConfigToGitHub === 'function') {
+    pushGlobalSiteConfigToGitHub(false);
+  }
+  if (typeof showToast === 'function') {
+    showToast('gold', '🔄', `Rank Reset амжилттай! Улирал #${nextSeason} эхэллээ!`, 'Шинэ улирлын Алтан, Мөнгөн, Хүрэл картын бэлгүүд дахин нээгдлээ.', 4500);
+  }
+};
