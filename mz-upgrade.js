@@ -1511,12 +1511,28 @@ const TOP15_CONFIG = {
 
 let activeTop15Tab = 'kills';
 let activeTop15Search = '';
+let showTop50Expanded = false;
 
 const EXTENDED_RANKED_PLAYERS = [
   'DarkMeister', 'Techno', 'tikuak', 'maaRaa', 'Chinggis',
   'Kublai', 'Temujin', 'ArhanGai', 'Ganbold', 'Mongolchin',
-  'Baatar', 'Sukhbaa', 'kzGod_MN', 'BhopKing', 'TemujinKZ', 'AltaiFlyer'
+  'Baatar', 'Sukhbaa', 'kzGod_MN', 'BhopKing', 'TemujinKZ',
+  'AltaiFlyer', 'Nomad_AWP', 'SteppeKing', 'GobiSniper', 'UlaanClutch',
+  'KhangaiPro', 'Munkh_HS', 'Bayar_MN', 'Garid_CS2', 'Sodbayar99',
+  'Tuvshin_UB', 'Erdenebat', 'Khurel_Aim', 'Davaa_MZ', 'Orgil_GG',
+  'Amaraa_T', 'Boldoo_CT', 'Naran_PRO', 'Tsogt_AWP', 'Batzorig_MN'
 ];
+
+window.toggleShowTop50 = function() {
+  showTop50Expanded = !showTop50Expanded;
+  const btn = document.getElementById('lbShowTop50Btn');
+  if (btn) {
+    btn.textContent = showTop50Expanded
+      ? '▲ Зөвхөн TOP 15-ийг харах (Хураах)'
+      : '🥉 #16 – #50 Хүрэл Картын Тоглогчдыг Харах (▼ Дэлгэх)';
+  }
+  renderTop15Leaderboard();
+};
 
 function escLbText(str) {
   return String(str || '').replace(/[&<>"']/g, ch => (
@@ -1660,12 +1676,21 @@ function renderTop15Leaderboard() {
       statusEl.style.display = 'none';
       statusEl.innerHTML = '';
     }
-    tbody.innerHTML = top15Entries.map(entry => {
+    let html = top15Entries.map(entry => {
       const cutoffDivider = entry.idx === 10
         ? `<tr class="lb-cutoff-row"><td colspan="8">▲ TOP 1–10: 👑 ИХ ХААН ЦОЛНЫ БҮС · ▼ #11 БОЛОН ТҮҮНЭЭС ДООШ: ⚔️ ХААН</td></tr>`
         : '';
       return cutoffDivider + buildTop15RowHtml(entry.name, entry.idx, false, cfg, offset, kzMaps);
     }).join('');
+
+    if (showTop50Expanded) {
+      html += `<tr class="lb-cutoff-row"><td colspan="8">▼ #16 – #50: 🥉 ХҮРЭЛ КАРТЫН БҮС (5,000 MZ COIN БЭЛЭГ)</td></tr>`;
+      html += EXTENDED_RANKED_PLAYERS.map((name, i) => {
+        const rotatedName = EXTENDED_RANKED_PLAYERS[(i + offset) % EXTENDED_RANKED_PLAYERS.length];
+        return buildTop15RowHtml(rotatedName, 15 + i, true, cfg, offset, kzMaps);
+      }).join('');
+    }
+    tbody.innerHTML = html;
     return;
   }
 
@@ -6896,9 +6921,14 @@ function renderCardRewardsShowcase() {
             <ul class="crs-perks">
               ${r.perks.map(p => `<li>✓ ${p}</li>`).join('')}
             </ul>
-            <button type="button" class="crs-claim-btn is-${k}" ${disabled ? 'disabled' : ''} onclick="claimCardTierReward('${k}')">
-              ${btnTxt}
-            </button>
+            <div style="display:flex;gap:6px;margin-top:auto">
+              <button type="button" class="crs-claim-btn is-${k}" style="flex:1" ${disabled ? 'disabled' : ''} onclick="claimCardTierReward('${k}')">
+                ${btnTxt}
+              </button>
+              <button type="button" class="cw-btn-outline" style="padding:8px 10px;font-size:0.74rem;white-space:nowrap" onclick="openHoloCardModal('${k === 'gold' ? 'bLitz' : (k === 'silver' ? 'Techno4K' : 'DarkMeister')}', ${k === 'gold' ? 1 : (k === 'silver' ? 4 : 16)})" title="3D Картын загвар харах">
+                👁️ Карт
+              </button>
+            </div>
           </div>
         `;
       }).join('')}
