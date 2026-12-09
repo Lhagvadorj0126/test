@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261209a" />
+  <link rel="stylesheet" href="style.css?v=20261209b" />
 </head>
 <body>
 
@@ -2272,10 +2272,12 @@
 </div>
 
 <!-- ===== 3D HOLOGRAPHIC PLAYER CARD MODAL ===== -->
-<div class="mz-modal" id="holoCardModal" onclick="if(event.target===this)closeHoloCardModal()">
+<div class="mz-modal-backdrop" id="holoCardModal" onclick="if(event.target===this)closeHoloCardModal()">
   <div class="mz-modal-box holo-modal-box">
-    <button type="button" class="mz-modal-close" onclick="closeHoloCardModal()">✕</button>
-    <div class="mz-modal-title"><span>🃏 3D HOLOGRAPHIC ESPORTS CARD</span></div>
+    <div class="mz-modal-header">
+      <h3>🃏 3D HOLOGRAPHIC ESPORTS CARD</h3>
+      <button type="button" class="mz-modal-close" onclick="closeHoloCardModal()">✕</button>
+    </div>
     <div class="holo-modal-stage" id="holoModalStage"></div>
     <div class="holo-modal-actions">
       <button type="button" class="cw-btn-gold" id="holoModalDownloadBtn">📸 PNG Зургаар Татах (HD)</button>
@@ -2284,7 +2286,7 @@
   </div>
 </div>
 
-<script src="app.js?v=20261209a"></script>
-<script src="mz-upgrade.js?v=20261209a"></script>
+<script src="app.js?v=20261209b"></script>
+<script src="mz-upgrade.js?v=20261209b"></script>
 </body>
 </html>
