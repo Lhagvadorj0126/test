@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Cinzel+Decorative:wght@700;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261210c" />
+  <link rel="stylesheet" href="style.css?v=20261210d" />
 </head>
 <body>
 
@@ -1924,6 +1924,7 @@
         <p class="phs-desc">Хулганаар дээгүүр нь гүйлгэж <strong>3D Holo туяаг</strong> хараад, өөрийн картаа өндөр чанартай <strong>PNG зургаар татаж</strong> Instagram Story эсвэл Discord дээр хуваалцаарай!</p>
         <div class="phs-actions">
           <button type="button" class="cw-btn-gold" id="profClaimCardRewardBtn" onclick="claimCurrentHoloCardReward()">🎁 Картын Бэлгээ Авах</button>
+          <button type="button" class="cw-btn-outline" onclick="flipHoloCardIn('#profHoloCardMount')">🔄 Ар талыг харах</button>
           <button type="button" class="cw-btn-outline" onclick="downloadHoloCardPng(currentProfileHoloData)">📸 PNG Татах</button>
           <button type="button" class="cw-btn-outline" onclick="openHoloCardModal(currentProfileHoloData.name, currentProfileHoloData.rankNum)">🔍 Бүтэн Харах</button>
         </div>
@@ -2336,13 +2337,14 @@
     <div class="holo-modal-reward-bar" id="holoModalRewardBar"></div>
     <div class="holo-modal-actions">
       <button type="button" class="cw-btn-gold" id="holoModalClaimBtn">🎁 Картын Бэлгээ Авах</button>
+      <button type="button" class="cw-btn-outline" id="holoModalFlipBtn" onclick="flipHoloCardIn('#holoModalStage')">🔄 Ар талыг харах</button>
       <button type="button" class="cw-btn-outline" id="holoModalDownloadBtn">📸 PNG Татах</button>
       <button type="button" class="cw-btn-outline" id="holoModalProfileBtn">📊 Профайл</button>
     </div>
   </div>
 </div>
 
-<script src="app.js?v=20261210c"></script>
-<script src="mz-upgrade.js?v=20261210c"></script>
+<script src="app.js?v=20261210d"></script>
+<script src="mz-upgrade.js?v=20261210d"></script>
 </body>
 </html>

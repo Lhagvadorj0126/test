@@ -6357,70 +6357,176 @@ function buildHoloPlayerData(playerName, forcedRankNum) {
   return { name, rankNum, elo, hs, kd, winrate, bestMap, rankTier, rankName, rankColor, aim, awp, clutch, ovr, cardTier };
 }
 
+function getMongolKhaadCrestSvg(tierKey, size = 112) {
+  const palettes = {
+    gold:     { s0: '#fffbeb', s1: '#fde047', s2: '#f59e0b', s3: '#b45309', bg0: '#2a1c06', bg1: '#120b03', bg2: '#050402', jewel: '#fffbeb' },
+    silver:   { s0: '#ffffff', s1: '#e2e8f0', s2: '#94a3b8', s3: '#475569', bg0: '#1e293b', bg1: '#0f172a', bg2: '#050811', jewel: '#ffffff' },
+    bronze:   { s0: '#ffedd5', s1: '#fdba74', s2: '#cd7f32', s3: '#7c2d12', bg0: '#2d170b', bg1: '#160b05', bg2: '#070402', jewel: '#ffedd5' },
+    standard: { s0: '#e2e8f0', s1: '#94a3b8', s2: '#64748b', s3: '#334155', bg0: '#1e293b', bg1: '#0f172a', bg2: '#050811', jewel: '#cbd5e1' }
+  };
+  const p = palettes[tierKey] || palettes.gold;
+  const uid = `mkb_${tierKey}_${Math.floor(Math.random() * 99999)}`;
+  return `
+    <svg class="holo-back-crest-svg" width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="${uid}_m" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="${p.s0}"/>
+          <stop offset="30%" stop-color="${p.s1}"/>
+          <stop offset="70%" stop-color="${p.s2}"/>
+          <stop offset="100%" stop-color="${p.s3}"/>
+        </linearGradient>
+        <linearGradient id="${uid}_d" x1="32" y1="8" x2="32" y2="58" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="${p.bg0}"/>
+          <stop offset="55%" stop-color="${p.bg1}"/>
+          <stop offset="100%" stop-color="${p.bg2}"/>
+        </linearGradient>
+      </defs>
+      <!-- Twin Imperial Falcon Wings -->
+      <path d="M9 22 L1.5 15 L6 26 L2.5 30.5 L10 31.5 Z" fill="url(#${uid}_m)"/>
+      <path d="M55 22 L62.5 15 L58 26 L61.5 30.5 L54 31.5 Z" fill="url(#${uid}_m)"/>
+      <!-- Royal Shield -->
+      <path d="M32 10 L53 18 L51 39 C50 49 41 56 32 60 C23 56 14 49 13 39 L11 18 Z" fill="url(#${uid}_d)" stroke="url(#${uid}_m)" stroke-width="2.5"/>
+      <path d="M32 14 L49 20.5 L47.5 38 C46.6 46 39.5 52 32 55.5 C24.5 52 17.4 46 16.5 38 L15 20.5 Z" fill="none" stroke="url(#${uid}_m)" stroke-width="1" opacity="0.6"/>
+      <!-- 3-Peak Khan Crown -->
+      <path d="M21 15 L23 7 L28.5 11.5 L32 4 L35.5 11.5 L41 7 L43 15 Z" fill="url(#${uid}_m)" stroke="${p.jewel}" stroke-width="0.7"/>
+      <circle cx="32" cy="2.6" r="1.9" fill="${p.jewel}"/>
+      <!-- Crossed Blades -->
+      <path d="M20 46 L44 23 M44 46 L20 23" stroke="url(#${uid}_m)" stroke-width="1.4" stroke-linecap="round" opacity="0.34"/>
+      <!-- Geometric MK Monogram -->
+      <text x="32" y="42" font-family="Orbitron, sans-serif" font-size="18" font-weight="900" fill="url(#${uid}_m)" text-anchor="middle" letter-spacing="0.5">MK</text>
+      <!-- Bottom Diamond -->
+      <polygon points="32,47 35,50.5 32,54 29,50.5" fill="url(#${uid}_m)"/>
+    </svg>
+  `;
+}
+
 function renderHoloCardHtml(d) {
   const rankSvg = typeof getMongolRankSvg === 'function' ? getMongolRankSvg(d.rankTier, 74) : '';
   const ct = d.cardTier || getHoloCardTier(d.rankNum);
+  const backCrest = getMongolKhaadCrestSvg(ct.key, 114);
+  const serial = String(d.rankNum).padStart(3, '0');
   return `
-    <div class="holo-card ${ct.cls}" data-holo-name="${escLbText(d.name)}">
-      <div class="holo-foil"></div>
-      <div class="holo-glare"></div>
-      <div class="holo-inner">
-        <div class="holo-edition-pill">${ct.badge}</div>
-        <div class="holo-top-row">
-          <div class="holo-ovr-box">
-            <div class="holo-ovr-num">${d.ovr}</div>
-            <div class="holo-ovr-lbl">OVR</div>
-            <div class="holo-rank-pill">#${d.rankNum}</div>
+    <div class="holo-card-scene" title="Дарж картын ар талыг эргүүлж харна уу">
+      <div class="holo-card-flipper">
+        <!-- FRONT FACE -->
+        <div class="holo-card holo-face holo-front ${ct.cls}" data-holo-name="${escLbText(d.name)}">
+          <div class="holo-foil"></div>
+          <div class="holo-glare"></div>
+          <div class="holo-inner">
+            <div class="holo-edition-pill">${ct.badge}</div>
+            <div class="holo-top-row">
+              <div class="holo-ovr-box">
+                <div class="holo-ovr-num">${d.ovr}</div>
+                <div class="holo-ovr-lbl">OVR</div>
+                <div class="holo-rank-pill">#${d.rankNum}</div>
+              </div>
+              <div class="holo-emblem-wrap">
+                ${rankSvg}
+                <div class="holo-tier-lbl" style="color:${d.rankColor}">${d.rankName.toUpperCase()}</div>
+              </div>
+            </div>
+
+            <div class="holo-identity">
+              <div class="holo-org">🇲🇳 MONGOL KHAAD · CS2</div>
+              <div class="holo-name">${escLbText(d.name)}</div>
+              <div class="holo-elo-line">${d.elo.toLocaleString()} ELO · 🗺️ ${d.bestMap}</div>
+            </div>
+
+            <div class="holo-stats-grid">
+              <div class="holo-stat"><strong>${d.aim}</strong><span>AIM</span></div>
+              <div class="holo-stat"><strong>${d.hs}%</strong><span>HS</span></div>
+              <div class="holo-stat"><strong>${d.awp}</strong><span>AWP</span></div>
+              <div class="holo-stat"><strong>${d.clutch}</strong><span>CLUTCH</span></div>
+              <div class="holo-stat"><strong>${d.kd.toFixed(2)}</strong><span>K/D</span></div>
+              <div class="holo-stat"><strong>${d.winrate}%</strong><span>WIN</span></div>
+            </div>
+
+            <div class="holo-footer">
+              <span>SEASON 2026</span>
+              <span>🔄 АР ТАЛЫГ ХАРАХ</span>
+            </div>
           </div>
-          <div class="holo-emblem-wrap">
-            ${rankSvg}
-            <div class="holo-tier-lbl" style="color:${d.rankColor}">${d.rankName.toUpperCase()}</div>
+        </div>
+
+        <!-- BACK FACE (MATCHING GOLD / SILVER / BRONZE CREST + MONGOL KHAAD) -->
+        <div class="holo-card holo-face holo-back ${ct.cls}" data-holo-name="${escLbText(d.name)}">
+          <div class="holo-foil"></div>
+          <div class="holo-glare"></div>
+          <div class="holo-inner holo-back-inner">
+            <div class="holo-back-frame">
+              <div class="holo-edition-pill">${ct.badge}</div>
+              <div class="holo-back-crest-halo">
+                ${backCrest}
+              </div>
+              <div class="holo-back-brand">
+                <div class="holo-back-mongol">MONGOL</div>
+                <div class="holo-back-khaad">KhaaD</div>
+              </div>
+              <div class="holo-back-orn">
+                <span></span><i>❖ CS2 ARENA ❖</i><span></span>
+              </div>
+              <div class="holo-back-meta">
+                <div>connect.mongolkhaad.gg</div>
+                <div class="holo-back-serial">OFFICIAL CARD NO. #${serial} · 2026</div>
+              </div>
+              <div class="holo-footer" style="width:100%;margin-top:auto">
+                <span>${ct.footer}</span>
+                <span>🔄 НҮҮР ТАЛ</span>
+              </div>
+            </div>
           </div>
-        </div>
-
-        <div class="holo-identity">
-          <div class="holo-org">🇲🇳 MONGOL KHAAD · GDG CS2</div>
-          <div class="holo-name">${escLbText(d.name)}</div>
-          <div class="holo-elo-line">${d.elo.toLocaleString()} ELO · 🗺️ ${d.bestMap}</div>
-        </div>
-
-        <div class="holo-stats-grid">
-          <div class="holo-stat"><strong>${d.aim}</strong><span>AIM</span></div>
-          <div class="holo-stat"><strong>${d.hs}%</strong><span>HS</span></div>
-          <div class="holo-stat"><strong>${d.awp}</strong><span>AWP</span></div>
-          <div class="holo-stat"><strong>${d.clutch}</strong><span>CLUTCH</span></div>
-          <div class="holo-stat"><strong>${d.kd.toFixed(2)}</strong><span>K/D</span></div>
-          <div class="holo-stat"><strong>${d.winrate}%</strong><span>WIN</span></div>
-        </div>
-
-        <div class="holo-footer">
-          <span>SEASON 2026</span>
-          <span>${ct.footer}</span>
         </div>
       </div>
     </div>
   `;
 }
 
+window.flipHoloCardIn = function(selector) {
+  const root = document.querySelector(selector);
+  const scene = root ? root.querySelector('.holo-card-scene') : null;
+  if (!scene) return;
+  scene.classList.toggle('is-flipped');
+  const flipper = scene.querySelector('.holo-card-flipper');
+  if (flipper) flipper.style.transform = '';
+  playCs2UiTone(680, 0.06, 0.04, 'triangle');
+};
+
 function bindHoloCardTilt(rootEl) {
   if (!rootEl) return;
-  rootEl.querySelectorAll('.holo-card').forEach(card => {
-    if (card.dataset.holoBound) return;
-    card.dataset.holoBound = '1';
-    card.addEventListener('mousemove', (e) => {
-      const r = card.getBoundingClientRect();
+  rootEl.querySelectorAll('.holo-card-scene').forEach(scene => {
+    if (scene.dataset.holoBound) return;
+    scene.dataset.holoBound = '1';
+    const flipper = scene.querySelector('.holo-card-flipper');
+    const faces = scene.querySelectorAll('.holo-card');
+
+    scene.addEventListener('click', () => {
+      scene.classList.toggle('is-flipped');
+      if (flipper) flipper.style.transform = '';
+      playCs2UiTone(680, 0.06, 0.04, 'triangle');
+    });
+
+    scene.addEventListener('mousemove', (e) => {
+      const r = scene.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width;
       const y = (e.clientY - r.top) / r.height;
-      const rotY = (x - 0.5) * 26;
-      const rotX = (0.5 - y) * 22;
-      card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg) scale(1.03)`;
-      card.style.setProperty('--hx', `${(x * 100).toFixed(1)}%`);
-      card.style.setProperty('--hy', `${(y * 100).toFixed(1)}%`);
+      const rotY = (x - 0.5) * 24;
+      const rotX = (0.5 - y) * 20;
+      const baseY = scene.classList.contains('is-flipped') ? 180 : 0;
+      if (flipper) {
+        flipper.style.transform = `rotateX(${rotX.toFixed(1)}deg) rotateY(${(baseY + rotY).toFixed(1)}deg) scale(1.03)`;
+      }
+      faces.forEach(f => {
+        f.style.setProperty('--hx', `${(x * 100).toFixed(1)}%`);
+        f.style.setProperty('--hy', `${(y * 100).toFixed(1)}%`);
+      });
     });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-      card.style.setProperty('--hx', '50%');
-      card.style.setProperty('--hy', '50%');
+
+    scene.addEventListener('mouseleave', () => {
+      if (flipper) flipper.style.transform = '';
+      faces.forEach(f => {
+        f.style.setProperty('--hx', '50%');
+        f.style.setProperty('--hy', '50%');
+      });
     });
   });
 }
