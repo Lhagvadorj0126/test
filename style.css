@@ -10965,3 +10965,53 @@ body.owner-hud-visible .cs2-hunt-hud {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ===================== MONGOL KHAAD IMPERIAL LOGO & WORDMARK ===================== */
+
+.mk-logo-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 10px rgba(253, 224, 71, 0.35));
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.nav-logo:hover .mk-logo-emblem {
+  transform: scale(1.07);
+  filter: drop-shadow(0 0 16px rgba(253, 224, 71, 0.65));
+}
+
+.mk-wordmark {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  color: #f8fafc;
+  white-space: nowrap;
+}
+
+.logo-khaad {
+  background: linear-gradient(180deg, #fffbeb 0%, #fde047 45%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.35));
+  font-weight: 900;
+}
+
+.mk-hero-crest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px auto 8px;
+  filter: drop-shadow(0 0 24px rgba(253, 224, 71, 0.48)) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
+  animation: mkCrestFloat 3.4s ease-in-out infinite;
+}
+
+@keyframes mkCrestFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.mk-hero-khaad {
+  text-transform: none !important;
+  letter-spacing: 0.04em;
+}

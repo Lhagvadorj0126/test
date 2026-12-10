@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THE MONGOLZ — CS2 Server</title>
-  <meta name="description" content="The Mongolz CS2 Community Server — Mongolia's premier Counter-Strike 2 community with Public, Deathmatch, KZ/Bhop and 5v5 competitive servers." />
+  <title>Mongol KhaaD — CS2 Server & Arena</title>
+  <meta name="description" content="Mongol KhaaD CS2 Community Server — Mongolia's premier Counter-Strike 2 community with Public, Deathmatch, KZ/Bhop and 5v5 competitive servers." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261209e" />
+  <link rel="stylesheet" href="style.css?v=20261210a" />
 </head>
 <body>
 
@@ -92,16 +92,41 @@
 <nav class="navbar" id="navbar">
   <div class="nav-inner">
     <a href="#home" class="nav-logo" onclick="navigatePage('home');return false;">
-      <div class="logo-emblem">
-        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-          <polygon points="20,2 38,10 38,30 20,38 2,30 2,10" fill="#0a0a12" stroke="#f0a800" stroke-width="1.5"/>
-          <polygon points="20,6 34,13 34,27 20,34 6,27 6,13" fill="none" stroke="#3b82f6" stroke-width="0.8" opacity="0.6"/>
-          <text x="20" y="25" font-family="Orbitron" font-size="11" font-weight="900" fill="#f0a800" text-anchor="middle">MZ</text>
+      <div class="logo-emblem mk-logo-emblem">
+        <svg class="mk-crest-svg" width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="mkGoldNav" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fffbeb"/>
+              <stop offset="28%" stop-color="#fde047"/>
+              <stop offset="68%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#b45309"/>
+            </linearGradient>
+            <linearGradient id="mkDarkNav" x1="32" y1="8" x2="32" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1e1b2e"/>
+              <stop offset="55%" stop-color="#0b0f1e"/>
+              <stop offset="100%" stop-color="#04060d"/>
+            </linearGradient>
+          </defs>
+          <!-- Twin Falcon Wing Accents -->
+          <path d="M9 22 L2 16 L6 26 L3 30 L10 31 Z" fill="url(#mkGoldNav)" opacity="0.9"/>
+          <path d="M55 22 L62 16 L58 26 L61 30 L54 31 Z" fill="url(#mkGoldNav)" opacity="0.9"/>
+          <!-- Imperial Pointed Shield -->
+          <path d="M32 10 L53 18 L51 39 C50 49 41 56 32 60 C23 56 14 49 13 39 L11 18 Z" fill="url(#mkDarkNav)" stroke="url(#mkGoldNav)" stroke-width="2.4"/>
+          <path d="M32 14 L49 20.5 L47.5 38 C46.6 46 39.5 52 32 55.5 C24.5 52 17.4 46 16.5 38 L15 20.5 Z" fill="none" stroke="url(#mkGoldNav)" stroke-width="0.9" opacity="0.55"/>
+          <!-- Royal 3-Peak Khan Crown -->
+          <path d="M21 15 L23 7 L28.5 11.5 L32 4 L35.5 11.5 L41 7 L43 15 Z" fill="url(#mkGoldNav)" stroke="#fffbeb" stroke-width="0.7"/>
+          <circle cx="32" cy="2.6" r="1.8" fill="#fffbeb"/>
+          <!-- Subtle Crossed Imperial Blades -->
+          <path d="M20 46 L44 23 M44 46 L20 23" stroke="url(#mkGoldNav)" stroke-width="1.3" stroke-linecap="round" opacity="0.32"/>
+          <!-- Sharp Geometric MK Monogram -->
+          <text x="32" y="42" font-family="Orbitron, sans-serif" font-size="18" font-weight="900" fill="url(#mkGoldNav)" text-anchor="middle" letter-spacing="0.5">MK</text>
+          <!-- Bottom Diamond Jewel -->
+          <polygon points="32,47 35,50.5 32,54 29,50.5" fill="url(#mkGoldNav)"/>
         </svg>
       </div>
       <div class="logo-text">
-        <span class="logo-main">THE MONGOLZ</span>
-        <span class="logo-sub">CS2 SERVER</span>
+        <span class="logo-main mk-wordmark">Mongol <span class="logo-khaad">KhaaD</span></span>
+        <span class="logo-sub">CS2 ARENA</span>
       </div>
     </a>
     <ul class="nav-links" id="navLinksList">
@@ -119,13 +144,13 @@
       <li><a href="#banlist" class="nav-link" data-page="banlist" onclick="navigatePage('banlist');return false;">🛡️ Ban</a></li>
     </ul>
     <div class="nav-actions">
-      <div class="mz-wallet" onclick="openTopupModal()" title="MZ Coin цэнэглэх">
-        <div class="mz-coin-icon">MZ</div>
+      <div class="mz-wallet" onclick="openTopupModal()" title="Khaad Coin цэнэглэх">
+        <div class="mz-coin-icon">KD</div>
         <div class="mz-coin-info">
-          <span class="mz-coin-label">MZ COIN</span>
+          <span class="mz-coin-label">KHAAD COIN</span>
           <span class="mz-coin-amount" id="mzBalance">25,000</span>
         </div>
-        <button class="mz-add-btn" type="button" title="MZ Coin цэнэглэх">+</button>
+        <button class="mz-add-btn" type="button" title="Khaad Coin цэнэглэх">+</button>
       </div>
       <div class="user-rank-pill" id="userRankPill" onclick="navigatePage('profile')" style="cursor:pointer" title="Миний Профайл & Цол харах">
         <span class="rank-dot"></span>
@@ -184,12 +209,12 @@
       <div class="elt-track">
         <span>🔥 LIVE 5v5: <strong>Team bLitz 11–9 Team Senzu</strong> (de_mirage)</span>
         <span>👑 TOP 1 ИХ ХААН: <strong>bLitz</strong> · 62,000 ELO · 72% HS</span>
-        <span>🏆 1 САРЫН ЦОМ: <strong>8 Клан Playoff</strong> · Шагналын сан 500,000 MZ</span>
+        <span>🏆 1 САРЫН ЦОМ: <strong>8 Клан Playoff</strong> · Шагналын сан 500,000 KD</span>
         <span>⚡ 45 СЕРВЕР ОНЛАЙН: <strong>16ms УБ Node</strong> · 128-Tick · Skin Changer</span>
         <span>🃏 ШИНЭ: <strong>3D Holographic Тоглогчийн Картаа</strong> PNG зургаар татаж ав!</span>
         <span>🔥 LIVE 5v5: <strong>Team bLitz 11–9 Team Senzu</strong> (de_mirage)</span>
         <span>👑 TOP 1 ИХ ХААН: <strong>bLitz</strong> · 62,000 ELO · 72% HS</span>
-        <span>🏆 1 САРЫН ЦОМ: <strong>8 Клан Playoff</strong> · Шагналын сан 500,000 MZ</span>
+        <span>🏆 1 САРЫН ЦОМ: <strong>8 Клан Playoff</strong> · Шагналын сан 500,000 KD</span>
         <span>⚡ 45 СЕРВЕР ОНЛАЙН: <strong>16ms УБ Node</strong> · 128-Tick · Skin Changer</span>
         <span>🃏 ШИНЭ: <strong>3D Holographic Тоглогчийн Картаа</strong> PNG зургаар татаж ав!</span>
       </div>
@@ -207,15 +232,41 @@
       <span class="badge-dot"></span>
       <span>LIVE · <strong id="heroTotalOnlineBadge">473</strong> тоглогч онлайн · 🇲🇳 Улаанбаатар</span>
     </div>
+    <div class="mk-hero-crest" aria-hidden="true">
+      <svg class="mk-crest-svg" width="88" height="88" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="mkGoldHero" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fffbeb"/>
+            <stop offset="28%" stop-color="#fde047"/>
+            <stop offset="68%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#b45309"/>
+          </linearGradient>
+          <linearGradient id="mkDarkHero" x1="32" y1="8" x2="32" y2="58" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#221d38"/>
+            <stop offset="55%" stop-color="#0b0f1e"/>
+            <stop offset="100%" stop-color="#04060d"/>
+          </linearGradient>
+        </defs>
+        <path d="M9 22 L1.5 15 L6 26 L2.5 30.5 L10 31.5 Z" fill="url(#mkGoldHero)"/>
+        <path d="M55 22 L62.5 15 L58 26 L61.5 30.5 L54 31.5 Z" fill="url(#mkGoldHero)"/>
+        <path d="M32 10 L53 18 L51 39 C50 49 41 56 32 60 C23 56 14 49 13 39 L11 18 Z" fill="url(#mkDarkHero)" stroke="url(#mkGoldHero)" stroke-width="2.4"/>
+        <path d="M32 14 L49 20.5 L47.5 38 C46.6 46 39.5 52 32 55.5 C24.5 52 17.4 46 16.5 38 L15 20.5 Z" fill="none" stroke="url(#mkGoldHero)" stroke-width="1" opacity="0.6"/>
+        <path d="M21 15 L23 7 L28.5 11.5 L32 4 L35.5 11.5 L41 7 L43 15 Z" fill="url(#mkGoldHero)" stroke="#fffbeb" stroke-width="0.7"/>
+        <circle cx="32" cy="2.6" r="1.9" fill="#fffbeb"/>
+        <path d="M20 46 L44 23 M44 46 L20 23" stroke="url(#mkGoldHero)" stroke-width="1.4" stroke-linecap="round" opacity="0.34"/>
+        <text x="32" y="42" font-family="Orbitron, sans-serif" font-size="18" font-weight="900" fill="url(#mkGoldHero)" text-anchor="middle" letter-spacing="0.5">MK</text>
+        <polygon points="32,47 35,50.5 32,54 29,50.5" fill="url(#mkGoldHero)"/>
+      </svg>
+    </div>
     <h1 class="hero-title">
-      <span class="title-line">THE</span>
-      <span class="title-line highlight">MONGOLZ</span>
+      <span class="title-line">MONGOL</span>
+      <span class="title-line highlight mk-hero-khaad">KhaaD</span>
       <span class="title-line">CS2 SERVER</span>
     </h1>
     <p class="hero-subtitle">Монголын #1 Counter-Strike 2 Сервер · 128-Tick · Skin Changer · 5v5 Matchmaking · Case Opening</p>
     <div class="hero-ip-box">
       <div class="ip-label">SERVER IP</div>
-      <div class="ip-value" id="heroIP">connect.mongolz.gg</div>
+      <div class="ip-value" id="heroIP">connect.mongolkhaad.gg</div>
       <button type="button" class="hero-ping-pill srv-ping-pill" id="heroLivePing" data-ping-base="16" onclick="refreshAllLivePings(true)" title="Серверийн ping шалгах">
         <span class="ping-dot"></span>
         <span class="srv-ping-val" id="heroPingMs">16ms</span>
@@ -448,19 +499,19 @@
       </div>
     </div>
 
-    <!-- 🔮 LIVE MATCH & 1 САРЫН ЦОМ PICK'EM (MZ COIN ТААВАР) -->
+    <!-- 🔮 LIVE MATCH & 1 САРЫН ЦОМ PICK'EM (KHAAD COIN ТААВАР) -->
     <div class="pickem-section" id="arenaPickemBox">
       <div class="pickem-head">
         <div>
-          <div class="pickem-badge">🔮 LIVE PICK'EM · ЗӨВХӨН MZ COIN ТААВАР</div>
-          <h3>Онцлох 5v5 & 1 Сарын Цомын Ялагчийг Тааж MZ Coin Хожоорой!</h3>
-          <p>Доорх бооцооны дүнгээ сонгоод ялна гэж бодож буй баг дээрээ дарна уу. Зөв таавал <strong>1.75x – 2.10x MZ Coin</strong> шууд дансанд орно!</p>
+          <div class="pickem-badge">🔮 LIVE PICK'EM · ЗӨВХӨН KHAAD COIN ТААВАР</div>
+          <h3>Онцлох 5v5 & 1 Сарын Цомын Ялагчийг Тааж Khaad Coin Хожоорой!</h3>
+          <p>Доорх бооцооны дүнгээ сонгоод ялна гэж бодож буй баг дээрээ дарна уу. Зөв таавал <strong>1.75x – 2.10x Khaad Coin</strong> шууд дансанд орно!</p>
         </div>
         <div class="pickem-chips" id="pickemWagerChips">
-          <button type="button" class="pk-chip active" onclick="selectPickemWager(500, this)">500 MZ</button>
-          <button type="button" class="pk-chip" onclick="selectPickemWager(1000, this)">1,000 MZ</button>
-          <button type="button" class="pk-chip" onclick="selectPickemWager(2500, this)">2,500 MZ</button>
-          <button type="button" class="pk-chip" onclick="selectPickemWager(5000, this)">5,000 MZ</button>
+          <button type="button" class="pk-chip active" onclick="selectPickemWager(500, this)">500 KD</button>
+          <button type="button" class="pk-chip" onclick="selectPickemWager(1000, this)">1,000 KD</button>
+          <button type="button" class="pk-chip" onclick="selectPickemWager(2500, this)">2,500 KD</button>
+          <button type="button" class="pk-chip" onclick="selectPickemWager(5000, this)">5,000 KD</button>
         </div>
       </div>
       <div class="pickem-grid" id="pickemMatchesGrid"></div>
@@ -478,7 +529,7 @@
       <button class="mz-modal-close" onclick="closeAdBookingModal()">✕</button>
     </div>
     <div class="mz-modal-body">
-      <p class="mz-modal-sub">Таны сурталчилгаа The Mongolz Live Arena дэлгэц дээр шууд гарч бүх тоглогчдод харагдана. Доор мэдээллээ оруулаад дэлгэц дээр шууд туршаад үзээрэй!</p>
+      <p class="mz-modal-sub">Таны сурталчилгаа Mongol KhaaD Live Arena дэлгэц дээр шууд гарч бүх тоглогчдод харагдана. Доор мэдээллээ оруулаад дэлгэц дээр шууд туршаад үзээрэй!</p>
       <div class="steam-form-group">
         <label>Байгууллага / Брендийн нэр</label>
         <input type="text" id="adBrandInput" class="steam-input" placeholder="Жнь: HITECH GAMING STORE" value="MONGOLZ PRO GEAR" />
@@ -493,17 +544,17 @@
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">
           <span style="font-size:0.74rem;color:var(--text-muted)">Бэлэн видео линк турших:</span>
           <button type="button" class="sp-chip" onclick="document.getElementById('adMediaUrlInput').value='https://www.youtube.com/watch?v=c80dVYcL69E'">🎬 CS2 Official Trailer (YouTube)</button>
-          <button type="button" class="sp-chip" onclick="document.getElementById('adMediaUrlInput').value='https://www.youtube.com/watch?v=nSE38xjMLqE'">🏆 The MongolZ Highlight (YouTube)</button>
+          <button type="button" class="sp-chip" onclick="document.getElementById('adMediaUrlInput').value='https://www.youtube.com/watch?v=nSE38xjMLqE'">🏆 Mongol KhaaD Highlight (YouTube)</button>
         </div>
       </div>
       <div class="steam-form-group">
         <label>Дэлгэрэнгүй тайлбар & Промо код</label>
-        <input type="text" id="adDescInput" class="steam-input" placeholder="Дэлгэрэнгүй мэдээлэл..." value="The Mongolz серверийн бүх тоглогчдод промо код: MONGOLZ2026" />
+        <input type="text" id="adDescInput" class="steam-input" placeholder="Дэлгэрэнгүй мэдээлэл..." value="Mongol KhaaD серверийн бүх тоглогчдод промо код: KHAAD2026" />
       </div>
       <div class="topup-summary">
         <div>
           <div class="ts-label">Байршуулах үнэ (24 цаг):</div>
-          <div class="ts-price">2,000 MZ Coin</div>
+          <div class="ts-price">2,000 Khaad Coin</div>
         </div>
         <div style="text-align:right">
           <div class="ts-label">Харагдах тоо:</div>
@@ -511,7 +562,7 @@
         </div>
       </div>
       <button class="btn-confirm-topup" onclick="submitCustomAd()">
-        📺 Дэлгэц дээр шууд байршуулах (2,000 MZ)
+        📺 Дэлгэц дээр шууд байршуулах (2,000 KD)
       </button>
     </div>
   </div>
@@ -867,7 +918,7 @@
     <div class="section-header">
       <div class="section-tag">CS2 CASE OPENING · 3 ТӨРЛИЙН КЕЙС</div>
       <h2 class="section-title">Хайрцаг Задлах & Хутга / Бээлий Хожих</h2>
-      <p class="section-desc">50,000 ELO хүрэхэд 1 үнэгүй кейс · 10,000 MZ Стандарт кейс · 50,000 MZ Хутга & Бээлий унах Элит кейс!</p>
+      <p class="section-desc">50,000 ELO хүрэхэд 1 үнэгүй кейс · 10,000 KD Стандарт кейс · 50,000 KD Хутга & Бээлий унах Элит кейс!</p>
     </div>
 
     <!-- 50,000 ELO Milestone Progress Banner -->
@@ -908,7 +959,7 @@
           <span class="crf-emoji" id="activeCaseEmoji">🎁</span>
           <div>
             <div class="crf-name" id="activeCaseName">ӨДРИЙН ҮНЭГҮЙ КЕЙС</div>
-            <div class="crf-sub" id="activeCaseSub">Өдөрт 1 удаа 0 MZ Coin-оор үнэгүй задлах боломжтой</div>
+            <div class="crf-sub" id="activeCaseSub">Өдөрт 1 удаа 0 Khaad Coin-оор үнэгүй задлах боломжтой</div>
           </div>
         </div>
         <div class="crf-controls">
@@ -934,7 +985,7 @@
           <div>
             <div class="cwb-tag" id="wonItemRarityTag">★ RARE SPECIAL ITEM</div>
             <div class="cwb-name" id="wonItemFullName">Karambit | Gamma Doppler</div>
-            <div class="cwb-val">Үнэлгээ: <strong id="wonItemSellPrice">4,500 MZ</strong></div>
+            <div class="cwb-val">Үнэлгээ: <strong id="wonItemSellPrice">4,500 KD</strong></div>
           </div>
         </div>
         <div class="cwb-actions">
@@ -967,7 +1018,7 @@
     <div class="section-header">
       <div class="section-tag">MZ STORE & ADMIN RANKS</div>
       <h2 class="section-title">Дэлгүүр & VIP / Админ Эрх Авах</h2>
-      <p class="section-desc">VIP, VIP+, Moderator, Admin, Overlord эрхүүдийг MZ Coin-оор шууд аваарай · Сервер сонголттой (Public / DM / Competitive)</p>
+      <p class="section-desc">VIP, VIP+, Moderator, Admin, Overlord эрхүүдийг Khaad Coin-оор шууд аваарай · Сервер сонголттой (Public / DM / Competitive)</p>
     </div>
 
     <!-- Wallet & Daily Bonus Banner -->
@@ -977,7 +1028,7 @@
           <div class="mz-coin-icon lg">MZ</div>
           <div>
             <div class="sw-label">ТАНЫ ДАНСНЫ ҮЛДЭГДЭЛ</div>
-            <div class="sw-balance"><span id="shopMzBalance">2,500</span> <small>MZ Coin</small></div>
+            <div class="sw-balance"><span id="shopMzBalance">2,500</span> <small>Khaad Coin</small></div>
           </div>
         </div>
         <div class="sw-divider"></div>
@@ -988,7 +1039,7 @@
       </div>
       <div class="sw-actions">
         <button class="btn-topup-main" onclick="openTopupModal()">
-          ⚡ MZ Coin Цэнэглэх
+          ⚡ Khaad Coin Цэнэглэх
         </button>
       </div>
     </div>
@@ -999,7 +1050,7 @@
         <button class="shop-tab active" onclick="switchShopTab('ranks')" data-shoptab="ranks">👑 Серверийн Эрхүүд (Ranks)</button>
         <button class="shop-tab" onclick="switchShopTab('rental')" data-shoptab="rental">🖥️ Сервер Түрээс (5v5)</button>
         <button class="shop-tab" onclick="switchShopTab('perks')" data-shoptab="perks">✨ Тусгай Нэмэлтүүд (Perks)</button>
-        <button class="shop-tab" onclick="switchShopTab('coins')" data-shoptab="coins">🪙 MZ Coin Багцууд</button>
+        <button class="shop-tab" onclick="switchShopTab('coins')" data-shoptab="coins">🪙 Khaad Coin Багцууд</button>
       </div>
 
       <div class="shop-duration-picker" id="durationPicker">
@@ -1024,10 +1075,10 @@
         <div>
           <div class="sr-badge">🖥️ 5v5 COMPETITIVE СЕРВЕР ТҮРЭЭС · 128-TICK</div>
           <h3>Өөрийн RCON Кодтой Хувийн 5v5 Сервер Түрээслэх</h3>
-          <p>Зөвхөн <strong>5v5 Competitive Match #1, #2, #3, #4, #5</strong> серверүүдийг түрээслэнэ · <strong>1 өдрийн түрээс: 30,000 MZ</strong> · Өөрийн RCON нууц үг, сервер нууц үг, мап солих & pause бүх эрхтэй!</p>
+          <p>Зөвхөн <strong>5v5 Competitive Match #1, #2, #3, #4, #5</strong> серверүүдийг түрээслэнэ · <strong>1 өдрийн түрээс: 30,000 KD</strong> · Өөрийн RCON нууц үг, сервер нууц үг, мап солих & pause бүх эрхтэй!</p>
         </div>
         <div class="sr-price-pill">
-          <strong>30,000 MZ</strong>
+          <strong>30,000 KD</strong>
           <span>/ 1 өдөр (24 цаг)</span>
         </div>
       </div>
@@ -1036,13 +1087,13 @@
 
     <!-- PERKS GRID -->
     <div class="shop-panel" id="shopPanel-perks">
-      <!-- Featured Interactive MZ Coin Services (#3 Effects/Tag, #4 Rare Skin Rental, #6 Global Megaphone) -->
+      <!-- Featured Interactive Khaad Coin Services (#3 Effects/Tag, #4 Rare Skin Rental, #6 Global Megaphone) -->
       <div class="mz-extras-grid">
 
         <!-- #3: Kill Effect, Neon Bullet Tracers & Custom [TAG] -->
         <div class="mz-extra-card">
           <div class="mec-top">
-            <span class="mec-badge">✨ #3 · 5,000 MZ / САР</span>
+            <span class="mec-badge">✨ #3 · 5,000 KD / САР</span>
             <span class="mec-status" id="fxPackStatus">⚪ Идэвхгүй</span>
           </div>
           <h4>✨ Kill Effect, Сумны Мөр & Custom [TAG]</h4>
@@ -1062,35 +1113,35 @@
             </select>
             <input type="text" id="fxCustomTagInput" class="steam-input" placeholder="Өөрийн [TAG] (жнь: SNIPER, KING)" maxlength="14" />
           </div>
-          <button type="button" class="cw-btn-gold" style="width:100%" onclick="buyEffectsAndTagPack()">⚡ Багц Авах (5,000 MZ)</button>
+          <button type="button" class="cw-btn-gold" style="width:100%" onclick="buyEffectsAndTagPack()">⚡ Багц Авах (5,000 KD)</button>
         </div>
 
         <!-- #4: Rare God-Tier Skin & Knife 3-Day Rental -->
         <div class="mz-extra-card">
           <div class="mec-top">
-            <span class="mec-badge">🗡️ #4 · 3,000 MZ / 3 ХОНОГ</span>
+            <span class="mec-badge">🗡️ #4 · 3,000 KD / 3 ХОНОГ</span>
             <span class="mec-status" id="rareRentStatus">🟢 Бэлэн</span>
           </div>
           <h4>🗡️ Ховор Скин & Хутга Түрээслэх</h4>
           <p>Хамгийн үнэтэй, ховор CS2 хутга/буу/бээлийг 3 хоног түрээслээд Skin Changer дээр шууд зүүж тоглоорой!</p>
           <div class="mec-fields">
             <select id="rareSkinSelect" class="steam-input">
-              <option value="awp|Dragon Lore">🎯 AWP | Dragon Lore (FN) — 3,000 MZ</option>
-              <option value="karambit|Gamma Doppler">🗡️ Karambit | Gamma Doppler Emerald — 3,000 MZ</option>
-              <option value="butterfly|Doppler">🦋 Butterfly Knife | Doppler Sapphire — 3,000 MZ</option>
-              <option value="sport|Pandora's Box">🧤 Sport Gloves | Pandora's Box — 3,000 MZ</option>
-              <option value="m4a4|Howl">🐺 M4A4 | Howl (Contraband) — 3,000 MZ</option>
-              <option value="ak47|Wild Lotus">🌸 AK-47 | Wild Lotus (FN) — 3,000 MZ</option>
+              <option value="awp|Dragon Lore">🎯 AWP | Dragon Lore (FN) — 3,000 KD</option>
+              <option value="karambit|Gamma Doppler">🗡️ Karambit | Gamma Doppler Emerald — 3,000 KD</option>
+              <option value="butterfly|Doppler">🦋 Butterfly Knife | Doppler Sapphire — 3,000 KD</option>
+              <option value="sport|Pandora's Box">🧤 Sport Gloves | Pandora's Box — 3,000 KD</option>
+              <option value="m4a4|Howl">🐺 M4A4 | Howl (Contraband) — 3,000 KD</option>
+              <option value="ak47|Wild Lotus">🌸 AK-47 | Wild Lotus (FN) — 3,000 KD</option>
             </select>
             <div class="mec-mini-note">⏱️ Түрээслэнгүүт Skin Changer дээр автоматаар <strong>Equipped</strong> болно!</div>
           </div>
-          <button type="button" class="cw-btn-gold" style="width:100%" onclick="rentRareGodTierSkin()">🗡️ 3 Хоног Түрээслэх (3,000 MZ)</button>
+          <button type="button" class="cw-btn-gold" style="width:100%" onclick="rentRareGodTierSkin()">🗡️ 3 Хоног Түрээслэх (3,000 KD)</button>
         </div>
 
         <!-- #6: Global Server & Live Chat Megaphone -->
         <div class="mz-extra-card">
           <div class="mec-top">
-            <span class="mec-badge">📢 #6 · 1,500 MZ / 1 УДАА</span>
+            <span class="mec-badge">📢 #6 · 1,500 KD / 1 УДАА</span>
             <span class="mec-status" style="color:#fde047">🔴 Live Шууд</span>
           </div>
           <h4>📢 Бүх Серверийн Мегафон Зарлал</h4>
@@ -1099,7 +1150,7 @@
             <input type="text" id="megaphoneMsgInput" class="steam-input" placeholder="Жнь: ⚔️ 5v5 +1 сайн AWPer хэрэгтэй байна!" maxlength="110" />
             <div class="mec-mini-note">💬 Live Chat болон Live Drops самбар дээр тэр дороо тод алтан өнгөөр гарна.</div>
           </div>
-          <button type="button" class="cw-btn-gold" style="width:100%" onclick="sendGlobalMegaphone()">📢 Мегафон Цацах (1,500 MZ)</button>
+          <button type="button" class="cw-btn-gold" style="width:100%" onclick="sendGlobalMegaphone()">📢 Мегафон Цацах (1,500 KD)</button>
         </div>
 
       </div>
@@ -1130,12 +1181,12 @@
     <div class="mz-modal-header">
       <div class="mz-modal-title">
         <div class="mz-coin-icon">MZ</div>
-        <span>MZ COIN ЦЭНЭГЛЭХ</span>
+        <span>KHAAD COIN ЦЭНЭГЛЭХ</span>
       </div>
       <button class="mz-modal-close" onclick="closeTopupModal()">✕</button>
     </div>
     <div class="mz-modal-body">
-      <p class="mz-modal-sub">Багцаа сонгоод QPay, SocialPay эсвэл Банкны картаар хормын дотор цэнэглээрэй. (1 MZ Coin ≈ 1₮)</p>
+      <p class="mz-modal-sub">Багцаа сонгоод QPay, SocialPay эсвэл Банкны картаар хормын дотор цэнэглээрэй. (1 Khaad Coin ≈ 1₮)</p>
       <div class="topup-packages" id="modalTopupPackages">
         <!-- Rendered by JS -->
       </div>
@@ -1168,8 +1219,8 @@
           <div class="ts-price" id="topupPriceMNT">10,000₮</div>
         </div>
         <div style="text-align:right">
-          <div class="ts-label">Авах MZ Coin:</div>
-          <div class="ts-coins" id="topupCoinsReceive">+11,000 MZ</div>
+          <div class="ts-label">Авах Khaad Coin:</div>
+          <div class="ts-coins" id="topupCoinsReceive">+11,000 KD</div>
         </div>
       </div>
 
@@ -1273,7 +1324,7 @@
 <section class="community-section page-section" id="community" data-page-id="community">
   <div class="container">
     <div class="section-header">
-      <div class="section-tag">THE MONGOLZ COMMUNITY</div>
+      <div class="section-tag">MONGOL KHAAD COMMUNITY</div>
       <h2 class="section-title">CS2 Нийгэмлэг & Хэлэлцүүлэг</h2>
       <p class="section-desc">CS2-ийн тухай сонирхолтой мэдээлэл, Config/Crosshair, Clutch бичлэг, санаа бодлоо хуваалцаж Like дарж, сэтгэгдэл бичээрэй</p>
     </div>
@@ -1327,7 +1378,7 @@
     <div class="section-header">
       <div class="section-tag">SOURCEBANS & ANTI-CHEAT</div>
       <h2 class="section-title">Бан жагсаалт & Тоглогч хайх</h2>
-      <p class="section-desc">The Mongolz AI Anti-Cheat болон Админуудын хийсэн шийтгэлүүд · Тоглогч дээр дарж профайл шалгах</p>
+      <p class="section-desc">Mongol KhaaD AI Anti-Cheat болон Админуудын хийсэн шийтгэлүүд · Тоглогч дээр дарж профайл шалгах</p>
     </div>
 
     <!-- Anti-cheat status banner -->
@@ -1407,7 +1458,7 @@
     </div>
     <div class="mz-modal-body">
       <div class="steam-bonus-banner">
-        🎁 Steam аккаунтаараа нэвтэрч <strong>+1,000 MZ Coin</strong> урамшуулал болон серверт Skin/VIP эрхээ шууд синк хийгээрэй!
+        🎁 Steam аккаунтаараа нэвтэрч <strong>+1,000 Khaad Coin</strong> урамшуулал болон серверт Skin/VIP эрхээ шууд синк хийгээрэй!
       </div>
 
       <!-- Official Valve Steam OpenID 2.0 Login Button -->
@@ -1528,7 +1579,7 @@
           <li>Эрх мэдлээ урвуулан ашиглах (шалтгаангүй kick/ban/mute/slay хийх) хатуу хориотой.</li>
           <li>Тоглогчдыг доромжлох, хараах, toxic зан гаргах эсвэл cheat/script ашиглавал <strong>эрхийг шууд хурааж, буцаан олголт хийхгүй</strong>.</li>
           <li>Admin/Moderator нь зөвхөн нотолгоотой үед шийтгэл оногдуулах үүрэгтэй.</li>
-          <li>Эрх хураагдсан тохиолдолд төлсөн MZ Coin буцаан олгогдохгүй болохыг анхаарна уу.</li>
+          <li>Эрх хураагдсан тохиолдолд төлсөн Khaad Coin буцаан олгогдохгүй болохыг анхаарна уу.</li>
         </ul>
       </div>
       <label class="rw-agree-check">
@@ -1612,7 +1663,7 @@
     <div class="section-header">
       <div class="section-tag">⚔️ CLAN WAR LEAGUE · SEASON 1</div>
       <h2 class="section-title">⚔️ Clan War Arena & Мапын Төлөөх Тулаан</h2>
-      <p class="section-desc">Кланаа үүсгэж, 7 үндсэн мапын эзэн болж өдөр бүр MZ Coin ав, бооцоотой Map Veto тулаан хийж, 1 Сарын Цомд түрүүлээрэй!</p>
+      <p class="section-desc">Кланаа үүсгэж, 7 үндсэн мапын эзэн болж өдөр бүр Khaad Coin ав, бооцоотой Map Veto тулаан хийж, 1 Сарын Цомд түрүүлээрэй!</p>
     </div>
 
     <!-- 3-Step Ultra-Clear Guide -->
@@ -1629,7 +1680,7 @@
         <span class="cw-step-num">2</span>
         <div>
           <strong>Дуудлага & Map Veto</strong>
-          <span>Өрсөлдөгч кланаа сонгож MZ Coin бооцоо + Map Ban/Pick хийнэ</span>
+          <span>Өрсөлдөгч кланаа сонгож Khaad Coin бооцоо + Map Ban/Pick хийнэ</span>
         </div>
       </div>
       <div class="cw-howto-arrow">➜</div>
@@ -1637,7 +1688,7 @@
         <span class="cw-step-num">3</span>
         <div>
           <strong>5v5 Ялж Шагнал Ав</strong>
-          <span>Мапын эзэн болоод өдөр бүр +2,000 MZ Coin & Bounty шагнал авна</span>
+          <span>Мапын эзэн болоод өдөр бүр +2,000 Khaad Coin & Bounty шагнал авна</span>
         </div>
       </div>
     </div>
@@ -1662,7 +1713,7 @@
       <div class="cw-panel-head">
         <div>
           <h3>👑 7 Мапын Эзэн Кланууд (King of the Map)</h3>
-          <p>Мап бүрийг эзэмшиж буй клан өдөр бүр автоматаар <strong>+2,000 MZ Coin</strong> татвар авдаг. Дуудаж ялаад титмийг нь булааж ав!</p>
+          <p>Мап бүрийг эзэмшиж буй клан өдөр бүр автоматаар <strong>+2,000 Khaad Coin</strong> татвар авдаг. Дуудаж ялаад титмийг нь булааж ав!</p>
         </div>
       </div>
       <div class="cw-maps-grid" id="cwMapsGrid"></div>
@@ -1700,7 +1751,7 @@
       <div class="cw-panel-head">
         <div>
           <h3>🗺️ Шууд Map Veto (FACEIT / HLTV Стандарт) & Бооцоот Тулаан</h3>
-          <p>Өрсөлдөгч клан, формат болон MZ Coin бооцоогоо сонгоод 7 мапаас ээлжлэн <strong>BAN</strong> хийж тоглох мапаа тодорхойлно уу.</p>
+          <p>Өрсөлдөгч клан, формат болон Khaad Coin бооцоогоо сонгоод 7 мапаас ээлжлэн <strong>BAN</strong> хийж тоглох мапаа тодорхойлно уу.</p>
         </div>
         <button type="button" class="cw-btn-outline" onclick="resetClanVeto()">↺ Veto Шинэчлэх</button>
       </div>
@@ -1718,12 +1769,12 @@
           </select>
         </div>
         <div class="cw-veto-field">
-          <label>🪙 MZ Coin Бооцоо (Ялагч 2x авна)</label>
+          <label>🪙 Khaad Coin Бооцоо (Ялагч 2x авна)</label>
           <select id="cwVetoWager" class="steam-input" onchange="onVetoSetupChange()">
-            <option value="0">0 MZ (Зөвхөн Clan ELO)</option>
-            <option value="5000" selected>5,000 MZ Coin (Нийт шагнал: 10,000 MZ)</option>
-            <option value="20000">20,000 MZ Coin (Нийт шагнал: 40,000 MZ)</option>
-            <option value="50000">50,000 MZ Coin (Нийт шагнал: 100,000 MZ)</option>
+            <option value="0">0 KD (Зөвхөн Clan ELO)</option>
+            <option value="5000" selected>5,000 Khaad Coin (Нийт шагнал: 10,000 KD)</option>
+            <option value="20000">20,000 Khaad Coin (Нийт шагнал: 40,000 KD)</option>
+            <option value="50000">50,000 Khaad Coin (Нийт шагнал: 100,000 KD)</option>
           </select>
         </div>
       </div>
@@ -1738,7 +1789,7 @@
       <div class="cw-panel-head">
         <div>
           <h3>🏆 1 Сарын Цом — Сар Бүр 1 Удаа (8 Кланы Playoff Bracket)</h3>
-          <p>🥇 1-р байр: <strong>5 гишүүн бүгдэд VIP+ эрх + 100,000 MZ Coin</strong> · Финал нь Live Arena (Match #1) дээр шууд гарна!</p>
+          <p>🥇 1-р байр: <strong>5 гишүүн бүгдэд VIP+ эрх + 100,000 Khaad Coin</strong> · Финал нь Live Arena (Match #1) дээр шууд гарна!</p>
         </div>
         <button type="button" class="cw-btn-gold" id="cwRegisterCupBtn" onclick="registerForWeeklyCup()">📝 Кланаа Цомд Бүртгүүлэх</button>
       </div>
@@ -1976,14 +2027,25 @@
   <div class="container">
     <div class="footer-inner">
       <div class="footer-brand">
-        <div class="logo-emblem" style="transform:scale(1.2)">
-          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-            <polygon points="20,2 38,10 38,30 20,38 2,30 2,10" fill="#0a0a12" stroke="#f0a800" stroke-width="1.5"/>
-            <text x="20" y="25" font-family="Orbitron" font-size="11" font-weight="900" fill="#f0a800" text-anchor="middle">MZ</text>
+        <div class="logo-emblem mk-logo-emblem" style="transform:scale(1.15)">
+          <svg class="mk-crest-svg" width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="mkGoldFoot" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fffbeb"/>
+                <stop offset="30%" stop-color="#fde047"/>
+                <stop offset="70%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#b45309"/>
+              </linearGradient>
+            </defs>
+            <path d="M9 22 L2 16 L6 26 L3 30 L10 31 Z" fill="url(#mkGoldFoot)" opacity="0.9"/>
+            <path d="M55 22 L62 16 L58 26 L61 30 L54 31 Z" fill="url(#mkGoldFoot)" opacity="0.9"/>
+            <path d="M32 10 L53 18 L51 39 C50 49 41 56 32 60 C23 56 14 49 13 39 L11 18 Z" fill="#090c18" stroke="url(#mkGoldFoot)" stroke-width="2.4"/>
+            <path d="M21 15 L23 7 L28.5 11.5 L32 4 L35.5 11.5 L41 7 L43 15 Z" fill="url(#mkGoldFoot)"/>
+            <text x="32" y="42" font-family="Orbitron, sans-serif" font-size="18" font-weight="900" fill="url(#mkGoldFoot)" text-anchor="middle">MK</text>
           </svg>
         </div>
         <div>
-          <div class="footer-logo-text">THE MONGOLZ CS2</div>
+          <div class="footer-logo-text">Mongol <span class="logo-khaad">KhaaD</span> CS2</div>
           <div class="footer-logo-sub">Монголын #1 CS2 Сервер & Нийгэмлэг</div>
         </div>
       </div>
@@ -2000,23 +2062,23 @@
         </div>
         <div class="footer-col">
           <div class="footer-col-title">Сошиал & Нийгэмлэг</div>
-          <a href="https://facebook.com/themongolzcs2" target="_blank" rel="noopener" class="footer-link">📘 Facebook Хуудас</a>
-          <a href="https://discord.gg/mongolz" target="_blank" rel="noopener" class="footer-link">💬 Discord Сервер</a>
-          <a href="https://steamcommunity.com/groups/themongolzcs2" target="_blank" rel="noopener" class="footer-link">🎮 Steam Group</a>
-          <a href="https://youtube.com/@themongolzcs2" target="_blank" rel="noopener" class="footer-link">▶️ YouTube Суваг</a>
-          <a href="https://instagram.com/themongolzcs2" target="_blank" rel="noopener" class="footer-link">📸 Instagram</a>
+          <a href="https://facebook.com/mongolkhaadcs2" target="_blank" rel="noopener" class="footer-link">📘 Facebook Хуудас</a>
+          <a href="https://discord.gg/mongolkhaad" target="_blank" rel="noopener" class="footer-link">💬 Discord Сервер</a>
+          <a href="https://steamcommunity.com/groups/mongolkhaadcs2" target="_blank" rel="noopener" class="footer-link">🎮 Steam Group</a>
+          <a href="https://youtube.com/@mongolkhaadcs2" target="_blank" rel="noopener" class="footer-link">▶️ YouTube Суваг</a>
+          <a href="https://instagram.com/mongolkhaadcs2" target="_blank" rel="noopener" class="footer-link">📸 Instagram</a>
         </div>
         <div class="footer-col">
           <div class="footer-col-title">Холбоо барих</div>
-          <span class="footer-link">🌐 IP: connect.mongolz.gg</span>
-          <span class="footer-link">📧 admin@mongolz.gg</span>
+          <span class="footer-link">🌐 IP: connect.mongolkhaad.gg</span>
+          <span class="footer-link">📧 admin@mongolkhaad.gg</span>
           <span class="footer-link">📞 Утас: +976 9911-2026</span>
           <span class="footer-link">📍 Улаанбаатар, Монгол Улс</span>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 The Mongolz CS2 Server (MZ). Бүх эрх хуулиар хамгаалагдсан.</span>
+      <span>© 2026 Mongol KhaaD CS2 Server (MK). Бүх эрх хуулиар хамгаалагдсан.</span>
       <span class="footer-made">Made with ❤️ in Ulaanbaatar, Mongolia 🇲🇳</span>
     </div>
   </div>
@@ -2027,9 +2089,9 @@
 <aside class="mob-side-drawer" id="mobileSideDrawer" aria-label="Бүх хуудсууд">
   <div class="mob-drawer-header">
     <div class="mob-drawer-brand">
-      <span class="mob-drawer-logo">MZ</span>
+      <span class="mob-drawer-logo">MK</span>
       <div>
-        <strong>THE MONGOLZ CS2</strong>
+        <strong>Mongol KhaaD CS2</strong>
         <span>Бүх цэс & Хуудсууд</span>
       </div>
     </div>
@@ -2253,12 +2315,12 @@
     <form id="srBookingForm" onsubmit="confirmServerRental(event)" style="display:flex;flex-direction:column;gap:8px">
       <div class="sr-modal-info" id="srModalInfo">128-tick · 10 Slot · Өөрийн RCON код & Server нууц үг</div>
 
-      <label class="cw-form-label">📅 Түрээслэх хугацаа (1 өдөр = 30,000 MZ)</label>
+      <label class="cw-form-label">📅 Түрээслэх хугацаа (1 өдөр = 30,000 KD)</label>
       <select id="srDaysSelect" class="steam-input" onchange="updateServerRentalTotal()">
-        <option value="1">1 өдөр (24 цаг) — 30,000 MZ</option>
-        <option value="2">2 өдөр (48 цаг) — 60,000 MZ</option>
-        <option value="3">3 өдөр (72 цаг) — 90,000 MZ</option>
-        <option value="7">7 өдөр (1 долоо хоног) — 190,000 MZ (-10%)</option>
+        <option value="1">1 өдөр (24 цаг) — 30,000 KD</option>
+        <option value="2">2 өдөр (48 цаг) — 60,000 KD</option>
+        <option value="3">3 өдөр (72 цаг) — 90,000 KD</option>
+        <option value="7">7 өдөр (1 долоо хоног) — 190,000 KD (-10%)</option>
       </select>
 
       <label class="cw-form-label">🔑 RCON Нууц үг (rcon_password)</label>
@@ -2280,7 +2342,7 @@
 
       <div style="display:flex;gap:10px;margin-top:12px">
         <button type="button" class="cw-btn-outline" style="flex:1" onclick="closeServerRentalModal()">Болих</button>
-        <button type="submit" class="cw-btn-gold" id="srConfirmBtn" style="flex:2">⚡ Түрээслэх (30,000 MZ)</button>
+        <button type="submit" class="cw-btn-gold" id="srConfirmBtn" style="flex:2">⚡ Түрээслэх (30,000 KD)</button>
       </div>
     </form>
 
@@ -2306,7 +2368,7 @@
   </div>
 </div>
 
-<script src="app.js?v=20261209e"></script>
-<script src="mz-upgrade.js?v=20261209e"></script>
+<script src="app.js?v=20261210a"></script>
+<script src="mz-upgrade.js?v=20261210a"></script>
 </body>
 </html>

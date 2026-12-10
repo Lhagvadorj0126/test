@@ -1,5 +1,5 @@
 /* ==========================================
-   THE MONGOLZ GDG SERVER — JAVASCRIPT
+   MONGOL KHAAD GDG SERVER — JAVASCRIPT
    ========================================== */
 
 // ===================== TOAST SYSTEM =====================
@@ -23,7 +23,7 @@ function showToast(type, icon, title, msg, duration = 3500) {
 
 // ===================== COPY IP =====================
 function copyIP() {
-  const ip = 'connect.mongolz.gg';
+  const ip = 'connect.mongolkhaad.gg';
   navigator.clipboard.writeText(`connect ${ip}`).then(() => {
     showToast('success', '📋', 'IP Хуулагдлаа!', `Console: connect ${ip}`, 3000);
   }).catch(() => {
@@ -255,7 +255,7 @@ function renderMatches() {
         if (isFeaturedPov && typeof watchMatchInArena === 'function') {
           watchMatchInArena(m, true);
         } else {
-          navigator.clipboard?.writeText(`connect match${m.id}.mongolz.gg`).catch(() => {});
+          navigator.clipboard?.writeText(`connect match${m.id}.mongolkhaad.gg`).catch(() => {});
           showToast('info', '⚡', `Server #${m.id} (${m.map}) — IP хуулагдлаа`,
             `3D POV зөвхөн Server #1, #2, #3 дээр ажиллана (Host Load Protection).`, 3500);
         }
@@ -391,7 +391,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Welcome toast
   setTimeout(() => {
-    showToast('gold', '🏆', 'The MongolZ GDG Server-т тавтай морил!',
+    showToast('gold', '🏆', 'Mongol KhaaD GDG Server-т тавтай морил!',
       '847 тоглогч онлайн байна', 4000);
   }, 1200);
 });
@@ -1047,7 +1047,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// ===================== MZ COIN & SHOP SYSTEM =====================
+// ===================== KHAAD COIN & SHOP SYSTEM =====================
 
 let mzBalance = 2500;
 let currentRank = null; // { id, name, color, badge, durationText }
@@ -1080,7 +1080,7 @@ const SHOP_RANKS = [
       'Раунд бүрд +100 HP / Kevlar + Helmet (Public)',
       'Kill хийхэд +15 HP нэмэгдэх & Grenade багц',
       '!ws !knife !gloves бүх Float тохируулах эрх',
-      'MZ Coin 1.2x хурдан цуглуулах'
+      'Khaad Coin 1.2x хурдан цуглуулах'
     ]
   },
   {
@@ -1134,7 +1134,7 @@ const SHOP_RANKS = [
       '!ban / !unban / !addban бүрэн админ цэс (!admin)',
       'Map солих, Warmup/Pause удирдах, RCON хязгаарлагдмал эрх',
       'Бүх 40x 5v5 болон Public серверт дараалалгүй + Спек эрх',
-      'Сар бүр +5,000 MZ Coin урамшуулал & Тусгай Admin Skin'
+      'Сар бүр +5,000 Khaad Coin урамшуулал & Тусгай Admin Skin'
     ]
   },
   {
@@ -1153,7 +1153,7 @@ const SHOP_RANKS = [
       'Бүрэн RCON эрх, сервер тохиргоо & Модератор томилох',
       '5v5 Тэмцээн удирдах, Бүх бан цуцлах & Тусгай команд',
       'Серверт ороход бүх тоглогчийн дэлгэц дээр Overlord мэндчилгээ гарна',
-      'Сар бүр +15,000 MZ Coin + ★ Golden Knife Кейс 3ш үнэгүй'
+      'Сар бүр +15,000 Khaad Coin + ★ Golden Knife Кейс 3ш үнэгүй'
     ]
   }
 ];
@@ -1263,7 +1263,7 @@ function renderPerksShop() {
         </div>
         <div class="perk-desc">${p.desc}</div>
         <div class="perk-footer">
-          <div class="perk-cost">${formatNum(p.price)} MZ</div>
+          <div class="perk-cost">${formatNum(p.price)} KD</div>
           <button class="perk-buy-btn" onclick="buyPerk('${p.id}')">
             ${owned ? '✓ Авсан (Дахин авах)' : '🛒 Авах'}
           </button>
@@ -1282,7 +1282,7 @@ function renderCoinsShop() {
       <div class="coin-pack-card">
         ${pack.bonus > 0 ? `<div class="coin-pack-bonus">${pack.tag}</div>` : ''}
         <div class="mz-coin-icon lg" style="margin-bottom:6px">MZ</div>
-        <div class="coin-pack-amount">${formatNum(total)} MZ</div>
+        <div class="coin-pack-amount">${formatNum(total)} KD</div>
         <div class="coin-pack-mnt">${formatNum(pack.mnt)}₮ ${pack.bonus > 0 ? `<span style="color:#4ade80;font-size:0.8rem">(+${formatNum(pack.bonus)} бонус)</span>` : ''}</div>
         <button class="btn-topup-main" style="width:100%" onclick="openTopupModal(${idx})">
           ⚡ Цэнэглэх
@@ -1336,8 +1336,8 @@ function buyRank(rankId) {
   const cost = Math.round((r.basePrice * dur.mult) / 100) * 100;
 
   if (mzBalance < cost) {
-    showToast('info', '🪙', 'MZ Coin хүрэлцэхгүй байна!',
-      `${r.name} авахад ${formatNum(cost)} MZ шаардлагатай. Дансаа цэнэглэнэ үү.`, 4000);
+    showToast('info', '🪙', 'Khaad Coin хүрэлцэхгүй байна!',
+      `${r.name} авахад ${formatNum(cost)} KD шаардлагатай. Дансаа цэнэглэнэ үү.`, 4000);
     openTopupModal();
     return;
   }
@@ -1372,8 +1372,8 @@ function buyPerk(perkId) {
   if (!p) return;
 
   if (mzBalance < p.price) {
-    showToast('info', '🪙', 'MZ Coin хүрэлцэхгүй байна!',
-      `${p.name} авахад ${formatNum(p.price)} MZ шаардлагатай.`, 4000);
+    showToast('info', '🪙', 'Khaad Coin хүрэлцэхгүй байна!',
+      `${p.name} авахад ${formatNum(p.price)} KD шаардлагатай.`, 4000);
     openTopupModal();
     return;
   }
@@ -1396,7 +1396,7 @@ function buyPerk(perkId) {
 }
 
 function claimDailyBonus() {
-  // Daily free MZ Coin bonus disabled
+  // Daily free Khaad Coin bonus disabled
   return;
 }
 
@@ -1408,7 +1408,7 @@ function renderModalTopupPackages() {
     const total = p.coins + p.bonus;
     return `
       <div class="tp-item ${idx === selectedTopupIdx ? 'active' : ''}" onclick="selectTopupPackage(${idx})">
-        <div class="tp-coins">+${formatNum(total)} MZ</div>
+        <div class="tp-coins">+${formatNum(total)} KD</div>
         <div class="tp-mnt">${formatNum(p.mnt)}₮</div>
       </div>
     `;
@@ -1418,7 +1418,7 @@ function renderModalTopupPackages() {
   const priceEl = document.getElementById('topupPriceMNT');
   const coinsEl = document.getElementById('topupCoinsReceive');
   if (priceEl) priceEl.textContent = `${formatNum(cur.mnt)}₮`;
-  if (coinsEl) coinsEl.textContent = `+${formatNum(cur.coins + cur.bonus)} MZ`;
+  if (coinsEl) coinsEl.textContent = `+${formatNum(cur.coins + cur.bonus)} KD`;
 }
 
 function selectTopupPackage(idx) {
@@ -1451,8 +1451,8 @@ function confirmTopup() {
   updateMzWalletUI();
   closeTopupModal();
 
-  showToast('gold', '⚡', `+${formatNum(total)} MZ Coin цэнэглэгдлээ!`,
-    `Төлбөрийн хэлбэр: ${selectedPaymentMethod} · Таны үлдэгдэл: ${formatNum(mzBalance)} MZ`, 4500);
+  showToast('gold', '⚡', `+${formatNum(total)} Khaad Coin цэнэглэгдлээ!`,
+    `Төлбөрийн хэлбэр: ${selectedPaymentMethod} · Таны үлдэгдэл: ${formatNum(mzBalance)} KD`, 4500);
 }
 
 // Init Shop on load (Ranks rendered by mz-upgrade.js)
@@ -2272,7 +2272,7 @@ function initCs2ChickenEngine() {
 
         chickenKills += 1;
 
-        // Update HUD (Fun mode — no MZ Coin reward for chickens)
+        // Update HUD (Fun mode — no Khaad Coin reward for chickens)
         const kEl = document.getElementById('chickenKillsVal');
         const sEl = document.getElementById('chickenStreakVal');
         if (kEl) kEl.textContent = chickenKills;
@@ -2421,7 +2421,7 @@ function initCs2ChickenEngine() {
       if (f.life >= f.maxLife) cs2Feathers.splice(i, 1);
     }
 
-    // 7. Floating +MZ Coin & AK-47 Kill texts
+    // 7. Floating +Khaad Coin & AK-47 Kill texts
     for (let i = cs2FloatingTexts.length - 1; i >= 0; i--) {
       const ft = cs2FloatingTexts[i];
       ft.y += ft.vy;
@@ -2506,7 +2506,7 @@ function redirectToRealSteamOpenID() {
 }
 
 function handleDiscordClick(e) {
-  showToast('info', '💬', 'The MongolZ GDG Discord', 'Албан ёсны Discord сервер лүү шилжиж байна...', 3000);
+  showToast('info', '💬', 'Mongol KhaaD GDG Discord', 'Албан ёсны Discord сервер лүү шилжиж байна...', 3000);
 }
 
 function loadSavedSteamUser() {
@@ -2544,7 +2544,7 @@ function loadSavedSteamUser() {
       }
       renderSteamNav();
       setTimeout(() => {
-        showToast('gold', '🎮', `Steam OpenID Баталгаажлаа!`, `SteamID64: ${verifiedSteamId} · +1,000 MZ Coin урамшуулал орлоо!`, 5000);
+        showToast('gold', '🎮', `Steam OpenID Баталгаажлаа!`, `SteamID64: ${verifiedSteamId} · +1,000 Khaad Coin урамшуулал орлоо!`, 5000);
       }, 600);
       return;
     }
@@ -2613,7 +2613,7 @@ function confirmSteamLink() {
     steamBonusReceived = true;
     mzBalance += 1000;
     updateMzWalletUI();
-    showToast('gold', '🎁', `Steam холбогдлоо: ${nick}!`, '+1,000 MZ Coin урамшуулал таны дансанд орлоо!', 4500);
+    showToast('gold', '🎁', `Steam холбогдлоо: ${nick}!`, '+1,000 Khaad Coin урамшуулал таны дансанд орлоо!', 4500);
   } else {
     showToast('success', '✅', `Steam профайл шинэчлэгдлээ: ${nick}`, `SteamID: ${cleanId}`, 3200);
   }
@@ -2811,22 +2811,22 @@ function copySteamId(id) {
 const INITIAL_CHAT_MESSAGES = [
   { tag: '[VIP+]', tagColor: '#f0a800', author: 'bLitz', text: '5v5 #12 сервер дээр +2 хүн дутуу байна орж ирээрэй манайхаан!' },
   { tag: '[MOD]', tagColor: '#a855f7', author: 'Techno', text: 'Шинэ өвлийн цастай фон болон AK-47 тахиа бууддаг гоё болсон байна шүү 🔥' },
-  { tag: '[VIP]', tagColor: '#22c55e', author: 'Senzu', text: 'Алтан тахиа буудаад +50 MZ Coin авчихлаа хаха 🐔👑' },
+  { tag: '[VIP]', tagColor: '#22c55e', author: 'Senzu', text: 'Алтан тахиа буудаад +50 Khaad Coin авчихлаа хаха 🐔👑' },
   { tag: '[PRO]', tagColor: '#3b82f6', author: '910', text: 'Skin changer дээр AWP Dragon Lore FN тавьчихсан, сервер дээр гялалзаж байна' },
-  { tag: '[ADMIN]', tagColor: '#ef4444', author: 'DarkMeister', text: 'Steam аккаунтаа холбовол +1,000 MZ Coin үнэгүй өгч байгаа шүү!' }
+  { tag: '[ADMIN]', tagColor: '#ef4444', author: 'DarkMeister', text: 'Steam аккаунтаа холбовол +1,000 Khaad Coin үнэгүй өгч байгаа шүү!' }
 ];
 
 const INITIAL_DROPS = [
   '🔪 <strong>bLitz</strong> Skin Changer дээр <strong>Karambit | Gamma Doppler</strong> тохирууллаа!',
   '👑 <strong>Techno</strong> Дэлгүүрээс <strong>VIP+ (30 хоног)</strong> эрх идэвхжүүллээ!',
   '🔨 <strong>GDG Shield AI</strong> тоглогч <strong>xX_SpinBot_Xx</strong>-ийг Aimbot шалтгаанаар бандлаа!',
-  '🐔 <strong>Senzu</strong> [AK-47]-аар <strong>Golden MongolZ Chicken</strong> буудаж <strong>+50 MZ</strong> авлаа!'
+  '🐔 <strong>Senzu</strong> [AK-47]-аар <strong>Golden MongolZ Chicken</strong> буудаж <strong>+50 KD</strong> авлаа!'
 ];
 
 const BOT_CHAT_POOL = [
   { tag: '[VIP+]', tagColor: '#f0a800', author: 'maaRaa', text: 'DM сервер дээр AK-47 халаалт хийе орж ирээрэй!' },
   { tag: '[VIP]', tagColor: '#22c55e', author: 'Chinggis', text: 'Mirage 5v5 #04 эхлэх гэж байна +1!' },
-  { tag: '[PLAYER]', tagColor: '#94a3b8', author: 'Temujin', text: 'Тахиа буудсаар байгаад VIP авах MZ Coin цуглуулчихлаа 😂' },
+  { tag: '[PLAYER]', tagColor: '#94a3b8', author: 'Temujin', text: 'Тахиа буудсаар байгаад VIP авах Khaad Coin цуглуулчихлаа 😂' },
   { tag: '[MOD]', tagColor: '#a855f7', author: 'tikuak', text: 'Cheater харвал чат дээр бичээрэй, шууд шалгаад бан хийнэ 🛡️' }
 ];
 
@@ -2996,7 +2996,7 @@ const ARENA_CHANNELS = [
 const ARENA_SPONSORS = [
   {
     badge: 'OFFICIAL SERVER PARTNER',
-    brand: 'THE MONGOLZ GDG STORE',
+    brand: 'MONGOL KHAAD GDG STORE',
     title: 'VIP+ БАГЦ АВААД БҮХ СЕРВЕРТ ДАРААЛАЛГҮЙ НЭВТРЭЭРЭЙ',
     desc: 'Алтан [VIP+] чат цол, MVP дуу, Double Jump, Neon Trail болон 90 хоногийн багцад -20% хямдрал идэвхтэй байна!',
     ctaText: '🛒 Дэлгүүр лүү очих',
@@ -3008,7 +3008,7 @@ const ARENA_SPONSORS = [
     title: 'CS2 360Hz МОНИТОР & ХУЛГАНА — GDG ТОГЛОГЧДОД -15% OFF',
     desc: 'Pro тоглогчдын ашигладаг ZOWIE, Logitech Superlight 2 болон Wooting гар дээр MONGOLZ промо кодоор хямдрал аваарай.',
     ctaText: '🎁 Промо код хуулах',
-    ctaAction: "navigator.clipboard?.writeText('MONGOLZ2026');showToast('gold','🎁','Промо код хуулагдлаа: MONGOLZ2026','Бүх партнёр дэлгүүрт 15% хямдарна',3500)"
+    ctaAction: "navigator.clipboard?.writeText('KHAAD2026');showToast('gold','🎁','Промо код хуулагдлаа: KHAAD2026','Бүх партнёр дэлгүүрт 15% хямдарна',3500)"
   },
   {
     badge: 'ADVERTISE ON GDG ARENA',
@@ -3352,11 +3352,11 @@ function cycleStreamSpectator() {
 function launchCs2GotvConnect() {
   const ch = ARENA_CHANNELS[activeChannelIdx] || ARENA_CHANNELS[0];
   const gotvPort = 27020 + (activeChannelIdx + 1);
-  const cmd = `connect connect.mongolz.gg:${gotvPort}`;
+  const cmd = `connect connect.mongolkhaad.gg:${gotvPort}`;
   navigator.clipboard?.writeText(cmd).catch(() => {});
   showToast('gold', '🎮', `CS2 GOTV Spectator (#${ch.id} ${ch.map})`,
     `Консол команд хуулагдлаа: ${cmd}`, 4000);
-  window.location.href = `steam://connect/connect.mongolz.gg:${gotvPort}`;
+  window.location.href = `steam://connect/connect.mongolkhaad.gg:${gotvPort}`;
 }
 
 function openAdBookingModal() {
@@ -4010,7 +4010,7 @@ function renderCaseSelector() {
   const grid = document.getElementById('caseSelectorGrid');
   if (!grid) return;
   grid.innerHTML = CS2_CASES.map((c, idx) => {
-    let priceLabel = `${formatNum(c.price)} MZ`;
+    let priceLabel = `${formatNum(c.price)} KD`;
     if (c.isEloCase) {
       priceLabel = eloFreeCaseKeys > 0
         ? `🔑 ҮНЭГҮЙ (${eloFreeCaseKeys} ЭРХ)`
@@ -4041,7 +4041,7 @@ function selectCaseTier(idx) {
   const nextMilestone = (Math.floor(userTotalElo / ELO_MILESTONE_STEP) + 1) * ELO_MILESTONE_STEP;
   const costTxt = c.isEloCase
     ? (eloFreeCaseKeys > 0 ? `ҮНЭГҮЙ · ${eloFreeCaseKeys} ЭРХ БАЙНА` : `${formatNum(nextMilestone - userTotalElo)} ELO ДУТУУ`)
-    : `${formatNum(c.price)} MZ`;
+    : `${formatNum(c.price)} KD`;
   document.getElementById('activeCaseCostText').textContent = costTxt;
 
   const winBanner = document.getElementById('caseWinBanner');
@@ -4059,7 +4059,7 @@ function renderCaseContents(c) {
       <div class="cc-item-emoji">${item.emoji}</div>
       <div class="cc-item-wep">${item.weaponName}</div>
       <div class="cc-item-skin">${item.skinName}</div>
-      <div class="cc-item-val">${formatNum(item.sellPrice)} MZ</div>
+      <div class="cc-item-val">${formatNum(item.sellPrice)} KD</div>
     </div>
   `).join('');
 }
@@ -4120,7 +4120,7 @@ function spinCaseRoulette() {
     updateEloMilestoneUI();
   } else {
     if (mzBalance < c.price) {
-      showToast('info', '🪙', 'MZ Coin хүрэлцэхгүй байна!', `${c.name} задлахад ${formatNum(c.price)} MZ шаардлагатай.`, 3500);
+      showToast('info', '🪙', 'Khaad Coin хүрэлцэхгүй байна!', `${c.name} задлахад ${formatNum(c.price)} KD шаардлагатай.`, 3500);
       openTopupModal();
       return;
     }
@@ -4194,7 +4194,7 @@ function spinCaseRoulette() {
     const nextMilestone = (Math.floor(userTotalElo / ELO_MILESTONE_STEP) + 1) * ELO_MILESTONE_STEP;
     const costTxt = c.isEloCase
       ? (eloFreeCaseKeys > 0 ? `ҮНЭГҮЙ · ${eloFreeCaseKeys} ЭРХ БАЙНА` : `${formatNum(nextMilestone - userTotalElo)} ELO ДУТУУ`)
-      : `${formatNum(c.price)} MZ`;
+      : `${formatNum(c.price)} KD`;
     document.getElementById('activeCaseCostText').textContent = costTxt;
 
     showCaseWinResult(winningItem);
@@ -4221,7 +4221,7 @@ function showCaseWinResult(item) {
   }
 
   document.getElementById('wonItemFullName').textContent = `${item.weaponName} | ${item.skinName}`;
-  document.getElementById('wonItemSellPrice').textContent = `${formatNum(item.sellPrice)} MZ`;
+  document.getElementById('wonItemSellPrice').textContent = `${formatNum(item.sellPrice)} KD`;
   document.getElementById('wonItemSellBtnVal').textContent = formatNum(item.sellPrice);
 
   const sellBtn = document.getElementById('btnSellWonItem');
@@ -4240,7 +4240,7 @@ function showCaseWinResult(item) {
 
   showToast(isGold ? 'gold' : 'success', item.emoji,
     `Кейснээс уналаа: ${item.weaponName} | ${item.skinName}!`,
-    `Үнэлгээ: ${formatNum(item.sellPrice)} MZ Coin`, 4200);
+    `Үнэлгээ: ${formatNum(item.sellPrice)} Khaad Coin`, 4200);
 }
 
 function equipWonCaseItem() {
@@ -4277,10 +4277,10 @@ function sellWonCaseItem() {
   const sellBtn = document.getElementById('btnSellWonItem');
   if (sellBtn) {
     sellBtn.disabled = true;
-    sellBtn.textContent = `✓ Зарагдсан (+${formatNum(lastWonCaseItem.sellPrice)} MZ)`;
+    sellBtn.textContent = `✓ Зарагдсан (+${formatNum(lastWonCaseItem.sellPrice)} KD)`;
   }
 
-  showToast('gold', '🪙', `+${formatNum(lastWonCaseItem.sellPrice)} MZ Coin нэмэгдлээ!`,
+  showToast('gold', '🪙', `+${formatNum(lastWonCaseItem.sellPrice)} Khaad Coin нэмэгдлээ!`,
     `${lastWonCaseItem.weaponName} | ${lastWonCaseItem.skinName} амжилттай зарагдлаа.`, 3200);
 }
 
@@ -4288,7 +4288,7 @@ function renderCaseWonHistory() {
   const list = document.getElementById('caseWonHistoryList');
   if (!list) return;
   if (caseWonHistory.length === 0) {
-    list.innerHTML = `<div style="color:var(--text-muted);font-size:0.85rem;font-family:var(--font-heading);padding:6px">Одоогоор кейс задлаагүй байна. 50,000 ELO хүрэх бүрдээ эсвэл MZ Coin-оор кейс задлаарай!</div>`;
+    list.innerHTML = `<div style="color:var(--text-muted);font-size:0.85rem;font-family:var(--font-heading);padding:6px">Одоогоор кейс задлаагүй байна. 50,000 ELO хүрэх бүрдээ эсвэл Khaad Coin-оор кейс задлаарай!</div>`;
     return;
   }
   list.innerHTML = caseWonHistory.slice(0, 12).map(it => `

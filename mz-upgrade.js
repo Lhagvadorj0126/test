@@ -1,5 +1,5 @@
 ﻿/* ==========================================================================
-   THE MONGOLZ CS2 SERVER — COMPLETE FEATURE UPGRADE MODULE (mz-upgrade.js)
+   MONGOL KHAAD CS2 SERVER — COMPLETE FEATURE UPGRADE MODULE (mz-upgrade.js)
    1. Multi-page SPA Router (Home, Live, Servers, Skins, Cases, Shop, Top15, Community, Banlist)
    2. Ulaanbaatar, Mongolia Real-Time 4-Season Weather Engine + Manual Override
    3. Exact Server Lineup (2x Public 24-slot, 2x DM, 1x KZ/Bhop, 40x 5v5) + Map Backgrounds
@@ -841,31 +841,31 @@ const COMMUNITY_SERVERS = [
     id: 'pub1', mode: 'public', title: 'PUBLIC #1', badge: '24 SLOT',
     desc: '24 хүнтэй сонгодог Public сервер · Бүх skin, VIP +HP, хөгжилтэй тоглолт.',
     players: 22, maxPlayers: 24, map: 'de_dust2', tick: '128-tick', basePing: 15,
-    ip: 'connect.mongolz.gg:27015', tags: ['24 Slot', 'Auto-Balance', '!ws !knife']
+    ip: 'connect.mongolkhaad.gg:27015', tags: ['24 Slot', 'Auto-Balance', '!ws !knife']
   },
   {
     id: 'pub2', mode: 'public', title: 'PUBLIC #2', badge: '24 SLOT',
     desc: '24 хүнтэй Public #2 · Mirage / Inferno / Dust2 rotation, шинэ тоглогчдод нээлттэй.',
     players: 19, maxPlayers: 24, map: 'de_mirage', tick: '128-tick', basePing: 17,
-    ip: 'connect.mongolz.gg:27016', tags: ['24 Slot', 'Map Vote', 'Fun']
+    ip: 'connect.mongolkhaad.gg:27016', tags: ['24 Slot', 'Map Vote', 'Fun']
   },
   {
     id: 'dm1', mode: 'deathmatch', title: 'DEATHMATCH #1 (FFA)', badge: 'AIM WARMUP',
     desc: '128-tick Free-For-All DM сервер · Шууд respawn, AK/M4/AWP бэлтгэл.',
     players: 18, maxPlayers: 20, map: 'de_mirage', tick: '128-tick', basePing: 16,
-    ip: 'connect.mongolz.gg:27017', tags: ['FFA', 'Instant Respawn', '128-tick']
+    ip: 'connect.mongolkhaad.gg:27017', tags: ['FFA', 'Instant Respawn', '128-tick']
   },
   {
     id: 'dm2', mode: 'deathmatch', title: 'DEATHMATCH #2 (HS / PISTOL)', badge: 'HEADSHOT',
     desc: 'Headshot & Pistol aim дасгалжуулалт · Pro тоглогчид шиг буудлагаа сайжруул.',
     players: 16, maxPlayers: 20, map: 'de_dust2', tick: '128-tick', basePing: 19,
-    ip: 'connect.mongolz.gg:27018', tags: ['HS Only', 'Pistols', '128-tick']
+    ip: 'connect.mongolkhaad.gg:27018', tags: ['HS Only', 'Pistols', '128-tick']
   },
   {
     id: 'kz1', mode: 'kz', title: 'KZ / BHOP #1', badge: '★ RECORDS',
     desc: 'KZ Climb & Bunny Hop сервер · Timer, checkpoint, дэлхийн болон Монголын рекорд.',
     players: 18, maxPlayers: 32, map: 'kz_neon_bhop', tick: '128-tick', basePing: 21,
-    ip: 'connect.mongolz.gg:27019', tags: ['Timer', 'KZ + Bhop', 'Top 15 DB']
+    ip: 'connect.mongolkhaad.gg:27019', tags: ['Timer', 'KZ + Bhop', 'Top 15 DB']
   }
 ];
 
@@ -910,7 +910,7 @@ window.copyWaitingMatchIP = function() {
   }
   const matchId = target ? target.id : 38;
   const mapName = target ? target.map : 'de_mirage';
-  const ip = `connect.mongolz.gg:${27050 + matchId}`;
+  const ip = `connect.mongolkhaad.gg:${27050 + matchId}`;
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(`connect ${ip}`).catch(() => {});
   }
@@ -1036,7 +1036,7 @@ window.renderMatches = function() {
     const numEl = card.querySelector('.match-server-num');
     const idMatch = numEl ? numEl.textContent.match(/#(\d+)/) : null;
     const matchId = idMatch ? parseInt(idMatch[1], 10) : (idx + 1);
-    const serverIp = `connect.mongolz.gg:${27050 + matchId}`;
+    const serverIp = `connect.mongolkhaad.gg:${27050 + matchId}`;
     const basePing = 14 + (matchId % 9);
 
     const headerEl = card.querySelector('.match-header');
@@ -1194,10 +1194,10 @@ function upgradeCasesToExactThree() {
     {
       id: 'standard_10k',
       name: '📦 STANDARD CASE (10K MZ)',
-      sub: '10,000 MZ Coin — CS2-ийн хамгийн эрэлттэй бууны skin-үүд унана',
+      sub: '10,000 Khaad Coin — CS2-ийн хамгийн эрэлттэй бууны skin-үүд унана',
       emoji: '📦',
       price: 10000,
-      badge: '10,000 MZ',
+      badge: '10,000 KD',
       accent: '#3b82f6',
       items: [
         { weaponId: 'usps', weaponName: 'USP-S', skinName: 'Neo-Noir', emoji: '🌙', rarity: 'classified', color: '#d32ce6', sellPrice: 6500, weight: 28, color1: '#9b2ef4', color2: '#1a0a2e', float: 0.06, wear: 'Minimal Wear' },
@@ -1211,7 +1211,7 @@ function upgradeCasesToExactThree() {
     {
       id: 'elite_50k',
       name: '👑 ELITE KNIFE & GLOVE CASE (50K MZ)',
-      sub: '50,000 MZ Coin — Ховор Skin-үүд + Аз таарвал ★ Хутга & Бээлий унана!',
+      sub: '50,000 Khaad Coin — Ховор Skin-үүд + Аз таарвал ★ Хутга & Бээлий унана!',
       emoji: '👑',
       price: 50000,
       badge: '★ ХУТГА & БЭЭЛИЙ',
@@ -1383,7 +1383,7 @@ function renderExactRanksShop() {
         </div>
 
         <div class="rank-price-box">
-          <div class="rank-price">${dur.price.toLocaleString()} <small>MZ COIN</small></div>
+          <div class="rank-price">${dur.price.toLocaleString()} <small>KHAAD COIN</small></div>
           <div class="rank-dur-row">
             <span class="rank-dur-pill">⏱ ${dur.label}</span>
             <span class="rank-srv-pill">${rank.needsServer ? '🖥️ Сервер сонгоно' : '🌐 Бүх 45 сервер'}</span>
@@ -1395,7 +1395,7 @@ function renderExactRanksShop() {
         </ul>
 
         <button class="rank-buy-btn" onclick="openRankWarningModal('${rank.id}')">
-          ${isActive ? '✅ Идэвхтэй эрх (Сунгах)' : `🛒 Худалдан авах · ${dur.price.toLocaleString()} MZ`}
+          ${isActive ? '✅ Идэвхтэй эрх (Сунгах)' : `🛒 Худалдан авах · ${dur.price.toLocaleString()} KD`}
         </button>
       </div>
     `;
@@ -1422,8 +1422,8 @@ function openRankWarningModal(rankId) {
           <div style="font-size:0.8rem;color:var(--text-secondary)">Хугацаа: <strong>${dur.label}</strong></div>
         </div>
         <div style="text-align:right">
-          <div style="font-family:var(--font-display);font-size:1.15rem;font-weight:900;color:#ffd000">${dur.price.toLocaleString()} MZ</div>
-          <div style="font-size:0.74rem;color:var(--text-muted)">Таны үлдэгдэл: ${(window.mzBalance || 0).toLocaleString()} MZ</div>
+          <div style="font-family:var(--font-display);font-size:1.15rem;font-weight:900;color:#ffd000">${dur.price.toLocaleString()} KD</div>
+          <div style="font-size:0.74rem;color:var(--text-muted)">Таны үлдэгдэл: ${(window.mzBalance || 0).toLocaleString()} KD</div>
         </div>
       </div>
     `;
@@ -1459,7 +1459,7 @@ function executeConfirmedRankPurchase() {
 
   if (typeof mzBalance !== 'undefined' && mzBalance < dur.price) {
     closeRankWarningModal();
-    showToast('warning', '🪙', 'MZ Coin хүрэлцэхгүй байна', `${dur.price.toLocaleString()} MZ шаардлагатай. Дээд хэсгээс MZ Coin цэнэглээрэй!`, 4000);
+    showToast('warning', '🪙', 'Khaad Coin хүрэлцэхгүй байна', `${dur.price.toLocaleString()} KD шаардлагатай. Дээд хэсгээс Khaad Coin цэнэглээрэй!`, 4000);
     if (typeof openTopupModal === 'function') openTopupModal();
     return;
   }
@@ -1684,7 +1684,7 @@ function renderTop15Leaderboard() {
     }).join('');
 
     if (showTop50Expanded) {
-      html += `<tr class="lb-cutoff-row"><td colspan="8">▼ #16 – #50: 🥉 ХҮРЭЛ КАРТЫН БҮС (5,000 MZ COIN БЭЛЭГ)</td></tr>`;
+      html += `<tr class="lb-cutoff-row"><td colspan="8">▼ #16 – #50: 🥉 ХҮРЭЛ КАРТЫН БҮС (5,000 KHAAD COIN БЭЛЭГ)</td></tr>`;
       html += EXTENDED_RANKED_PLAYERS.map((name, i) => {
         const rotatedName = EXTENDED_RANKED_PLAYERS[(i + offset) % EXTENDED_RANKED_PLAYERS.length];
         return buildTop15RowHtml(rotatedName, 15 + i, true, cfg, offset, kzMaps);
@@ -1840,8 +1840,8 @@ const DEFAULT_COMMUNITY_POSTS = [
     cat: 'discussion',
     catLabel: '💬 Санал бодол',
     time: '2 өдрийн өмнө',
-    title: '50,000 MZ Кейснээс Butterfly Fade унагасан хүн байна уу?',
-    body: 'Сая 50k ELO хүрээд үнэгүй кейсээ задалсан чинь AK-47 Vulcan уналаа. Одоо 50k MZ цуглуулж байгаад Elite Knife кейс задлах гэж байна, амжилт хүсээрэй!',
+    title: '50,000 KD Кейснээс Butterfly Fade унагасан хүн байна уу?',
+    body: 'Сая 50k ELO хүрээд үнэгүй кейсээ задалсан чинь AK-47 Vulcan уналаа. Одоо 50k KD цуглуулж байгаад Elite Knife кейс задлах гэж байна, амжилт хүсээрэй!',
     likes: 53,
     liked: false,
     comments: []
@@ -2374,7 +2374,7 @@ async function loadRealCS2SkinImagesFromAPI() {
             filterCss: ''
           },
           {
-            name: 'MongolZ Gold Showcase',
+            name: 'Mongol KhaaD Gold Showcase',
             rarity: 'covert',
             emoji: '👑',
             image: ag.image,
@@ -2401,7 +2401,7 @@ async function loadRealCS2SkinImagesFromAPI() {
       }
 
       if (apiAgents.length > 0) {
-        // Keep 4 exclusive MongolZ VIP/Admin/Overlord models at the end
+        // Keep 4 exclusive Mongol KhaaD VIP/Admin/Overlord models at the end
         const exclusives = (WEAPONS.agents || []).filter(a => a.id.includes('vip') || a.id.includes('admin') || a.id.includes('overlord'));
         WEAPONS.agents = [...apiAgents, ...exclusives];
         const tabBtn = document.getElementById('scAgentsTabBtn');
@@ -2748,7 +2748,7 @@ function switchExportTab(tab) {
 
   if (tab === 'chat') {
     const lines = [
-      `// === THE MONGOLZ CS2 SERVER (!wp / WeaponPaints) ===`,
+      `// === MONGOL KHAAD CS2 SERVER (!wp / WeaponPaints) ===`,
       `// Тоглоом руу ороод чат дээр !wp гэж бичээд скинээ синк хийнэ үү:`,
       `!wp`
     ];
@@ -2964,7 +2964,7 @@ function renderClanWarTopCards() {
           <span class="cw-bounty-badge" style="margin-left:6px">🔥 ${topStreakClan.streak}x Streak</span>
         </div>
         <div style="font-size:0.78rem;color:#fecaca;margin-top:4px">
-          Тэднийг ялсан анхны клан: <strong style="color:#fde047">+${bountyAmt.toLocaleString()} MZ Coin</strong> шууд авна!
+          Тэднийг ялсан анхны клан: <strong style="color:#fde047">+${bountyAmt.toLocaleString()} Khaad Coin</strong> шууд авна!
         </div>
       </div>
       <button type="button" class="cw-btn-danger" onclick="challengeSpecificClan('${topStreakClan.id}')">🎯 Bounty Агнах</button>
@@ -2986,7 +2986,7 @@ function renderClanWarMaps() {
         <div class="cw-map-content">
           <div class="cw-map-top">
             <span class="cw-map-name">${m.emoji} ${m.name}</span>
-            <span class="cw-map-tax">+${m.tax.toLocaleString()} MZ/өдөр</span>
+            <span class="cw-map-tax">+${m.tax.toLocaleString()} KD/өдөр</span>
           </div>
           <div class="cw-map-king">
             <div class="cw-map-king-lbl">👑 ОДООГИЙН МАПЫН ЭЗЭН</div>
@@ -3015,7 +3015,7 @@ function renderClanWarRankings() {
   const sorted = [...cwClans].sort((a, b) => b.elo - a.elo);
   tbody.innerHTML = sorted.map((c, idx) => {
     const isMine = cwUserClan && cwUserClan.id === c.id;
-    const bounty = c.streak >= 3 ? `<span class="cw-bounty-badge">🔥 ${c.streak}W · +${(c.streak * 5000).toLocaleString()} MZ</span>` : `<span style="color:var(--text-muted);font-size:0.78rem">${c.streak}W Streak</span>`;
+    const bounty = c.streak >= 3 ? `<span class="cw-bounty-badge">🔥 ${c.streak}W · +${(c.streak * 5000).toLocaleString()} KD</span>` : `<span style="color:var(--text-muted);font-size:0.78rem">${c.streak}W Streak</span>`;
     return `
       <tr style="${isMine ? 'background:rgba(240,168,0,0.09)' : ''}">
         <td><strong>#${idx + 1}</strong></td>
@@ -3126,7 +3126,7 @@ function renderClanVeto() {
     statusEl.innerHTML = `<span>⏳ [${opp.tag}] ${opp.name} мап сонгож BAN хийж байна...</span><span>${cwVetoState.format}</span>`;
   } else {
     const mapNames = cwVetoState.pickedMaps.map(m => `${m.emoji} ${m.name}`).join(' · ');
-    statusEl.innerHTML = `<span>✅ MAP VETO ДУУСЛАА! Сонгогдсон мап: <strong style="color:#4ade80">${mapNames}</strong></span><span>🪙 Шагналын сан: ${(cwVetoState.wager * 2).toLocaleString()} MZ</span>`;
+    statusEl.innerHTML = `<span>✅ MAP VETO ДУУСЛАА! Сонгогдсон мап: <strong style="color:#4ade80">${mapNames}</strong></span><span>🪙 Шагналын сан: ${(cwVetoState.wager * 2).toLocaleString()} KD</span>`;
   }
 
   mapsEl.innerHTML = CW_CS2_MAPS.map(m => {
@@ -3157,7 +3157,7 @@ function renderClanVeto() {
           <div style="font-size:0.76rem;color:#4ade80;font-weight:800;margin-bottom:4px">🎮 CLAN WAR 5v5 ӨРӨӨ БЭЛЭН БОЛЛОО!</div>
           <div style="font-size:1.05rem;font-weight:900;color:#fff">${myTag} vs [${opp.tag}] ${opp.name} · ${cwVetoState.format} (${mapNames})</div>
           <div style="font-size:0.82rem;color:#cbd5e1;margin-top:5px">
-            Бооцоо: <strong style="color:#fde047">${(cwVetoState.wager * 2).toLocaleString()} MZ Coin</strong> · Сервер: <code style="color:#4ade80">${connectCmd}</code>
+            Бооцоо: <strong style="color:#fde047">${(cwVetoState.wager * 2).toLocaleString()} Khaad Coin</strong> · Сервер: <code style="color:#4ade80">${connectCmd}</code>
           </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -3229,7 +3229,7 @@ function renderClanWarBracket() {
         </div>
         <div style="text-align:center;padding:12px;border-radius:11px;background:rgba(240,168,0,0.1);border:1px solid rgba(240,168,0,0.35)">
           <div style="font-size:0.76rem;color:#fde047;font-weight:800;margin-bottom:6px">🥇 ТҮРҮҮЛСЭН КЛАНЫ ШАГНАЛ</div>
-          <div style="font-size:0.84rem;color:#fff;font-weight:700;margin-bottom:10px">5x VIP+ Эрх · 100,000 MZ Coin · Алтан Цом</div>
+          <div style="font-size:0.84rem;color:#fff;font-weight:700;margin-bottom:10px">5x VIP+ Эрх · 100,000 Khaad Coin · Алтан Цом</div>
           <button type="button" class="cw-btn-gold" onclick="navigatePage('arena')">📺 Финалыг Live Үзэх</button>
         </div>
       </div>
@@ -3754,7 +3754,7 @@ function getPendingSponsorRequests() {
       id: 'req_sample_1',
       brand: 'HYPERX MONGOLIA',
       title: 'CS2 Pro Gaming Headset -20% Хямдрал!',
-      desc: 'THE MONGOLZ серверийн тоглогчдод зориулсан тусгай хямдрал.',
+      desc: 'MONGOL KHAAD серверийн тоглогчдод зориулсан тусгай хямдрал.',
       mediaUrl: '',
       author: 'HyperX_MN',
       time: 'Саяхан'
@@ -3789,8 +3789,8 @@ function renderGlobalOwnerBanner() {
   if (badge) badge.textContent = isClanWar ? '⚔️ CLAN WAR LIVE EVENT' : '📢 OWNER ЗАРЛАЛ';
   if (title) title.textContent = isClanWar ? `⚔️ ${txt}` : `📢 ${txt}`;
   if (sub) sub.textContent = isClanWar
-    ? '7 Мапын Эзэн болох тулаан болон MZ Coin бооцоот Clan War нээлттэй байна!'
-    : 'THE MONGOLZ — GDG CS2 Серверийн албан ёсны мэдэгдэл';
+    ? '7 Мапын Эзэн болох тулаан болон Khaad Coin бооцоот Clan War нээлттэй байна!'
+    : 'MONGOL KHAAD — GDG CS2 Серверийн албан ёсны мэдэгдэл';
   if (ownerNameEl) ownerNameEl.textContent = cfg.bannerOwner || 'LorD LaGGeR.!**';
   if (cta) {
     cta.style.display = isClanWar ? '' : 'none';
@@ -3932,7 +3932,7 @@ window.submitCustomAd = function() {
   const mediaUrl = (document.getElementById('adMediaUrlInput')?.value || '').trim();
 
   if (typeof mzBalance !== 'undefined' && mzBalance < 2000) {
-    if (typeof showToast === 'function') showToast('info', '🪙', 'MZ Coin хүрэлцэхгүй байна!', 'Сурталчилгаа байршуулахад 2,000 MZ шаардлагатай.', 3500);
+    if (typeof showToast === 'function') showToast('info', '🪙', 'Khaad Coin хүрэлцэхгүй байна!', 'Сурталчилгаа байршуулахад 2,000 KD шаардлагатай.', 3500);
     if (typeof closeAdBookingModal === 'function') closeAdBookingModal();
     if (typeof openTopupModal === 'function') openTopupModal();
     return;
@@ -4185,11 +4185,11 @@ window.addEventListener('DOMContentLoaded', () => {
 // ===================== 17. 5v5 COMPETITIVE SERVER RENTAL (MATCHES #1-#5, 30K/DAY, RCON CODE) =====================
 const MZ_RENTAL_STORAGE_KEY = 'mz_5v5_server_rentals_v1';
 const RENTABLE_5V5_MATCHES = [
-  { id: 1, name: '5v5 Competitive #01', ip: 'connect.mongolz.gg:27051', features: ['🎥 3D POV GOTV', '128-tick', '🔑 RCON Бүрэн эрх'] },
-  { id: 2, name: '5v5 Competitive #02', ip: 'connect.mongolz.gg:27052', features: ['🎥 3D POV GOTV', '128-tick', '🔑 RCON Бүрэн эрх'] },
-  { id: 3, name: '5v5 Competitive #03', ip: 'connect.mongolz.gg:27053', features: ['🎥 3D POV GOTV', '128-tick', '🔑 RCON Бүрэн эрх'] },
-  { id: 4, name: '5v5 Competitive #04', ip: 'connect.mongolz.gg:27054', features: ['🗺️ 2D Radar', '128-tick', '🔑 RCON Бүрэн эрх'] },
-  { id: 5, name: '5v5 Competitive #05', ip: 'connect.mongolz.gg:27055', features: ['🗺️ 2D Radar', '128-tick', '🔑 RCON Бүрэн эрх'] }
+  { id: 1, name: '5v5 Competitive #01', ip: 'connect.mongolkhaad.gg:27051', features: ['🎥 3D POV GOTV', '128-tick', '🔑 RCON Бүрэн эрх'] },
+  { id: 2, name: '5v5 Competitive #02', ip: 'connect.mongolkhaad.gg:27052', features: ['🎥 3D POV GOTV', '128-tick', '🔑 RCON Бүрэн эрх'] },
+  { id: 3, name: '5v5 Competitive #03', ip: 'connect.mongolkhaad.gg:27053', features: ['🎥 3D POV GOTV', '128-tick', '🔑 RCON Бүрэн эрх'] },
+  { id: 4, name: '5v5 Competitive #04', ip: 'connect.mongolkhaad.gg:27054', features: ['🗺️ 2D Radar', '128-tick', '🔑 RCON Бүрэн эрх'] },
+  { id: 5, name: '5v5 Competitive #05', ip: 'connect.mongolkhaad.gg:27055', features: ['🗺️ 2D Radar', '128-tick', '🔑 RCON Бүрэн эрх'] }
 ];
 
 let srActiveModalMatchId = 1;
@@ -4237,7 +4237,7 @@ function renderServerRentalGrid() {
           ${m.features.map(f => `<span class="sr-spec-chip">${f}</span>`).join('')}
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px">
-          <span style="font-size:0.86rem;font-weight:800;color:#fde047">30,000 MZ <small style="color:var(--text-muted);font-weight:500">/ өдөр</small></span>
+          <span style="font-size:0.86rem;font-weight:800;color:#fde047">30,000 KD <small style="color:var(--text-muted);font-weight:500">/ өдөр</small></span>
           ${active
             ? `<button type="button" class="cw-btn-gold" style="padding:7px 12px;font-size:0.76rem" onclick="openServerRentalModal(${m.id})">🔑 RCON & IP Харах</button>`
             : `<button type="button" class="cw-btn-gold" style="padding:7px 12px;font-size:0.76rem" onclick="openServerRentalModal(${m.id})">⚡ Түрээслэх</button>`
@@ -4307,7 +4307,7 @@ function updateServerRentalTotal() {
   const days = parseInt(document.getElementById('srDaysSelect')?.value || '1', 10) || 1;
   const price = getRentalPriceForDays(days);
   const btn = document.getElementById('srConfirmBtn');
-  if (btn) btn.textContent = `⚡ Түрээслэх (${price.toLocaleString()} MZ)`;
+  if (btn) btn.textContent = `⚡ Түрээслэх (${price.toLocaleString()} KD)`;
 }
 
 function confirmServerRental(e) {
@@ -4320,7 +4320,7 @@ function confirmServerRental(e) {
 
   if (typeof mzBalance !== 'undefined' && mzBalance < price) {
     if (typeof showToast === 'function') {
-      showToast('info', '🪙', 'MZ Coin хүрэлцэхгүй байна!', `${price.toLocaleString()} MZ Coin шаардлагатай. Дансаа цэнэглэнэ үү.`, 3500);
+      showToast('info', '🪙', 'Khaad Coin хүрэлцэхгүй байна!', `${price.toLocaleString()} Khaad Coin шаардлагатай. Дансаа цэнэглэнэ үү.`, 3500);
     }
     closeServerRentalModal();
     if (typeof openTopupModal === 'function') openTopupModal();
@@ -4382,7 +4382,7 @@ function buyEffectsAndTagPack() {
   const tag = rawTag ? `[${rawTag}]` : '[MZ PRO]';
 
   if (typeof mzBalance !== 'undefined' && mzBalance < price) {
-    if (typeof showToast === 'function') showToast('info', '🪙', 'MZ Coin хүрэлцэхгүй байна!', '5,000 MZ Coin шаардлагатай.', 3200);
+    if (typeof showToast === 'function') showToast('info', '🪙', 'Khaad Coin хүрэлцэхгүй байна!', '5,000 Khaad Coin шаардлагатай.', 3200);
     if (typeof openTopupModal === 'function') openTopupModal();
     return;
   }
@@ -4413,7 +4413,7 @@ function rentRareGodTierSkin() {
   const [wid, skinName] = selVal.split('|');
 
   if (typeof mzBalance !== 'undefined' && mzBalance < price) {
-    if (typeof showToast === 'function') showToast('info', '🪙', 'MZ Coin хүрэлцэхгүй байна!', '3,000 MZ Coin шаардлагатай.', 3200);
+    if (typeof showToast === 'function') showToast('info', '🪙', 'Khaad Coin хүрэлцэхгүй байна!', '3,000 Khaad Coin шаардлагатай.', 3200);
     if (typeof openTopupModal === 'function') openTopupModal();
     return;
   }
@@ -4462,7 +4462,7 @@ function sendGlobalMegaphone() {
   }
 
   if (typeof mzBalance !== 'undefined' && mzBalance < price) {
-    if (typeof showToast === 'function') showToast('info', '🪙', 'MZ Coin хүрэлцэхгүй байна!', '1,500 MZ Coin шаардлагатай.', 3200);
+    if (typeof showToast === 'function') showToast('info', '🪙', 'Khaad Coin хүрэлцэхгүй байна!', '1,500 Khaad Coin шаардлагатай.', 3200);
     if (typeof openTopupModal === 'function') openTopupModal();
     return;
   }
@@ -5080,7 +5080,7 @@ function drawChristmasWonderland(ctx, w, h, px, py) {
 }
 
 
-// ===================== 21. MY PROFILE DASHBOARD & LIVE PICK'EM (MZ COIN ТААВАР) =====================
+// ===================== 21. MY PROFILE DASHBOARD & LIVE PICK'EM (KHAAD COIN ТААВАР) =====================
 const MZ_PICKEM_STORAGE_KEY = 'mz_pickem_bets_v1';
 let pickemSelectedWager = 500;
 
@@ -5110,7 +5110,7 @@ function placePickemBet(matchId, side) {
   const wager = pickemSelectedWager || 500;
 
   if (typeof mzBalance !== 'undefined' && mzBalance < wager) {
-    if (typeof showToast === 'function') showToast('info', '🪙', 'MZ Coin хүрэлцэхгүй байна!', `${wager.toLocaleString()} MZ Coin шаардлагатай.`, 3000);
+    if (typeof showToast === 'function') showToast('info', '🪙', 'Khaad Coin хүрэлцэхгүй байна!', `${wager.toLocaleString()} Khaad Coin шаардлагатай.`, 3000);
     if (typeof openTopupModal === 'function') openTopupModal();
     return;
   }
@@ -5142,7 +5142,7 @@ function placePickemBet(matchId, side) {
   renderMyProfilePage();
 
   if (typeof showToast === 'function') {
-    showToast('gold', '🔮', `Таавар баталгаажлаа: ${pickedTeam}`, `Бооцоо: ${wager.toLocaleString()} MZ · Хожвол: +${payout.toLocaleString()} MZ!`, 3600);
+    showToast('gold', '🔮', `Таавар баталгаажлаа: ${pickedTeam}`, `Бооцоо: ${wager.toLocaleString()} KD · Хожвол: +${payout.toLocaleString()} KD!`, 3600);
   }
 }
 
@@ -5166,8 +5166,8 @@ function settlePickemDemo(betId) {
     showToast(
       won ? 'gold' : 'info',
       won ? '🎉' : '💔',
-      won ? `ТААВАР ХОЖЛОО! +${bet.payout.toLocaleString()} MZ Coin` : `Энэ удаа ${bet.pickedTeam} ялагдлаа`,
-      won ? 'Шагнал таны MZ Coin дансанд шууд орлоо!' : 'Дараагийн тоглолт дээр даагаа нэхээрэй!',
+      won ? `ТААВАР ХОЖЛОО! +${bet.payout.toLocaleString()} Khaad Coin` : `Энэ удаа ${bet.pickedTeam} ялагдлаа`,
+      won ? 'Шагнал таны Khaad Coin дансанд шууд орлоо!' : 'Дараагийн тоглолт дээр даагаа нэхээрэй!',
       3800
     );
   }
@@ -5199,7 +5199,7 @@ function renderPickemMatches() {
         </div>
         ${activeBet ? `
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:9px;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.35);font-size:0.75rem">
-            <span style="color:#86efac">✅ <strong>${activeBet.pickedTeam}</strong> (+${activeBet.payout.toLocaleString()} MZ)</span>
+            <span style="color:#86efac">✅ <strong>${activeBet.pickedTeam}</strong> (+${activeBet.payout.toLocaleString()} KD)</span>
             <button type="button" class="cw-btn-outline" style="padding:4px 9px;font-size:0.72rem" onclick="settlePickemDemo('${activeBet.id}')">🎲 Дүн шалгах</button>
           </div>
         ` : `<div style="font-size:0.74rem;color:var(--text-muted);text-align:center">Ялна гэж бодсон баг дээрээ дарж таавар тавина уу</div>`}
@@ -5257,7 +5257,7 @@ function renderMyProfilePage() {
       </div>
     </div>
     <div class="prof-stats-mini">
-      <div class="prof-stat-pill"><strong>${bal.toLocaleString()}</strong><span>MZ COIN</span></div>
+      <div class="prof-stat-pill"><strong>${bal.toLocaleString()}</strong><span>KHAAD COIN</span></div>
       <div class="prof-stat-pill"><strong>${userElo.toLocaleString()}</strong><span>ЦОЛНЫ ОНОО</span></div>
     </div>
   `;
@@ -5316,13 +5316,13 @@ function renderMyProfilePage() {
     pkEl.innerHTML = bets.length
       ? bets.slice(0, 8).map(b => {
           const st = b.status === 'won'
-            ? `<span style="color:#4ade80;font-weight:800">+${b.payout.toLocaleString()} MZ</span>`
+            ? `<span style="color:#4ade80;font-weight:800">+${b.payout.toLocaleString()} KD</span>`
             : b.status === 'lost'
-              ? `<span style="color:#f87171">-${b.wager.toLocaleString()} MZ</span>`
+              ? `<span style="color:#f87171">-${b.wager.toLocaleString()} KD</span>`
               : `<button type="button" class="cw-btn-outline" style="padding:3px 8px;font-size:0.7rem" onclick="settlePickemDemo('${b.id}')">🎲 Шалгах</button>`;
           return `
             <div class="prof-item-row">
-              <span><strong>${b.pickedTeam}</strong> <small style="color:#94a3b8">(${b.wager.toLocaleString()} MZ · ${b.odds}x)</small></span>
+              <span><strong>${b.pickedTeam}</strong> <small style="color:#94a3b8">(${b.wager.toLocaleString()} KD · ${b.odds}x)</small></span>
               ${st}
             </div>`;
         }).join('')
@@ -5594,7 +5594,7 @@ function startGridshotMode() {
       const avgMs = aimHitDeltas.length ? Math.round(aimHitDeltas.reduce((a, b) => a + b, 0) / aimHitDeltas.length) : 0;
       const rankTitle = aimHits >= 58 ? '👑 Их Хаан (Pro Түвшин!)' : aimHits >= 44 ? '⚔️ Хаан' : aimHits >= 32 ? '🔥 Баатар' : '🛡️ Зуут';
       saveAimScore('gridshot', aimHits, `${acc}% Acc`);
-      aimLastSummaryText = `🎯 THE MONGOLZ CS2 Aim Lab (Gridshot): ${aimHits} онолт · ${acc}% Accuracy · ${avgMs}ms (${rankTitle})! Чи надаас илүү гарч чадах уу? https://lhagvadorj0126.github.io/test/#aimlab`;
+      aimLastSummaryText = `🎯 MONGOL KHAAD CS2 Aim Lab (Gridshot): ${aimHits} онолт · ${acc}% Accuracy · ${avgMs}ms (${rankTitle})! Чи надаас илүү гарч чадах уу? https://lhagvadorj0126.github.io/test/#aimlab`;
       showAimResult(`<strong>${rankTitle}</strong><br/>🎯 Онолт: <strong>${aimHits}</strong> · Нарийвчлал: <strong>${acc}%</strong> · Дундаж: <strong>${avgMs} ms</strong>`);
     }
   }, 100);
@@ -5620,7 +5620,7 @@ function nextReactionRound() {
     const avg = Math.round(aimReactTimes.reduce((a, b) => a + b, 0) / Math.max(1, aimReactTimes.length));
     const rankTitle = avg <= 180 ? '👑 Их Хаан · Pro 910 AWP God!' : avg <= 220 ? '⚔️ Хаан' : avg <= 265 ? '🔥 Баатар' : '🛡️ Аравт';
     saveAimScore('reaction', avg, rankTitle);
-    aimLastSummaryText = `⚡ THE MONGOLZ AWP Reaction Test: Дундаж ${avg}ms (${rankTitle})! Чи надаас хурдан уу? https://lhagvadorj0126.github.io/test/#aimlab`;
+    aimLastSummaryText = `⚡ MONGOL KHAAD AWP Reaction Test: Дундаж ${avg}ms (${rankTitle})! Чи надаас хурдан уу? https://lhagvadorj0126.github.io/test/#aimlab`;
     showAimResult(`<strong>${rankTitle}</strong><br/>⚡ 5 үеийн дундаж хурд: <strong style="color:#4ade80;font-size:1.2rem">${avg} ms</strong>`);
     return;
   }
@@ -5732,7 +5732,7 @@ function startTrackingMode() {
       const pct = Math.round((aimTrackOnTargetFrames / Math.max(1, aimTrackTotalFrames)) * 100);
       const rankTitle = pct >= 80 ? '👑 Их Хаан (Laser Aim!)' : pct >= 60 ? '⚔️ Хаан' : pct >= 40 ? '🔥 Баатар' : '🛡️ Зуут';
       saveAimScore('tracking', pct, `${pct}% Lock`);
-      aimLastSummaryText = `🏃 THE MONGOLZ Tracking Aim: ${pct}% Lock (${rankTitle})! https://lhagvadorj0126.github.io/test/#aimlab`;
+      aimLastSummaryText = `🏃 MONGOL KHAAD Tracking Aim: ${pct}% Lock (${rankTitle})! https://lhagvadorj0126.github.io/test/#aimlab`;
       showAimResult(`<strong>${rankTitle}</strong><br/>🏃 Tracking Нарийвчлал: <strong style="color:#4ade80;font-size:1.2rem">${pct}%</strong>`);
     }
   }, 100);
@@ -6195,14 +6195,14 @@ window.copy5v5LobbySummary = function() {
     ? (ALL_MATCHES.find(m => m.status === 'waiting') || ALL_MATCHES[0])
     : null;
   const serverPort = 27050 + (targetMatch ? targetMatch.id : 38);
-  const ipCmd = `connect connect.mongolz.gg:${serverPort}`;
+  const ipCmd = `connect connect.mongolkhaad.gg:${serverPort}`;
 
   const ctTxt = l5TeamCT.length ? l5TeamCT.map(p => `${p.name} (${p.elo})`).join(', ') : 'Тохируулаагүй';
   const tTxt = l5TeamT.length ? l5TeamT.map(p => `${p.name} (${p.elo})`).join(', ') : 'Тохируулаагүй';
   const mapTxt = chosen.length ? chosen.join(' / ') : 'Сонгоогүй';
 
   const summary = [
-    `⚔️ THE MONGOLZ 5v5 CUSTOM LOBBY (${l5VetoFormat.toUpperCase()})`,
+    `⚔️ MONGOL KHAAD 5v5 CUSTOM LOBBY (${l5VetoFormat.toUpperCase()})`,
     `🛡️ TEAM CT: ${ctTxt}`,
     `🔥 TEAM T: ${tTxt}`,
     `🗺️ MAP: ${mapTxt}`,
@@ -6379,7 +6379,7 @@ function renderHoloCardHtml(d) {
         </div>
 
         <div class="holo-identity">
-          <div class="holo-org">🇲🇳 THE MONGOLZ · GDG CS2</div>
+          <div class="holo-org">🇲🇳 MONGOL KHAAD · GDG CS2</div>
           <div class="holo-name">${escLbText(d.name)}</div>
           <div class="holo-elo-line">${d.elo.toLocaleString()} ELO · 🗺️ ${d.bestMap}</div>
         </div>
@@ -6448,7 +6448,7 @@ window.openHoloCardModal = function(playerName, forcedRankNum) {
       rewardBar.innerHTML = `🎁 <strong>${data.cardTier.badge} БЭЛЭГ (Улирал #${seasonNum}):</strong> ${reward.summary} <small style="display:block;color:#94a3b8;margin-top:2px">Улиралд зөвхөн 1 удаа · Rank Reset хийхэд дахин байр эзлээд авна</small>`;
     } else {
       rewardBar.style.display = 'block';
-      rewardBar.innerHTML = `⚔️ TOP 50-д орж <strong>🥉 Хүрэл (5,000 MZ)</strong>, TOP 15-д <strong>🥈 Мөнгөн (7 хоног VIP + 10,000 MZ)</strong>, TOP 3-т <strong>🥇 Алтан (1 сар VIP+ + 15,000 MZ)</strong> бэлэг нээгээрэй!`;
+      rewardBar.innerHTML = `⚔️ TOP 50-д орж <strong>🥉 Хүрэл (5,000 KD)</strong>, TOP 15-д <strong>🥈 Мөнгөн (7 хоног VIP + 10,000 KD)</strong>, TOP 3-т <strong>🥇 Алтан (1 сар VIP+ + 15,000 KD)</strong> бэлэг нээгээрэй!`;
     }
   }
   if (claimBtn) {
@@ -6552,7 +6552,7 @@ window.downloadHoloCardPng = function(dataObj) {
   // Player Name & Org
   ctx.fillStyle = ct.c2;
   ctx.font = '800 24px Orbitron, sans-serif';
-  ctx.fillText('THE MONGOLZ · GDG CS2 SERVER', 360, 365);
+  ctx.fillText('MONGOL KHAAD · GDG CS2 SERVER', 360, 365);
 
   ctx.fillStyle = '#ffffff';
   ctx.font = '900 66px Orbitron, Arial Black, sans-serif';
@@ -6598,7 +6598,7 @@ window.downloadHoloCardPng = function(dataObj) {
   ctx.fillText(ct.footer, 360, 968);
 
   const link = document.createElement('a');
-  link.download = `themongolz-card-${d.name.replace(/[^a-zA-Z0-9_-]/g, '_')}.png`;
+  link.download = `mongolkhaad-card-${d.name.replace(/[^a-zA-Z0-9_-]/g, '_')}.png`;
   link.href = canvas.toDataURL('image/png');
   link.click();
 
@@ -6711,43 +6711,43 @@ const CARD_TIER_REWARDS = {
     key: 'gold',
     rankRange: '#1 – #3',
     badge: '🥇 АЛТАН КАРТ',
-    shortLabel: '1 сар VIP+ & 15k MZ',
+    shortLabel: '1 сар VIP+ & 15k KD',
     coins: 15000,
     vipId: 'vip_plus',
     vipName: 'VIP+',
     vipEmoji: '💎',
     vipColor: '#a855f7',
     vipDuration: '1 сар (30 хоног)',
-    summary: '💎 1 сарын VIP+ эрх + 🪙 15,000 MZ Coin',
-    perks: ['💎 1 сарын VIP+ эрх (Бүх сервер)', '🪙 +15,000 MZ Coin бэлэг', '👑 Алтан 3D Holo Карт & PNG']
+    summary: '💎 1 сарын VIP+ эрх + 🪙 15,000 Khaad Coin',
+    perks: ['💎 1 сарын VIP+ эрх (Бүх сервер)', '🪙 +15,000 Khaad Coin бэлэг', '👑 Алтан 3D Holo Карт & PNG']
   },
   silver: {
     key: 'silver',
     rankRange: '#4 – #15',
     badge: '🥈 МӨНГӨН КАРТ',
-    shortLabel: '7 хоног VIP & 10k MZ',
+    shortLabel: '7 хоног VIP & 10k KD',
     coins: 10000,
     vipId: 'vip',
     vipName: 'VIP',
     vipEmoji: '⭐',
     vipColor: '#38bdf8',
     vipDuration: '7 хоног',
-    summary: '⭐ 7 хоногийн VIP эрх + 🪙 10,000 MZ Coin',
-    perks: ['⭐ 7 хоногийн VIP эрх', '🪙 +10,000 MZ Coin бэлэг', '🥈 Мөнгөн 3D Holo Карт & PNG']
+    summary: '⭐ 7 хоногийн VIP эрх + 🪙 10,000 Khaad Coin',
+    perks: ['⭐ 7 хоногийн VIP эрх', '🪙 +10,000 Khaad Coin бэлэг', '🥈 Мөнгөн 3D Holo Карт & PNG']
   },
   bronze: {
     key: 'bronze',
     rankRange: '#16 – #50',
     badge: '🥉 ХҮРЭЛ КАРТ',
-    shortLabel: '5,000 MZ Coin',
+    shortLabel: '5,000 Khaad Coin',
     coins: 5000,
     vipId: null,
     vipName: null,
     vipEmoji: null,
     vipColor: null,
     vipDuration: null,
-    summary: '🪙 5,000 MZ Coin бэлэг',
-    perks: ['🪙 +5,000 MZ Coin бэлэг', '🥉 Хүрэл 3D Holo Карт & PNG', '⚔️ TOP 15 руу ахиж VIP нээх']
+    summary: '🪙 5,000 Khaad Coin бэлэг',
+    perks: ['🪙 +5,000 Khaad Coin бэлэг', '🥉 Хүрэл 3D Holo Карт & PNG', '⚔️ TOP 15 руу ахиж VIP нээх']
   }
 };
 
@@ -6795,7 +6795,7 @@ window.claimCardTierReward = function(tierKey, playerName) {
     return false;
   }
 
-  // Grant MZ Coins
+  // Grant Khaad Coins
   if (typeof mzBalance !== 'undefined') {
     mzBalance += reward.coins;
     if (typeof updateMzWalletUI === 'function') updateMzWalletUI();
