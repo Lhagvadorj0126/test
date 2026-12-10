@@ -1281,7 +1281,7 @@ function renderCoinsShop() {
     return `
       <div class="coin-pack-card">
         ${pack.bonus > 0 ? `<div class="coin-pack-bonus">${pack.tag}</div>` : ''}
-        <div class="mz-coin-icon lg" style="margin-bottom:6px">MZ</div>
+        <div class="mz-coin-icon lg" style="margin-bottom:6px">KD</div>
         <div class="coin-pack-amount">${formatNum(total)} KD</div>
         <div class="coin-pack-mnt">${formatNum(pack.mnt)}₮ ${pack.bonus > 0 ? `<span style="color:#4ade80;font-size:0.8rem">(+${formatNum(pack.bonus)} бонус)</span>` : ''}</div>
         <button class="btn-topup-main" style="width:100%" onclick="openTopupModal(${idx})">

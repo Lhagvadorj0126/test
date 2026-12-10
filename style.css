@@ -10973,27 +10973,33 @@ body.owner-hud-visible .cs2-hunt-hud {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  filter: drop-shadow(0 0 10px rgba(253, 224, 71, 0.35));
+  filter: drop-shadow(0 0 12px rgba(253, 224, 71, 0.4));
   transition: transform 0.2s ease, filter 0.2s ease;
 }
 
 .nav-logo:hover .mk-logo-emblem {
   transform: scale(1.07);
-  filter: drop-shadow(0 0 16px rgba(253, 224, 71, 0.65));
+  filter: drop-shadow(0 0 18px rgba(253, 224, 71, 0.72));
 }
 
-.mk-wordmark {
-  font-family: var(--font-display);
-  letter-spacing: 0.04em;
-  color: #f8fafc;
+.mk-wordmark,
+.footer-logo-text {
+  font-family: 'Cinzel', 'Orbitron', serif !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.06em !important;
+  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 70%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65));
   white-space: nowrap;
 }
 
 .logo-khaad {
-  background: linear-gradient(180deg, #fffbeb 0%, #fde047 45%, #f59e0b 100%);
+  font-family: 'Cinzel Decorative', 'Cinzel', serif;
+  background: linear-gradient(180deg, #fffbeb 0%, #fde047 38%, #f59e0b 75%, #b45309 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.35));
+  filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.45));
   font-weight: 900;
 }
 
@@ -11001,8 +11007,8 @@ body.owner-hud-visible .cs2-hunt-hud {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin: 4px auto 8px;
-  filter: drop-shadow(0 0 24px rgba(253, 224, 71, 0.48)) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
+  margin: 4px auto 10px;
+  filter: drop-shadow(0 0 28px rgba(253, 224, 71, 0.55)) drop-shadow(0 14px 28px rgba(0, 0, 0, 0.75));
   animation: mkCrestFloat 3.4s ease-in-out infinite;
 }
 
@@ -11011,7 +11017,72 @@ body.owner-hud-visible .cs2-hunt-hud {
   50% { transform: translateY(-6px); }
 }
 
+.mk-hero-title {
+  margin-bottom: 18px;
+}
+
+.mk-hero-mongol {
+  font-family: 'Cinzel', serif !important;
+  font-size: clamp(1.7rem, 4.4vw, 3.4rem) !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.34em !important;
+  padding-left: 0.34em;
+  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 60%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.85));
+  margin-bottom: 2px;
+}
+
 .mk-hero-khaad {
+  font-family: 'Cinzel Decorative', 'Cinzel', serif !important;
+  font-size: clamp(3.3rem, 9.8vw, 7.6rem) !important;
+  font-weight: 900 !important;
   text-transform: none !important;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em !important;
+  line-height: 1.04 !important;
+  -webkit-text-stroke: 0 !important;
+  background: linear-gradient(120deg, #b45309 0%, #f59e0b 20%, #fffbeb 42%, #fde047 55%, #f59e0b 78%, #d97706 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 8px 0 rgba(120, 53, 15, 0.55)) drop-shadow(0 0 36px rgba(253, 224, 71, 0.45));
+  animation: mkGoldShimmer 5.5s linear infinite;
+}
+
+@keyframes mkGoldShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+.mk-hero-sub-ornament {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 10px;
+  font-family: 'Cinzel', var(--font-display), serif;
+  font-size: clamp(0.76rem, 1.5vw, 1.02rem);
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  color: #fde047;
+  text-shadow: 0 2px 12px rgba(240, 168, 0, 0.45);
+}
+
+.mk-orn-line {
+  width: clamp(28px, 6vw, 76px);
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #fde047, transparent);
+  opacity: 0.8;
+}
+
+/* Sculpted Royal Golden Khaad Coin Icon (KD) */
+.mz-coin-icon {
+  background: radial-gradient(circle at 30% 28%, #fffbeb 0%, #fde047 36%, #f59e0b 72%, #92400e 100%) !important;
+  color: #1c1003 !important;
+  border: 1.5px solid #fef08a !important;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.75), 0 0 12px rgba(245, 158, 11, 0.55) !important;
+  font-family: 'Cinzel', var(--font-display), serif !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.02em;
 }

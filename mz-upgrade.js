@@ -1150,7 +1150,7 @@ function initPlayerModelsInSkinChanger() {
     <rect x="116" y="27" width="28" height="8" rx="4" fill="#0f172a"/>
     <path d="M96 66 C96 55 164 55 164 66 L172 118 L148 118 L144 144 L116 144 L112 118 L88 118 Z" fill="url(#agGrad)" stroke="#fff" stroke-width="1.5"/>
     <rect x="112" y="72" width="36" height="24" rx="4" fill="rgba(0,0,0,0.35)" stroke="#ffd000" stroke-width="1"/>
-    <text x="130" y="88" fill="#ffd000" font-family="Orbitron" font-size="10" font-weight="900" text-anchor="middle">MZ</text>
+    <text x="130" y="88" fill="#ffd000" font-family="Orbitron" font-size="10" font-weight="900" text-anchor="middle">MK</text>
   </svg>`;
 
   if (typeof WEAPON_SVGS !== 'undefined') {
