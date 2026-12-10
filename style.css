@@ -11003,18 +11003,11 @@ body.owner-hud-visible .cs2-hunt-hud {
   font-weight: 900;
 }
 
-.mk-hero-crest {
+.hero-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin: 4px auto 10px;
-  filter: drop-shadow(0 0 28px rgba(253, 224, 71, 0.55)) drop-shadow(0 14px 28px rgba(0, 0, 0, 0.75));
-  animation: mkCrestFloat 3.4s ease-in-out infinite;
-}
-
-@keyframes mkCrestFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+  margin: 0 auto 24px;
 }
 
 .mk-hero-title {
