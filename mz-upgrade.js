@@ -5229,7 +5229,7 @@ function renderMyProfilePage() {
 
   const userName = (window.steamUser && window.steamUser.name)
     ? window.steamUser.name
-    : (typeof linkedDiscordUser !== 'undefined' && linkedDiscordUser ? linkedDiscordUser.username.split('#')[0] : 'MongolZ_Player');
+    : (typeof linkedDiscordUser !== 'undefined' && linkedDiscordUser ? linkedDiscordUser.username.split('#')[0] : 'Khaad_Player');
   const rankTxt = document.getElementById('userRankText')?.textContent || 'ТОГЛОГЧ';
   const bal = typeof mzBalance !== 'undefined' ? mzBalance : 25000;
   const userElo = typeof playerElo !== 'undefined' ? playerElo : 12450;
@@ -6337,7 +6337,7 @@ function buildHoloPlayerData(playerName, forcedRankNum) {
   const hash = name.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
   const rankNum = (typeof forcedRankNum === 'number' && forcedRankNum > 0)
     ? forcedRankNum
-    : (found ? found.rankNum : (isSelf ? 18 : 16 + (hash % 35)));
+    : (found ? found.rankNum : 51 + (hash % 40));
   const elo = found ? found.elo : (isSelf ? (window.steamUser.elo || 38400) : 24000 + (hash % 24000));
   const hs = found ? found.hs : (48 + (hash % 24));
   const kd = found ? found.kd : +(1.15 + (hash % 85) / 100).toFixed(2);
@@ -6443,12 +6443,12 @@ function renderHoloCardHtml(d) {
 
             <div class="holo-footer">
               <span>SEASON 2026</span>
-              <span>🔄 АР ТАЛЫГ ХАРАХ</span>
+              <span>${ct.footer}</span>
             </div>
           </div>
         </div>
 
-        <!-- BACK FACE (MATCHING GOLD / SILVER / BRONZE CREST + MONGOL KHAAD) -->
+        <!-- BACK FACE (MATCHING GOLD / SILVER / BRONZE CREST + MONGOL KHAAD + L/T) -->
         <div class="holo-card holo-face holo-back ${ct.cls}" data-holo-name="${escLbText(d.name)}">
           <div class="holo-foil"></div>
           <div class="holo-glare"></div>
@@ -6465,13 +6465,14 @@ function renderHoloCardHtml(d) {
               <div class="holo-back-orn">
                 <span></span><i>❖ CS2 ARENA ❖</i><span></span>
               </div>
+              <div class="holo-back-lt" title="Founders L / T"><span>L</span><i>/</i><span>T</span></div>
               <div class="holo-back-meta">
                 <div>connect.mongolkhaad.gg</div>
                 <div class="holo-back-serial">OFFICIAL CARD NO. #${serial} · 2026</div>
               </div>
               <div class="holo-footer" style="width:100%;margin-top:auto">
                 <span>${ct.footer}</span>
-                <span>🔄 НҮҮР ТАЛ</span>
+                <span>SEASON 2026</span>
               </div>
             </div>
           </div>
@@ -6540,6 +6541,12 @@ window.openHoloCardModal = function(playerName, forcedRankNum) {
   const profBtn = document.getElementById('holoModalProfileBtn');
   if (!modal || !stage) return;
   const data = buildHoloPlayerData(playerName, forcedRankNum);
+  if (data.rankNum > 50) {
+    if (typeof showToast === 'function') {
+      showToast('info', '🔒', `Зөвхөн TOP 1–50 тоглогчид 3D Карттай! (#${data.rankNum})`, 'TOP 50-д орвол 🥉 Хүрэл, TOP 15-д 🥈 Мөнгөн, TOP 3-т 🥇 Алтан карт нээгдэнэ.', 3800);
+    }
+    return;
+  }
   stage.innerHTML = renderHoloCardHtml(data);
   bindHoloCardTilt(stage);
 
@@ -6715,11 +6722,55 @@ window.downloadHoloCardPng = function(dataObj) {
 
 function renderProfileHoloCard() {
   const mount = document.getElementById('profHoloCardMount');
+  const actionsWrap = document.querySelector('#profHoloShowcase .phs-actions');
+  const titleEl = document.querySelector('#profHoloShowcase .phs-title');
+  const descEl = document.querySelector('#profHoloShowcase .phs-desc');
   if (!mount) return;
-  const userName = (window.steamUser && window.steamUser.name) ? window.steamUser.name : 'bLitz';
-  currentProfileHoloData = buildHoloPlayerData(userName);
-  mount.innerHTML = renderHoloCardHtml(currentProfileHoloData);
+
+  const userName = (window.steamUser && window.steamUser.name)
+    ? window.steamUser.name
+    : (typeof linkedDiscordUser !== 'undefined' && linkedDiscordUser ? linkedDiscordUser.username.split('#')[0] : 'Khaad_Player');
+  const data = buildHoloPlayerData(userName);
+  currentProfileHoloData = data;
+
+  if (data.rankNum > 50) {
+    if (titleEl) titleEl.textContent = `3D Карт Түгжээтэй Байна (Одоогийн байр: #${data.rankNum})`;
+    if (descEl) {
+      descEl.innerHTML = 'Зөвхөн <strong>TOP 50</strong>-д багтсан тоглогчид 3D Holo Карт болон картын бэлэг авна: <strong>🥇 #1–#3 Алтан</strong> · <strong>🥈 #4–#15 Мөнгөн</strong> · <strong>🥉 #16–#50 Хүрэл</strong>.';
+    }
+    if (actionsWrap) {
+      actionsWrap.innerHTML = `<button type="button" class="cw-btn-gold" onclick="navigatePage('leaderboard')">🏆 TOP 50 Чансаа & Картууд Харах</button>`;
+    }
+    mount.innerHTML = `
+      <div class="holo-locked-card">
+        <div class="hlc-lock">🔒</div>
+        <div class="hlc-rank">Одоогийн байр: #${data.rankNum}</div>
+        <div class="hlc-title">TOP 50-д орж 3D Картаа нээгээрэй!</div>
+        <div class="hlc-tiers">
+          <span style="color:#fde047">🥇 #1–3 Алтан</span>
+          <span style="color:#e2e8f0">🥈 #4–15 Мөнгөн</span>
+          <span style="color:#fdba74">🥉 #16–50 Хүрэл</span>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (titleEl) titleEl.textContent = `Таны ${data.cardTier.badge} (#${data.rankNum})`;
+  if (descEl) {
+    descEl.innerHTML = 'Карт дээрээ дарж эргүүлэн <strong>ар талын Mongol KhaaD сүлд & L/T тамгыг</strong> хараад, өөрийн картаа <strong>HD PNG зургаар татаж</strong> хуваалцаарай!';
+  }
+  if (actionsWrap) {
+    actionsWrap.innerHTML = `
+      <button type="button" class="cw-btn-gold" id="profClaimCardRewardBtn" onclick="claimCurrentHoloCardReward()">🎁 Картын Бэлгээ Авах</button>
+      <button type="button" class="cw-btn-outline" onclick="flipHoloCardIn('#profHoloCardMount')">🔄 Ар талыг харах</button>
+      <button type="button" class="cw-btn-outline" onclick="downloadHoloCardPng(currentProfileHoloData)">📸 PNG Татах</button>
+      <button type="button" class="cw-btn-outline" onclick="openHoloCardModal(currentProfileHoloData.name, currentProfileHoloData.rankNum)">🔍 Бүтэн Харах</button>
+    `;
+  }
+  mount.innerHTML = renderHoloCardHtml(data);
   bindHoloCardTilt(mount);
+  if (typeof updateProfileClaimButtonUI === 'function') updateProfileClaimButtonUI();
 }
 
 // --- 25C. 🏆 Hall of Fame — 3D TOP 3 Imperial Podium Stage ---

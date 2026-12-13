@@ -11245,3 +11245,89 @@ body.owner-hud-visible .cs2-hunt-hud {
   letter-spacing: 0.1em;
   color: rgba(255, 255, 255, 0.55);
 }
+
+/* Sculpted Royal Founder Monogram "L/T" on Card Back */
+.holo-back-lt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 4px 14px;
+  margin: 0 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 224, 71, 0.48);
+  background: rgba(253, 224, 71, 0.08);
+  font-family: 'Cinzel Decorative', 'Cinzel', serif;
+  font-size: 0.96rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #fde047;
+  text-shadow: 0 0 12px rgba(253, 224, 71, 0.55);
+}
+
+.holo-back-lt i {
+  font-style: normal;
+  opacity: 0.72;
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+}
+
+.holo-card.is-silver-card .holo-back-lt {
+  border-color: rgba(226, 232, 240, 0.52);
+  background: rgba(226, 232, 240, 0.09);
+  color: #f1f5f9;
+  text-shadow: 0 0 12px rgba(226, 232, 240, 0.5);
+}
+
+.holo-card.is-bronze-card .holo-back-lt {
+  border-color: rgba(253, 186, 116, 0.55);
+  background: rgba(205, 127, 50, 0.14);
+  color: #fdba74;
+  text-shadow: 0 0 12px rgba(205, 127, 50, 0.55);
+}
+
+/* Locked Card Placeholder for #51+ Players (Outside Top 50) */
+.holo-locked-card {
+  width: 276px;
+  min-height: 240px;
+  padding: 24px 18px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.9), rgba(7, 10, 20, 0.96));
+  border: 1.5px dashed rgba(148, 163, 184, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.hlc-lock {
+  font-size: 2.3rem;
+  opacity: 0.9;
+}
+
+.hlc-rank {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.hlc-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.hlc-tiers {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
