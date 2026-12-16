@@ -2317,12 +2317,25 @@ function initCs2ChickenEngine() {
     }
   });
 
-  // Main 60fps render loop (pauses cleanly when browser tab is hidden)
-  function animate() {
+  // Main 60fps frame-rate-independent render loop (identical speed on 60Hz/120Hz/144Hz/240Hz & pauses when hidden)
+  let lastFrameTime = performance.now();
+  function animate(now) {
     if (document.hidden) {
+      lastFrameTime = performance.now();
       setTimeout(() => requestAnimationFrame(animate), 350);
       return;
     }
+
+    const ts = typeof now === 'number' ? now : performance.now();
+    const elapsed = ts - lastFrameTime;
+    // Cap background canvas cleanly at ~60fps so 120Hz/144Hz/240Hz displays don't double-render or speed up
+    if (elapsed < 15.5) {
+      requestAnimationFrame(animate);
+      return;
+    }
+    lastFrameTime = ts;
+    const dt = Math.min(2.2, Math.max(0.5, elapsed / 16.667));
+    window._mzDtScale = dt;
 
     const w = canvas.width;
     const h = canvas.height;
@@ -2332,8 +2345,9 @@ function initCs2ChickenEngine() {
     const dxPar = targetParallaxX - currentParallaxX;
     const dyPar = targetParallaxY - currentParallaxY;
     const parallaxMoving = Math.abs(dxPar) > 0.0004 || Math.abs(dyPar) > 0.0004;
-    currentParallaxX += dxPar * 0.08;
-    currentParallaxY += dyPar * 0.08;
+    const parEase = Math.min(1, 0.08 * dt);
+    currentParallaxX += dxPar * parEase;
+    currentParallaxY += dyPar * parEase;
 
     if (world && parallaxMoving) {
       const rotY = currentParallaxX * 6;
@@ -2357,29 +2371,29 @@ function initCs2ChickenEngine() {
       ctx.beginPath();
       ctx.arc(b.x, b.y, 3.2, 0, Math.PI * 2);
       ctx.fill();
-      b.alpha -= 0.04;
+      b.alpha -= 0.04 * dt;
       if (b.alpha <= 0) cs2BulletHoles.splice(i, 1);
     }
 
-    // 5. Chickens (already pre-sorted by Z depth)
+    // 5. Chickens (already pre-sorted by Z depth, frame-rate independent)
     for (const c of cs2Chickens) {
-      c.phase += (c.scaredTimer > 0 ? 0.38 : 0.18) * c.speed;
+      c.phase += (c.scaredTimer > 0 ? 0.36 : 0.16) * c.speed * dt;
       if (c.scaredTimer > 0) {
-        c.scaredTimer--;
+        c.scaredTimer = Math.max(0, c.scaredTimer - dt);
         if (c.scaredTimer === 0) {
           c.vx = c.dir * c.speed * (0.7 + c.z * 0.75);
         }
       }
 
-      c.x += c.vx;
+      c.x += c.vx * dt;
 
       // Occasional random jump
-      if (c.jumpY === 0 && Math.random() < 0.004) {
+      if (c.jumpY === 0 && Math.random() < 0.004 * dt) {
         c.jumpVy = -4.2 * c.z;
       }
-      c.jumpY += c.jumpVy;
+      c.jumpY += c.jumpVy * dt;
       if (c.jumpY < 0) {
-        c.jumpVy += 0.28;
+        c.jumpVy += 0.28 * dt;
       } else {
         c.jumpY = 0;
         c.jumpVy = 0;
@@ -2400,12 +2414,12 @@ function initCs2ChickenEngine() {
     // 6. Feathers & Snow splash particles
     for (let i = cs2Feathers.length - 1; i >= 0; i--) {
       const f = cs2Feathers[i];
-      f.x += f.vx;
-      f.y += f.vy;
-      f.vy += 0.14; // gravity
-      f.vx *= 0.98;
-      f.rot += f.vRot;
-      f.life++;
+      f.x += f.vx * dt;
+      f.y += f.vy * dt;
+      f.vy += 0.14 * dt; // gravity
+      f.vx *= Math.pow(0.98, dt);
+      f.rot += f.vRot * dt;
+      f.life += dt;
       f.alpha = 1 - f.life / f.maxLife;
 
       ctx.save();
@@ -2424,8 +2438,8 @@ function initCs2ChickenEngine() {
     // 7. Floating +Khaad Coin & AK-47 Kill texts
     for (let i = cs2FloatingTexts.length - 1; i >= 0; i--) {
       const ft = cs2FloatingTexts[i];
-      ft.y += ft.vy;
-      ft.alpha -= 0.018;
+      ft.y += ft.vy * dt;
+      ft.alpha -= 0.018 * dt;
 
       ctx.save();
       ctx.font = '800 13px Orbitron, sans-serif';

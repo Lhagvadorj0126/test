@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Cinzel+Decorative:wght@700;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261213a" />
+  <link rel="stylesheet" href="style.css?v=20261216a" />
 </head>
 <body>
 
@@ -206,7 +206,7 @@
   <div class="esports-live-ticker" id="esportsLiveTicker">
     <div class="elt-badge"><span class="elt-dot"></span>MAJOR LIVE</div>
     <div class="elt-track-wrap">
-      <div class="elt-track">
+      <div class="elt-track" id="esportsTickerTrack">
         <span>🔥 LIVE 5v5: <strong>Team bLitz 11–9 Team Senzu</strong> (de_mirage)</span>
         <span>👑 TOP 1 ИХ ХААН: <strong>bLitz</strong> · 62,000 ELO · 72% HS</span>
         <span>🏆 1 САРЫН ЦОМ: <strong>8 Клан Playoff</strong> · Шагналын сан 500,000 KD</span>
@@ -2205,6 +2205,17 @@
         </div>
       </div>
 
+      <!-- Section 1B: Top Scrolling Esports Live Ticker Editor -->
+      <div class="owner-sec" style="border-color:rgba(168,85,247,0.45)">
+        <div class="owner-sec-title">🎬 1Б. Дээд Гүйдэг Зар (Live Ticker) Засах</div>
+        <p style="font-size:0.74rem;color:#cbd5e1;margin:0 0 6px">Мөр бүрт 1 гүйдэг зар бичээд хадгална уу (бүх браузер дээр шууд шинэчлэгдэнэ):</p>
+        <textarea id="ownerTickerInput" class="steam-input" rows="4" style="width:100%;font-size:0.78rem;line-height:1.45;margin-bottom:8px" placeholder="🔥 LIVE 5v5: Team bLitz 11–9 Team Senzu (de_mirage)&#10;👑 TOP 1 ИХ ХААН: bLitz · 62,000 ELO&#10;🏆 1 САРЫН ЦОМ: Шагналын сан 500,000 KD"></textarea>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="cw-btn-gold" style="flex:1" onclick="ownerSaveTicker()">💾 Гүйдэг Зар Хадгалах</button>
+          <button type="button" class="cw-btn-outline" style="font-size:0.74rem;padding:6px 10px" onclick="ownerResetTicker()">↺ Анхдагч</button>
+        </div>
+      </div>
+
       <!-- Section 0B: Pending Sponsor Ad Requests Approval -->
       <div class="owner-sec" style="border-color:rgba(59,130,246,0.45)">
         <div class="owner-sec-title" style="display:flex;justify-content:space-between;align-items:center">
@@ -2344,7 +2355,7 @@
   </div>
 </div>
 
-<script src="app.js?v=20261213a"></script>
-<script src="mz-upgrade.js?v=20261213a"></script>
+<script src="app.js?v=20261216a"></script>
+<script src="mz-upgrade.js?v=20261216a"></script>
 </body>
 </html>

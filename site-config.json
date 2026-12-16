@@ -3,11 +3,13 @@
   "weather": "christmas",
   "bannerText": "",
   "bannerOwner": "LorD LaGGeR.!** & LorD Tmj**",
-  "arenaLocked": false,
+  "arenaLocked": true,
   "arenaMode": "vip_or_key",
   "arenaKey": "MZPOV2026",
   "whitelist": [],
   "rankSeason": 1,
+  "tickerItems": [],
+  "apiBaseUrl": "",
   "approvedAds": [],
   "updatedAt": "2026-12-10T10:54:06.317Z"
 }

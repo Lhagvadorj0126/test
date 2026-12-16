@@ -46,6 +46,9 @@ function navigatePage(pageId) {
     window._matchesDirty = false;
     renderMatches();
   }
+  if (pageId === 'arena' && typeof updateArenaAccessGateUI === 'function') {
+    updateArenaAccessGateUI();
+  }
   if ((pageId === 'skinchanger' || pageId === 'cases' || pageId === 'profile') && typeof ensureRealCS2SkinsLoaded === 'function') {
     ensureRealCS2SkinsLoaded();
   }
@@ -1565,20 +1568,27 @@ window.switchLBTab = function(tab) {
     b.classList.toggle('active', b.dataset.lbtab === activeTop15Tab);
   });
   renderTop15Leaderboard();
+  if (typeof fetchLiveTop15ForTab === 'function') fetchLiveTop15ForTab(activeTop15Tab);
 };
 
 function buildTop15RowHtml(pName, idx, isExtended, cfg, offset, kzMaps) {
-  const rankNum = idx + 1;
+  const liveRec = window.LIVE_TOP15_MAP && window.LIVE_TOP15_MAP[activeTop15Tab]
+    ? window.LIVE_TOP15_MAP[activeTop15Tab][pName]
+    : null;
+  const rankNum = liveRec ? liveRec.position : (idx + 1);
   const medal = rankNum === 1 ? '🥇' : rankNum === 2 ? '🥈' : rankNum === 3 ? '🥉' : `#${rankNum}`;
   const avatarColor = (typeof AVATAR_COLORS !== 'undefined') ? AVATAR_COLORS[idx % AVATAR_COLORS.length] : '#f0a800';
-  const kd = Math.max(0.85, 2.15 - idx * 0.06).toFixed(2);
-  const hs = Math.max(32, 72 - idx * 2);
-  const elo = Math.max(12000, 62000 - idx * 1150);
+  const kd = liveRec ? Number(liveRec.kd || 0).toFixed(2) : Math.max(0.85, 2.15 - idx * 0.06).toFixed(2);
+  const hs = liveRec ? Number(liveRec.hsPercent || 0) : Math.max(32, 72 - idx * 2);
+  const elo = liveRec ? Number(liveRec.points || 0) : Math.max(12000, 62000 - idx * 1150);
 
-  let rankTier = 14;
-  let rankName = 'Хаан';
+  let rankTier = liveRec ? liveRec.rankTier : 14;
+  let rankName = liveRec ? liveRec.rankName : 'Хаан';
   let rankColor = '#f59e0b';
-  if (rankNum <= 10) {
+  if (liveRec) {
+    const mr = (typeof MONGOL_15_RANKS !== 'undefined') ? MONGOL_15_RANKS.find(r => r.tier === rankTier) : null;
+    if (mr) rankColor = mr.color;
+  } else if (rankNum <= 10) {
     rankTier = 15;
     rankName = 'Их Хаан';
   } else if (isExtended) {
@@ -4055,12 +4065,19 @@ async function fetchGlobalSiteConfig() {
       arenaMode: remote.arenaMode || localCfg.arenaMode,
       arenaKey: remote.arenaKey || localCfg.arenaKey,
       whitelist: Array.isArray(remote.whitelist) ? remote.whitelist : localCfg.whitelist,
-      rankSeason: typeof remote.rankSeason === 'number' ? remote.rankSeason : (localCfg.rankSeason || 1)
+      rankSeason: typeof remote.rankSeason === 'number' ? remote.rankSeason : (localCfg.rankSeason || 1),
+      tickerItems: Array.isArray(remote.tickerItems) ? remote.tickerItems : (localCfg.tickerItems || [])
     };
     saveOwnerConfig(merged);
 
     if (typeof renderCardRewardsShowcase === 'function') renderCardRewardsShowcase();
     if (typeof syncOwnerSeasonBadge === 'function') syncOwnerSeasonBadge();
+    if (typeof renderEsportsLiveTicker === 'function') renderEsportsLiveTicker();
+
+    // Activate Live CS2 Backend API if apiBaseUrl is configured in site-config.json
+    if (typeof remote.apiBaseUrl === 'string' && remote.apiBaseUrl.trim()) {
+      initLiveCs2ApiSync(remote.apiBaseUrl.trim());
+    }
 
     // Apply weather, banner, arena lock & approved sponsor ads globally
     if (merged.weather && typeof setManualWeather === 'function' && merged.weather !== ubWeatherMode) {
@@ -4103,6 +4120,7 @@ async function pushGlobalSiteConfigToGitHub(showSuccessToast = false) {
     arenaKey: cfg.arenaKey || 'MZPOV2026',
     whitelist: Array.isArray(cfg.whitelist) ? cfg.whitelist : [],
     rankSeason: cfg.rankSeason || 1,
+    tickerItems: Array.isArray(cfg.tickerItems) ? cfg.tickerItems : [],
     approvedAds: approvedAds.slice(0, 8),
     updatedAt: new Date().toISOString()
   };
@@ -6857,7 +6875,76 @@ window.addEventListener('DOMContentLoaded', () => {
   renderCardRewardsShowcase();
   syncOwnerSeasonBadge();
   startCardRewardCountdown();
+  renderEsportsLiveTicker();
 });
+
+// --- Owner Panel Live Ticker Editor (Synced Globally via site-config.json) ---
+const DEFAULT_TICKER_ITEMS = [
+  '🔥 LIVE 5v5: Team bLitz 11–9 Team Senzu (de_mirage)',
+  '👑 TOP 1 ИХ ХААН: bLitz · 62,000 ELO · 72% HS',
+  '🏆 1 САРЫН ЦОМ: 8 Клан Playoff · Шагналын сан 500,000 KD',
+  '⚡ 45 СЕРВЕР ОНЛАЙН: 16ms УБ Node · 128-Tick · Skin Changer',
+  '🃏 ШИНЭ: 3D Holographic Тоглогчийн Картаа PNG зургаар татаж ав!'
+];
+
+function getActiveTickerItems() {
+  try {
+    const cfg = typeof getOwnerConfig === 'function' ? getOwnerConfig() : {};
+    if (Array.isArray(cfg.tickerItems) && cfg.tickerItems.length > 0) {
+      return cfg.tickerItems.filter(x => String(x || '').trim());
+    }
+  } catch (e) {}
+  return DEFAULT_TICKER_ITEMS;
+}
+
+function renderEsportsLiveTicker() {
+  const track = document.getElementById('esportsTickerTrack');
+  const items = getActiveTickerItems();
+  if (track && items.length > 0) {
+    const doubled = [...items, ...items];
+    track.innerHTML = doubled.map(line => `<span>${escLbText(line)}</span>`).join('');
+  }
+  const ta = document.getElementById('ownerTickerInput');
+  if (ta && document.activeElement !== ta) {
+    ta.value = items.join('\n');
+  }
+}
+
+window.ownerSaveTicker = function() {
+  const ta = document.getElementById('ownerTickerInput');
+  if (!ta || typeof getOwnerConfig !== 'function' || typeof saveOwnerConfig !== 'function') return;
+  const lines = ta.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean).slice(0, 12);
+  if (lines.length === 0) {
+    if (typeof showToast === 'function') {
+      showToast('info', '⚠️', 'Хамгийн багадаа 1 мөр зар бичнэ үү!', '', 2600);
+    }
+    return;
+  }
+  const cfg = getOwnerConfig();
+  cfg.tickerItems = lines;
+  saveOwnerConfig(cfg);
+  renderEsportsLiveTicker();
+  if (typeof pushGlobalSiteConfigToGitHub === 'function') {
+    pushGlobalSiteConfigToGitHub(false);
+  }
+  if (typeof showToast === 'function') {
+    showToast('success', '🎬', 'Дээд гүйдэг зар шинэчлэгдлээ!', `Нийт ${lines.length} мөр зар дээр гүйж эхэллээ.`, 3200);
+  }
+};
+
+window.ownerResetTicker = function() {
+  if (typeof getOwnerConfig !== 'function' || typeof saveOwnerConfig !== 'function') return;
+  const cfg = getOwnerConfig();
+  cfg.tickerItems = [];
+  saveOwnerConfig(cfg);
+  renderEsportsLiveTicker();
+  if (typeof pushGlobalSiteConfigToGitHub === 'function') {
+    pushGlobalSiteConfigToGitHub(false);
+  }
+  if (typeof showToast === 'function') {
+    showToast('info', '↺', 'Гүйдэг зар анхдагч байдалд орлоо', '', 2600);
+  }
+};
 
 
 // ===================== 26. TIERED CARD REWARDS (1x PER RANK RESET SEASON) + COUNTDOWN =====================
@@ -7138,3 +7225,103 @@ window.ownerTriggerRankReset = function() {
     showToast('gold', '🔄', `Rank Reset амжилттай! Улирал #${nextSeason} эхэллээ!`, 'Шинэ улирлын Алтан, Мөнгөн, Хүрэл картын бэлгүүд дахин нээгдлээ.', 4500);
   }
 };
+
+
+// ===================== 27. LIVE CS2 BACKEND API CONNECTOR (site-config.json -> apiBaseUrl) =====================
+window.LIVE_CS2_API_URL = '';
+window.LIVE_TOP15_MAP = {};
+let liveCs2PollTimer = null;
+
+async function fetchLiveServersStatus() {
+  if (!window.LIVE_CS2_API_URL) return;
+  try {
+    const res = await fetch(`${window.LIVE_CS2_API_URL}/api/servers`, { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data || !data.ok || !Array.isArray(data.servers)) return;
+
+    let changed = false;
+    data.servers.forEach(srv => {
+      const target = COMMUNITY_SERVERS.find(c => c.id === srv.id);
+      if (!target) return;
+      target.players = Number(srv.players || 0);
+      if (srv.maxPlayers) target.maxPlayers = Number(srv.maxPlayers);
+      if (srv.online && srv.map) target.map = srv.map;
+      if (typeof srv.ping === 'number') target.basePing = srv.ping;
+      if (srv.ip) target.ip = srv.ip;
+      changed = true;
+    });
+    if (changed && typeof renderCommunityServers === 'function') {
+      renderCommunityServers();
+    }
+  } catch (e) {}
+}
+
+async function fetchLiveTop15ForTab(tab) {
+  if (!window.LIVE_CS2_API_URL) return;
+  const t = tab || activeTop15Tab || 'kills';
+  try {
+    const res = await fetch(`${window.LIVE_CS2_API_URL}/api/top15?tab=${encodeURIComponent(t)}&limit=50`, { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data || !data.ok || !Array.isArray(data.players) || !data.players.length) return;
+
+    const map = {};
+    data.players.forEach(p => { map[p.name] = p; });
+    window.LIVE_TOP15_MAP[t] = map;
+
+    const top15Names = data.players.slice(0, 15).map(p => p.name);
+    if (top15Names.length) {
+      TOP15_PLAYERS.splice(0, TOP15_PLAYERS.length, ...top15Names);
+    }
+    const extNames = data.players.slice(15, 50).map(p => p.name);
+    if (extNames.length) {
+      EXTENDED_RANKED_PLAYERS.splice(0, EXTENDED_RANKED_PLAYERS.length, ...extNames);
+    }
+    if (typeof renderTop15Leaderboard === 'function') renderTop15Leaderboard();
+  } catch (e) {}
+}
+
+async function fetchLiveBanlist() {
+  if (!window.LIVE_CS2_API_URL || typeof BANLIST_DATA === 'undefined') return;
+  try {
+    const res = await fetch(`${window.LIVE_CS2_API_URL}/api/bans?limit=50`, { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data || !data.ok || !Array.isArray(data.bans) || !data.bans.length) return;
+
+    const mapped = data.bans.map(b => {
+      const durMin = Number(b.duration || 0);
+      const isPerm = durMin === 0;
+      const isExpired = String(b.status || '').toUpperCase() === 'EXPIRED' || String(b.status || '').toUpperCase() === 'UNBANNED';
+      return {
+        date: b.created ? String(b.created).slice(0, 10) : 'Саяхан',
+        name: b.player_name || 'Unknown',
+        steamId: String(b.player_steamid || ''),
+        reason: b.reason || 'Дүрэм зөрчсөн',
+        admin: b.admin_name || 'Admin',
+        duration: isPerm ? 'Бүрмөсөн' : (durMin >= 1440 ? `${Math.round(durMin / 1440)} хоног` : `${durMin} мин`),
+        type: isPerm ? 'cheat' : 'temp',
+        status: isExpired ? 'expired' : (isPerm ? 'perm' : 'temp')
+      };
+    });
+    BANLIST_DATA.splice(0, BANLIST_DATA.length, ...mapped);
+    if (typeof renderBanlist === 'function') renderBanlist();
+  } catch (e) {}
+}
+
+function initLiveCs2ApiSync(baseUrl) {
+  const cleanUrl = String(baseUrl || '').replace(/\/+$/, '');
+  if (!cleanUrl || window.LIVE_CS2_API_URL === cleanUrl) return;
+  window.LIVE_CS2_API_URL = cleanUrl;
+
+  fetchLiveServersStatus();
+  fetchLiveTop15ForTab(activeTop15Tab);
+  fetchLiveBanlist();
+
+  if (liveCs2PollTimer) clearInterval(liveCs2PollTimer);
+  liveCs2PollTimer = setInterval(() => {
+    fetchLiveServersStatus();
+    fetchLiveTop15ForTab(activeTop15Tab);
+  }, 20000);
+}
