@@ -1069,57 +1069,7 @@ window.renderMatches = function() {
 };
 
 
-// ===================== 4. SKIN CHANGER: PLAYER MODELS + VIP+ SKIN COLOR =====================
-let vipCustomSkinColor = '';
-
-function hasVipOrAbove() {
-  if (typeof activeRankId === 'undefined') return false;
-  return ['vip', 'vip_plus', 'moderator', 'admin', 'overlord'].includes(activeRankId);
-}
-
-function updateVipColorLockUI() {
-  const badge = document.getElementById('vipColorLockBadge');
-  const upBtn = document.getElementById('vipColorUpgradeBtn');
-  const box = document.getElementById('vipColorBox');
-  if (!badge) return;
-  if (hasVipOrAbove()) {
-    badge.textContent = '✅ VIP+ Нээлттэй';
-    badge.style.color = '#4ade80';
-    badge.style.borderColor = 'rgba(34,197,94,0.4)';
-    if (upBtn) upBtn.style.display = 'none';
-    if (box) box.classList.add('unlocked');
-  } else {
-    badge.textContent = '🔒 VIP болон түүнээс дээш';
-    badge.style.color = '#fbbf24';
-    if (upBtn) upBtn.style.display = '';
-    if (box) box.classList.remove('unlocked');
-  }
-}
-
-function setVipSkinColor(hex, btn) {
-  if (hex && !hasVipOrAbove()) {
-    showToast('warning', '🔒', 'VIP+ Эрх шаардлагатай', 'Skin-ийхээ өнгийг тусгайлан солихын тулд VIP болон түүнээс дээш эрх авна уу!', 3800);
-    return;
-  }
-  vipCustomSkinColor = hex;
-  document.querySelectorAll('.svc-swatch').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  const svgWrap = document.getElementById('weaponSvg');
-  const previewBox = document.getElementById('previewBox');
-  if (svgWrap) {
-    if (hex) {
-      svgWrap.style.filter = `drop-shadow(0 0 22px ${hex}) drop-shadow(0 0 8px ${hex})`;
-    } else {
-      svgWrap.style.filter = '';
-    }
-  }
-  if (previewBox) {
-    previewBox.style.boxShadow = hex ? `inset 0 0 45px ${hex}44, 0 0 24px ${hex}33` : '';
-  }
-  if (hex) {
-    showToast('success', '🎨', 'VIP Skin Өнгө', `Таны skin-ийн тусгай өнгө (${hex}) идэвхжлээ!`, 2200);
-  }
-}
+// ===================== 4. SKIN CHANGER: PLAYER MODELS =====================
 
 function initPlayerModelsInSkinChanger() {
   if (typeof WEAPONS === 'undefined' || typeof SKINS_DB === 'undefined') return;
@@ -1481,7 +1431,6 @@ function executeConfirmedRankPurchase() {
   if (typeof updateMzWalletUI === 'function') updateMzWalletUI();
   if (typeof renderOwnedStrip === 'function') renderOwnedStrip();
   renderExactRanksShop();
-  updateVipColorLockUI();
   closeRankWarningModal();
 
   showToast('success', rank.emoji, `${rank.name} Эрх Идэвхжлээ!`, `${pendingPurchaseServer} дээр ${dur.label} хугацаатай амжилттай идэвхжлээ!`, 4500);
@@ -2153,9 +2102,8 @@ window.addEventListener('DOMContentLoaded', () => {
   renderCommunityServers();
   if (typeof renderMatches === 'function') renderMatches();
 
-  // Init Player Models & VIP Color Customizer
+  // Init Player Models
   initPlayerModelsInSkinChanger();
-  updateVipColorLockUI();
 
   // Init Exact 3 Cases
   upgradeCasesToExactThree();
@@ -7061,7 +7009,6 @@ window.claimCardTierReward = function(tierKey, playerName) {
     if (rankText) rankText.textContent = `${reward.vipName} (${reward.vipDuration})`;
     const shopRankEl = document.getElementById('shopCurrentRank');
     if (shopRankEl) shopRankEl.innerHTML = `<span style="color:${reward.vipColor};font-weight:800">${reward.vipEmoji} ${reward.vipName}</span> · ${reward.vipDuration} (Картын бэлэг)`;
-    if (typeof updateVipColorLockUI === 'function') updateVipColorLockUI();
     if (typeof renderExactRanksShop === 'function') renderExactRanksShop();
   }
 
