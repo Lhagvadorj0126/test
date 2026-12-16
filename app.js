@@ -2370,9 +2370,9 @@ function initCs2ChickenEngine() {
       if (b.alpha <= 0) cs2BulletHoles.splice(i, 1);
     }
 
-    // 5. Chickens (already pre-sorted by Z depth, exact 60fps medium speed)
+    // 5. Chickens (already pre-sorted by Z depth, brisk uniform speed across all monitors)
     for (const c of cs2Chickens) {
-      c.phase += (c.scaredTimer > 0 ? 0.38 : 0.18) * c.speed * dt;
+      c.phase += (c.scaredTimer > 0 ? 0.52 : 0.26) * c.speed * dt;
       if (c.scaredTimer > 0) {
         c.scaredTimer = Math.max(0, c.scaredTimer - dt);
         if (c.scaredTimer === 0) {
@@ -2380,7 +2380,7 @@ function initCs2ChickenEngine() {
         }
       }
 
-      c.x += c.vx * dt;
+      c.x += c.vx * dt * 1.85;
 
       // Occasional random jump
       if (c.jumpY === 0 && Math.random() < 0.004 * dt) {
