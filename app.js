@@ -2317,7 +2317,7 @@ function initCs2ChickenEngine() {
     }
   });
 
-  // Main 60fps frame-rate-independent render loop (identical speed on 60Hz/120Hz/144Hz/240Hz & pauses when hidden)
+  // Main smooth frame-rate-independent render loop (exact 60fps medium speed on 60Hz/120Hz/144Hz/240Hz)
   let lastFrameTime = performance.now();
   function animate(now) {
     if (document.hidden) {
@@ -2327,14 +2327,9 @@ function initCs2ChickenEngine() {
     }
 
     const ts = typeof now === 'number' ? now : performance.now();
-    const elapsed = ts - lastFrameTime;
-    // Cap background canvas cleanly at ~60fps so 120Hz/144Hz/240Hz displays don't double-render or speed up
-    if (elapsed < 15.5) {
-      requestAnimationFrame(animate);
-      return;
-    }
+    const elapsed = Math.max(0, ts - lastFrameTime);
     lastFrameTime = ts;
-    const dt = Math.min(2.2, Math.max(0.5, elapsed / 16.667));
+    const dt = Math.min(2.0, Math.max(0.15, elapsed / 16.667));
     window._mzDtScale = dt;
 
     const w = canvas.width;
@@ -2375,9 +2370,9 @@ function initCs2ChickenEngine() {
       if (b.alpha <= 0) cs2BulletHoles.splice(i, 1);
     }
 
-    // 5. Chickens (already pre-sorted by Z depth, frame-rate independent)
+    // 5. Chickens (already pre-sorted by Z depth, exact 60fps medium speed)
     for (const c of cs2Chickens) {
-      c.phase += (c.scaredTimer > 0 ? 0.36 : 0.16) * c.speed * dt;
+      c.phase += (c.scaredTimer > 0 ? 0.38 : 0.18) * c.speed * dt;
       if (c.scaredTimer > 0) {
         c.scaredTimer = Math.max(0, c.scaredTimer - dt);
         if (c.scaredTimer === 0) {
